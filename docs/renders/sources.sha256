@@ -1,7 +1,9 @@
 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391  hardware/enclosure/.gitkeep
-b1b5cf5478f967ff23002e3b513cbbf16add2c14  hardware/enclosure/mockup.py
+aea9f188db00f3036f3048bad2b3671185f2edea  hardware/enclosure/fit.py
+5a93f63f4cee30ad8274224865bc31b6ae4733b2  hardware/enclosure/mockup.py
+b721ca2984ca64c7733cedaebb754dd898677372  hardware/enclosure/printable.py
 cc57123638b77d084ce54ab92546f926cd23826e  hardware/enclosure/pyproject.toml
-efa2aae08993d16a7bf018e8f46bd2a9846dbf3a  hardware/enclosure/render.py
+0e3445816ae4b2d23df25f35f582d4be21e85faa  hardware/enclosure/render.py
 0bcdc92a34b6c984d02fdad5d7776a80a0f8b713  hardware/enclosure/uv.lock
 2b25b66d3a960c43c7dab577367b5b3061d03626  hardware/pcb/antuna-remote/antuna-remote.kicad_dru
 eb20fd19b8b4e027a120924f0120cd992a9fad6e  hardware/pcb/antuna-remote/antuna-remote.kicad_pcb
@@ -26,5 +28,5 @@ a43760e234d4abd6eef8badd3f5a7527f5788f43  hardware/pcb/lib/models/kicad/Inductor
 8f8bebbcfb317bacb16d616741cd9982a1d53307  hardware/pcb/lib/models/kicad/README.md
 a885593ca3dd3dd354835d6f586626a712c61c2a  hardware/pcb/lib/models/kicad/Resistor_SMD.3dshapes/R_0603_1608Metric.step
 3a7e2c98ece9a731325610647d2e2c949932a451  hardware/pcb/lib/models/make_models.py
-fb3094e5fc659ca5227667a865963af9127f98c8  scripts/build-mockup.sh
-98bc2bc709ea38b6ed51ea3fd67b23d4e8915b5d  scripts/render.sh
+ccdc152a057f98059608894871ea3936dcdcc372  scripts/build-mockup.sh
+5fa069783de2469ee7b173b4ce391970c10edb2c  scripts/render.sh
