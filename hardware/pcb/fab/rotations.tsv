@@ -1,0 +1,6 @@
+# Degrees added to KiCad's rotation for JLCPCB's placement file, by
+# footprint name (regular expression, first match wins), tab separated.
+# JLCPCB's placement preview in the order is the check: add a row here
+# when it shows a part turned.
+# SOT-23: from the cpl_rotations_db.csv of github.com/matthewlai/JLCKicadTools.
+^SOT-23	180
