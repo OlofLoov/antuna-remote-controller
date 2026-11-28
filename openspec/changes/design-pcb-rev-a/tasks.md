@@ -34,7 +34,8 @@
 ## 6. Order
 
 - [ ] 6.1 Recheck LCSC stock for U1 and U2, order U1 through Global Sourcing or consign it
-- [ ] 6.2 Generate Gerbers, drill, BOM and placement with `kicad-cli`, quote at JLCPCB, and tag `pcb-rev-a`
+- [x] 6.2a `scripts/build-fab.sh` writes the Gerber and drill zip and JLCPCB's BOM and placement files, and CI attaches them to each run
+- [ ] 6.2b Upload them to JLCPCB, check every part's rotation in the placement preview and add what is turned to `hardware/pcb/fab/rotations.tsv`, read the quote and the DFM remarks, and tag `pcb-rev-a`
 - [ ] 6.3 Order five boards with two or more assembled, and the battery contacts from Digi-Key
 
 ## 7. Bring-up

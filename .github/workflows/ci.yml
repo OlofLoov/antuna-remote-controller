@@ -71,3 +71,9 @@ jobs:
         run: |
           kicad-cli pcb drc --schematic-parity --severity-error --exit-code-violations \
             -o /tmp/drc.rpt hardware/pcb/antuna-remote/antuna-remote.kicad_pcb || { cat /tmp/drc.rpt; exit 1; }
+      - name: Fab outputs
+        run: bash scripts/build-fab.sh fab
+      - uses: actions/upload-artifact@v7
+        with:
+          name: fab-outputs
+          path: fab/
