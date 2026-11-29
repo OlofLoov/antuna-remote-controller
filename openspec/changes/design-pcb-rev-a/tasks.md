@@ -6,7 +6,7 @@
 
 - [x] 2.1 Read Raytac's AN54LQ reference schematic and set L1 and the crystal with its load capacitors in design.md
 - [x] 2.2 Check every pin in the pin plan against the module's pad drawing
-- [x] 2.3 Confirm the TSMP96000's height and footprint, the TS-1187A's stem size, and C1's capacitance at 3 V from their datasheets (C1's value at 3 V left to the low-cells bench check)
+- [x] 2.3 Confirm the TS-1187A's stem size, and C1's capacitance at 3 V from their datasheets (C1's value at 3 V left to the low-cells bench check)
 - [x] 2.4 Check live LCSC stock for every part and record the date in design.md
 
 ## 3. KiCad project
@@ -25,15 +25,15 @@
 
 ## 5. Layout
 
-- [ ] 5.1 Wait for `prove-the-apple-tv-link` to pass its IR, Bluetooth and learning tests (waived by the owner on 2026-11-26: layout goes ahead, the bench can still change it)
+- [ ] 5.1 Wait for `prove-the-apple-tv-link` to pass its IR and Bluetooth tests (waived by the owner on 2026-11-26: layout goes ahead, the bench can still change it)
 - [x] 5.2a Place parts to the board in `define-keys-and-layout` and keep the module's keep-out, in `hardware/pcb/layout/build_board.py`
 - [x] 5.2b Route with `scripts/route-board.sh`, DRC clean with schematic parity, DRC in CI
 - [ ] 5.2c Send the layout to Raytac for their free review
-- [ ] 5.3 Export the placement file and a STEP model for the enclosure change. `kicad-cli pcb export step` skips the VRML bodies, so first draw STEP bodies for the switches, U1 and U2. Add a table of what the placement file lacks: the IR LED's and receiver's optical axes and heights, the switch stem's top, the screw holes and the outline
+- [ ] 5.3 Export the placement file and a STEP model for the enclosure change. `kicad-cli pcb export step` skips the VRML bodies, so first draw STEP bodies for the switches and U1. Add a table of what the placement file lacks: the IR LED's optical axis and height, the switch stem's top, the screw holes and the outline
 
 ## 6. Order
 
-- [ ] 6.1 Recheck LCSC stock for U1 and U2, order U1 through Global Sourcing or consign it
+- [ ] 6.1 Recheck LCSC stock for U1, order it through Global Sourcing or consign it
 - [x] 6.2a `scripts/build-fab.sh` writes the Gerber and drill zip and JLCPCB's BOM and placement files, and CI attaches them to each run
 - [ ] 6.2b Upload them to JLCPCB, check every part's rotation in the placement preview and add what is turned to `hardware/pcb/fab/rotations.tsv`, read the quote and the DFM remarks, and tag `pcb-rev-a`
 - [ ] 6.3 Order five boards with two or more assembled, and the battery contacts from Digi-Key
@@ -42,7 +42,7 @@
 
 - [ ] 7.1 Program over the Tag-Connect cable, check each key alone and in pairs, and log it in `docs/bench/`
 - [ ] 7.2 Measure idle current, IR reach, the IR pulse shape at D1 and the low-cell burst on a scope, and log them
-- [ ] 7.3 Check that the crystal starts and holds 32.768 kHz with the DC/DC and radio running, that learning works at 2.2 V, and each key's force with a gauge
+- [ ] 7.3 Check that the crystal starts and holds 32.768 kHz with the DC/DC and radio running, and each key's force with a gauge
 
 ## 8. Verify
 

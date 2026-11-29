@@ -3133,196 +3133,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "antuna:TSMP96000TR"
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(in_pos_files yes)
-			(duplicate_pin_numbers_are_jumpers no)
-			(property "Reference" "U"
-				(at 0 11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "TSMP96000TR"
-				(at 0 -11.43 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" "antuna:Vishay_TSMP96000TR"
-				(at 0 -13.97 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Datasheet" "https://www.lcsc.com/datasheet/C20346073.pdf"
-				(at 0 -16.51 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Description" ""
-				(at 0 0 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Manufacturer" "VISHAY(威世)"
-				(at 0 -19.05 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "MPN" "TSMP96000TR"
-				(at 0 -21.59 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "LCSC Part" "C20346073"
-				(at 0 -24.13 0)
-				(show_name no)
-				(do_not_autoplace no)
-				(hide yes)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(symbol "TSMP96000TR_0_1"
-				(rectangle
-					(start -5.08 8.89)
-					(end 2.54 -8.89)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type background)
-					)
-				)
-				(circle
-					(center -3.81 7.62)
-					(radius 0.38)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(pin power_in line
-					(at 5.08 -6.35 180)
-					(length 2.54)
-					(name "GND"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin no_connect line
-					(at 5.08 6.35 180)
-					(length 2.54)
-					(name "N.C"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin power_in line
-					(at 5.08 1.27 180)
-					(length 2.54)
-					(name "VS"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "3"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin output line
-					(at 5.08 3.81 180)
-					(length 2.54)
-					(name "OUT"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "power:PWR_FLAG"
 			(power global)
 			(pin_numbers
@@ -3461,17 +3271,6 @@
 		)
 		(uuid "111c51d1-d204-4652-b7ba-c87977685643")
 	)
-	(text "IR receiver for learning TV codes, powered from P2.01 only while learning"
-		(exclude_from_sim no)
-		(at 20 130 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left bottom)
-		)
-		(uuid "1ca84d6b-5062-494a-93aa-d83a3a0bada7")
-	)
 	(text "Programming: Tag-Connect TC2030-NL pads, no part fitted"
 		(exclude_from_sim no)
 		(at 300 20 0)
@@ -3548,10 +3347,6 @@
 		(uuid "53975511-1019-4be5-b28f-dcef6889e4a4")
 	)
 	(no_connect
-		(at 88.9 143.51)
-		(uuid "7ab9e955-1822-48df-ba99-76cc0d4cfbe2")
-	)
-	(no_connect
 		(at 233.68 104.14)
 		(uuid "8df44a3f-3ac7-4766-b723-9faeb1869e56")
 	)
@@ -3596,16 +3391,6 @@
 			(justify right bottom)
 		)
 		(uuid "0178e0a1-6a80-4cbd-bbc0-391aab963096")
-	)
-	(label "IR_VS"
-		(at 45.72 146.05 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "05623696-1470-453f-8d22-8da33c34ff41")
 	)
 	(label "IR_K"
 		(at 68.58 99.06 90)
@@ -3727,14 +3512,8 @@
 		)
 		(uuid "2153ea1b-4b76-4481-811c-caf335158c3d")
 	)
-	(label "IR_RX_PWR"
-		(at 233.68 78.74 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
+	(no_connect
+		(at 233.68 78.74)
 		(uuid "24c41e3b-3291-482c-8c60-fac8ce3536dd")
 	)
 	(label "KEY_PLAY"
@@ -3776,26 +3555,6 @@
 			(justify right bottom)
 		)
 		(uuid "28477440-559a-462d-8290-6b893c6b9e2a")
-	)
-	(label "IR_RX"
-		(at 88.9 146.05 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "2889ad9d-a54a-42bf-b14a-6f5c78d3bb83")
-	)
-	(label "GND"
-		(at 88.9 156.21 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "29e15519-64f6-41dd-8ad3-786d81fbce9c")
 	)
 	(label "GND"
 		(at 167.64 74.93 180)
@@ -3957,16 +3716,6 @@
 		)
 		(uuid "52fa8f4c-4368-480f-9a0b-2c2bdfda8e9f")
 	)
-	(label "IR_RX_PWR"
-		(at 60.96 140.97 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5549e34d-bf3b-46b2-9de7-021be988995a")
-	)
 	(label "LED_A"
 		(at 49.53 195.58 0)
 		(effects
@@ -4047,16 +3796,6 @@
 		)
 		(uuid "7009096f-2e3c-48c4-af76-c95346d1b6bf")
 	)
-	(label "IR_RX"
-		(at 60.96 148.59 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "7228d20f-53d0-44f7-b9c2-6a5290a2dfa0")
-	)
 	(label "GND"
 		(at 304.8 226.06 0)
 		(effects
@@ -4116,16 +3855,6 @@
 			(justify right bottom)
 		)
 		(uuid "81a1b937-9a9a-4a0b-b831-c61010215406")
-	)
-	(label "IR_VS"
-		(at 99.06 139.7 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "822c51f2-b3ce-4949-b689-f8ba9f8e70aa")
 	)
 	(label "GND"
 		(at 167.64 85.09 180)
@@ -4247,26 +3976,6 @@
 		)
 		(uuid "97c3cd49-b080-4d00-bebc-1f69925dc75a")
 	)
-	(label "IR_RX_PWR"
-		(at 30.48 140.97 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9b626bc8-a12b-42aa-a1c1-bd2ab2749d85")
-	)
-	(label "IR_VS"
-		(at 88.9 148.59 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9cee6b4c-27d5-40b8-b4f4-d532d4b98e54")
-	)
 	(label "KEY_DOWN"
 		(at 205.74 185.42 180)
 		(effects
@@ -4296,16 +4005,6 @@
 			(justify right bottom)
 		)
 		(uuid "a625bafe-8b31-4d48-ae3b-173d25abe18f")
-	)
-	(label "IR_VS"
-		(at 30.48 148.59 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "a91098c0-8990-40ba-9b3b-8f3e4f6878da")
 	)
 	(label "GND"
 		(at 233.68 53.34 0)
@@ -4378,16 +4077,6 @@
 		(uuid "bd76b015-4cb8-4114-a2db-947bfb4b9141")
 	)
 	(label "GND"
-		(at 45.72 153.67 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "bfd52588-8992-432d-b03e-f46d11f1a195")
-	)
-	(label "GND"
 		(at 233.68 96.52 0)
 		(effects
 			(font
@@ -4447,14 +4136,8 @@
 		)
 		(uuid "c75b869d-5cf4-4653-be0d-15caa2ad64bc")
 	)
-	(label "IR_RX"
-		(at 167.64 100.33 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
+	(no_connect
+		(at 167.64 100.33)
 		(uuid "c9c209bc-eaa6-4ade-8e73-7c2858839018")
 	)
 	(label "GND"
@@ -4596,228 +4279,6 @@
 			(justify right bottom)
 		)
 		(uuid "fb83bf77-5983-4bde-84b5-54f7376b5723")
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 45.72 149.86 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "044d908d-b4e9-4fad-abca-2ff164fdf168")
-		(property "Reference" "C5"
-			(at 48.26 144.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "4.7uF"
-			(at 48.26 154.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_0402_1005Metric"
-			(at 45.72 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 45.72 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 45.72 149.86 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "TSMP96000 application circuit C1"
-			(at 45.72 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C23733"
-			(at 45.72 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Samsung CL05A475MP5NRNC"
-			(at 45.72 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "11f0c3b0-cd6d-4ae5-b1ee-04dbab3a3454")
-		)
-		(pin "2"
-			(uuid "ee00f7e6-fcbe-4d99-95cd-5d4a3fc01da2")
-		)
-		(instances
-			(project "antuna-remote"
-				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
-					(reference "C5")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 30.48 144.78 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "118fe96f-10d8-4a29-97a9-c4fc7eab4883")
-		(property "Reference" "R4"
-			(at 33.02 139.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100"
-			(at 33.02 149.86 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 30.48 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 30.48 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 30.48 144.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "TSMP96000 application circuit R1"
-			(at 30.48 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C22775"
-			(at 30.48 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Uniroyal 0603WAF1000T5E"
-			(at 30.48 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "aaa62955-1f6f-4303-a81f-4101112bb9ad")
-		)
-		(pin "2"
-			(uuid "ac5d004c-cb2d-42cb-836a-be98e522a9ed")
-		)
-		(instances
-			(project "antuna-remote"
-				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
-					(reference "R4")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "Device:R")
@@ -5447,134 +4908,6 @@
 			(project "antuna-remote"
 				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
 					(reference "SW3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "antuna:TSMP96000TR")
-		(at 83.82 149.86 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "2fac2df1-5854-406c-ab99-763dd59c1234")
-		(property "Reference" "U2"
-			(at 86.36 144.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TSMP96000"
-			(at 86.36 154.94 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "antuna:Vishay_TSMP96000TR"
-			(at 83.82 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/82906/tsmp96000.pdf"
-			(at 83.82 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 83.82 149.86 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C20346073"
-			(at 83.82 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Vishay TSMP96000TR"
-			(at 83.82 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Alternate" "Vishay TSOP33338 (decoded 38 kHz only)"
-			(at 83.82 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "Side view, at the top edge"
-			(at 83.82 149.86 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "36dbad59-6b79-48b8-b47b-8cd9e0014860")
-		)
-		(pin "2"
-			(uuid "ca3a0851-74f6-4893-8e88-d43abeaa5a6f")
-		)
-		(pin "3"
-			(uuid "8308a893-45a3-40bf-b925-eeadfa4aa356")
-		)
-		(pin "4"
-			(uuid "a070222f-85e4-4d81-8a77-fa4d591b5199")
-		)
-		(instances
-			(project "antuna-remote"
-				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
-					(reference "U2")
 					(unit 1)
 				)
 			)
@@ -6751,81 +6084,6 @@
 			(project "antuna-remote"
 				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
 					(reference "SW2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 99.06 139.7 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "90869a8a-ffe8-484a-bcc6-cf1ae82c282b")
-		(property "Reference" "#FLG04"
-			(at 101.6 134.62 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 101.6 144.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 99.06 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 99.06 139.7 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 99.06 139.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b39c8592-ca98-4ed6-9f05-a274ced687cc")
-		)
-		(instances
-			(project "antuna-remote"
-				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
-					(reference "#FLG04")
 					(unit 1)
 				)
 			)
@@ -8186,117 +7444,6 @@
 			(project "antuna-remote"
 				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
 					(reference "D1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 60.96 144.78 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "d65c4459-2516-4949-80b6-bd6654429e4a")
-		(property "Reference" "R5"
-			(at 63.5 139.7 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "4.7k"
-			(at 63.5 149.86 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 60.96 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 60.96 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 60.96 144.78 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "TSMP96000 application circuit R2, pull-up"
-			(at 60.96 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C23162"
-			(at 60.96 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Uniroyal 0603WAF4701T5E"
-			(at 60.96 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "7be2701f-109f-40db-b732-b69f44c9aa10")
-		)
-		(pin "2"
-			(uuid "3b167643-dd10-4c3e-97a0-29ea52d62da2")
-		)
-		(instances
-			(project "antuna-remote"
-				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
-					(reference "R5")
 					(unit 1)
 				)
 			)

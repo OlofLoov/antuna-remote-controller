@@ -4,10 +4,6 @@ y up the footprint (footprint y is down) and z up off the board.
 
   python3 hardware/pcb/lib/models/make_models.py
 
-Vishay_TSMP96000TR.wrl: the TSMP96000 panhead, 7.5 W x 5.3 H x 4.0 D mm
-(datasheet rev 1.1, document 82906), lens facing the footprint's +y.
-LCSC's STEP for it places its geometry hundreds of mm off the part.
-
 XKB_TS-1187A.wrl: 5.1 mm square, base 0.9 mm, cover to 1.2 mm, a 2.0 mm
 stem to 1.7 mm (height code C), terminals on a 3.7 mm pitch (XKB drawing
 TS-1187A-X-X-X rev A0).
@@ -76,18 +72,7 @@ def an54lq():
     return "#VRML V2.0 utf8\n" + "".join(parts)
 
 
-def tsmp96000():
-    black, lens, tin = "0.08 0.08 0.09", "0.15 0.12 0.18", "0.8 0.8 0.82"
-    # Footprint y -0.89..2.01 is the body, so model y -2.01..0.89.
-    parts = [box(0, -0.56, 2.65, 7.5, 2.9, 5.3, black)]
-    parts.append(prism((0, -2.56, 2.8), "y", 1.7, 1.1, lens))
-    for x in (-1.9, -0.63, 0.63, 1.9):
-        parts.append(box(x, 0.0, 0.1, 0.5, 1.6, 0.2, tin))
-    return "#VRML V2.0 utf8\n" + "".join(parts)
-
-
 MODELS = {
-    "Vishay_TSMP96000TR.wrl": tsmp96000,
     "XKB_TS-1187A.wrl": ts1187a,
     "Raytac_AN54LQ-15.wrl": an54lq,
 }

@@ -4,9 +4,9 @@ with the front or the back half.
     scripts/build-mockup.sh            # runs this after building
 
 The board comes from `kicad-cli pcb export step`. That export leaves out
-the parts whose models are VRML, so the switches, the radio module and the
-IR receiver are added here as boxes, with the sizes
-hardware/pcb/lib/models/make_models.py draws them at.
+the parts whose models are VRML, so the switches and the radio module are
+added here as boxes, with the sizes hardware/pcb/lib/models/make_models.py
+draws them at.
 """
 
 import sys
@@ -21,7 +21,6 @@ import mockup
 BODIES = {
     "SW_Push_1P1T_XKB_TS-1187A": ((5.1, 5.1, 1.7), (0.0, 0.0)),
     "Raytac_AN54LQ-15": ((9.5, 13.75, 1.8), (0.0, -0.095)),
-    "Vishay_TSMP96000TR": ((7.5, 2.9, 5.3), (0.0, -0.56)),
 }
 # Shared volume below this is the board's copper and mask touching the
 # faces it rests on.
