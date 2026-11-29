@@ -168,14 +168,23 @@ parts, and `scripts/build-mockup.sh` writes them as STEP and STL:
 - The front half: the key face, the head and the side walls down to the
   board's top face, hollow, with a boss per screw. The keys are bumps on
   it. Moving caps come with the enclosure change, once there is a board
-  to press on.
+  to press on. Five ribs cross it between the keys and stop 0.1 mm over
+  the board; without them the front wall is one bridge 37 mm wide. The
+  IR openings are slots open to the split, so the front lifts straight
+  off the LED.
 - The back half: the rest of the body, with a pocket the board drops
-  into. Under the board it is hollow down to a 2 mm wall. Six ribs across
-  the width and a post round each board screw stand on that wall and
-  carry the board. The battery end is solid around the bay.
+  into. Under the board it is hollow down to a 2 mm wall. The board
+  rests on the pocket's ledge and on a post round each of its screws.
+  Seven ribs across the width stop 0.3 mm under it: they print as
+  bridges, and a bridge that sags must not lift the board. The hollow
+  ends 3.5 mm short of the board's end, so the door's groove and the
+  fingernail slots are cut in solid. The battery end is solid around
+  the bay.
 - The battery door: a flat plate, flush with the back. Two tabs hook
   under the shell at the bottom end. At the other end a slot leaves a bar
-  1.1 mm thick that bends back as its snap passes the shell's edge. Two
+  0.9 mm thick that bends back as its snap passes the shell's edge. The
+  snap stands 0.6 mm out of the door's edge and the door has 0.3 mm of
+  play along its length, so the snap always holds. Two
   slots beside the snap let a fingernail under the door's edge.
 
 Key and part positions come from the board's placement file. The same
@@ -208,8 +217,9 @@ Six M2 by 5 mm self-tapping screws go in from the back, each in a
 counterbore. Four pass through unplated 2.2 mm holes in the PCB, at
 35/25, 5/52, 35/68 and 5/82 mm (x/y on the board), into bosses in the
 front half; two more beside the battery bay, at 4.6/143 and 35.4/143 mm,
-hold the bottom end shut. Each has 1.5 mm of back under its head and
-2.5 mm of thread in its boss. The board lies in its pocket, clamped
+hold the bottom end shut. Each has 2.0 mm of back under its head and
+2.0 mm of thread in its boss, and the pilot hole runs 0.5 mm past the
+screw's tip. The board lies in its pocket, clamped
 between the front half's bosses above and the back half's posts and
 ribs below, so it needs no notches. The top left
 corner has no screw, since steel beside the antenna detunes it. The

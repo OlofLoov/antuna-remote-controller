@@ -46,17 +46,20 @@ FACE = 1.2             # front wall, over the switches
 # switches, then the board. The two halves meet at the board's top.
 SPLIT = -(FACE + 0.3 + 1.7)
 BOARD = 1.0
-BOARD_GAP = 0.2        # around the board's edge
+BOARD_GAP = 0.3        # around the board's edge
 BOARD_END = 100.0      # the board's bottom edge
 RIB = 0.5              # the board rests this far off the back's floor
 LEDGE = 0.8            # width of the step the board's edge rests on
 BACK_WALL = 2.0        # back wall under the board
 POST = 6.0             # screw posts in the back half
-RIBS_Y = (30.0, 42.0, 54.0, 66.0, 78.0, 90.0)
+RIB_DROP = 0.3         # the ribs stop this far under the board, so a sagging bridge cannot lift it
+FRONT_RIBS_Y = (30.0, 42.0, 54.0, 66.0, 78.0)   # across the front half, between the keys
+RIBS_Y = (17.0, 30.0, 42.0, 54.0, 66.0, 78.0, 90.0)
 
-# M2 x 5 self-tapping screws from the back: 1.5 mm under the head, through
-# the board, 2.5 mm into a boss in the front half.
-SCREW_SEAT = SPLIT - BOARD - 1.5
+# M2 x 5 self-tapping screws from the back: 2.0 mm under the head, through
+# the board, 2.0 mm into a boss in the front half. The pilot is 0.5 mm
+# deeper than the screw reaches.
+SCREW_SEAT = SPLIT - BOARD - 2.0
 SCREW_CLEAR, SCREW_HEAD, SCREW_PILOT, BOSS = 2.3, 4.2, 1.7, 4.6
 BOARD_SCREWS = [(35.0, 25.0), (5.0, 52.0), (35.0, 68.0), (5.0, 82.0)]   # HOLES in build_board.py
 END_SCREWS = [(4.6, 143.0), (35.4, 143.0)]
@@ -70,13 +73,14 @@ IR_HOLES = {"D1": 6.0, "U2": 4.5}
 CELL_D, CELL_L = 10.5, 44.5
 CELL_PITCH = 11.5
 BAY_Y = (101.5, 146.5)
-BAY_W = CELL_PITCH + CELL_D + 0.8
+BAY_W = 2 * CELL_D + 0.4
 DOOR = 1.6             # door thickness, flush with the back
 DOOR_X = (7.6, 32.4)
 DOOR_Y = (100.0, 147.5)
 FIT = 0.2              # gap around the door
-SPRING = 1.1           # the sprung bar at the door's top edge
-NOSE = 0.4             # radius of the bar's snap, half of it stands out
+SPRING = 0.9           # the sprung bar at the door's top edge
+NOSE = 0.4             # radius of the bar's snap
+NOSE_OUT = 0.6         # how far the snap stands out of the door's edge, more than the door's play
 
 
 def at(x, y, z=0.0):
@@ -159,14 +163,16 @@ def keys(pos):
     cx = sum(p[0] for p in ring_xy) / 4
     cy = sum(p[1] for p in ring_xy) / 4
     parts.append(at(cx, cy) * cap(Circle(15.0) - Circle(7.0)))
-    parts.append(at(*pos["Select"]) * cap(Circle(6.6)))
+    parts.append(at(*pos["Select"]) * cap(Circle(6.0)))
     parts.append(at(*pos["Back"]) * cap(Circle(5.0)))
     parts.append(at(*pos["Home"]) * cap(RectangleRounded(10.0, 10.0, 3.0)))
     parts.append(at(*pos["Play"]) * cap(Circle(5.5)))
     parts.append(at(*pos["Mute"]) * cap(Circle(4.5)))
     up, dn = pos["Volup"], pos["Voldn"]
     parts.append(at((up[0] + dn[0]) / 2, (up[1] + dn[1]) / 2) * cap(RectangleRounded(9.0, 20.0, 4.4)))
-    parts.append(at(*pos["Power"]) * cap(Circle(3.0)))
+    # Power's bump ends 0.9 mm under the head's face, where a fingertip
+    # still reaches it.
+    parts.append(at(*pos["Power"], -0.2) * extrude(Circle(3.0), amount=HEAD_RISE - 0.9 + 0.2))
     return parts
 
 
@@ -189,6 +195,10 @@ def front_part(shell, pos, ref):
     room -= box((px - 4.7, WIDTH), (py - 4.7, HEAD_END + HEAD_SLOPE + 1), (-FACE, 0))
     for x, y in BOARD_SCREWS + END_SCREWS:
         room -= rod(x, y, SPLIT, 0, BOSS)
+    # Ribs across the room: they cut the front wall's bridge into short
+    # spans and stop 0.1 mm over the board.
+    for y in FRONT_RIBS_Y:
+        room -= box((0, WIDTH), (y - 0.6, y + 0.6), (SPLIT + 0.1, 0))
     front -= room
     front -= rod(*pos["Power"], 0, HEAD_RISE + 1, 7.6)
     # Status light: a dimple in the head.
@@ -197,6 +207,8 @@ def front_part(shell, pos, ref):
     for part, dia in IR_HOLES.items():
         x = ref[part][0] + (IR_LED_AXIS if part == "D1" else 0.0)
         front -= at(x, 0, IR_Z) * Rot(90, 0, 0) * Cylinder(dia / 2, 6.0)
+        # Open down to the split, so the front lifts straight off the parts.
+        front -= box((x - dia / 2, x + dia / 2), (-3, 3), (SPLIT - 1, IR_Z))
     for key in keys(pos):
         front += key
     for x, y in BOARD_SCREWS + END_SCREWS:
@@ -215,10 +227,14 @@ def back_part(shell):
     under = column(2.0 + LEDGE) & above_board_end & box((-5, 45), (-5, 160), (floor, SPLIT))
     # Hollow down to a wall of BACK_WALL. The ribs and the screw posts
     # stand on that wall and reach up to the board.
+    # The hollow stops 3.5 mm short of the board's end: the door's groove
+    # and the fingernail slots are cut into the solid behind it. The
+    # battery wires' ends get a shallow room there.
     under += (column(4.0) & (Pos(0, 0, BACK_WALL) * slab(front=False))
-              & box((-5, 45), (-5, BOARD_END - 0.5), (-50, floor + 0.2)))
+              & box((-5, 45), (-5, BOARD_END - 3.5), (-50, floor + 0.2)))
+    under += column(4.0) & box((-5, 45), (BOARD_END - 3.6, BOARD_END - 0.5), (floor - 1.5, floor + 0.2))
     for y in RIBS_Y:
-        under -= box((0, WIDTH), (y - 0.6, y + 0.6), (-50, SPLIT - BOARD))
+        under -= box((0, WIDTH), (y - 0.6, y + 0.6), (-50, SPLIT - BOARD - RIB_DROP))
     for x, y in BOARD_SCREWS:
         under -= rod(x, y, -50, SPLIT - BOARD, POST)
     # The IR LED's clipped leads stick out under the board at the top end.
@@ -240,7 +256,7 @@ def back_part(shell):
     back -= at(mid - 4.5, DOOR_Y[0], ledge - NOSE) * Rot(0, 90, 0) * Cylinder(
         NOSE + 0.15, 9.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
     for x0 in (mid - 10.5, mid + 5.5):
-        back -= box((x0, x0 + 5.0), (DOOR_Y[0] - 2.5, DOOR_Y[0] + 0.1), (-BATTERY - 1, ledge + 0.5))
+        back -= box((x0, x0 + 5.0), (DOOR_Y[0] - 2.5, DOOR_Y[0] + 1.0), (-BATTERY - 1, ledge + 0.5))
     return back
 
 
@@ -253,13 +269,15 @@ def door_part():
     ledge = -BATTERY + DOOR
     mid = WIDTH / 2
     top = DOOR_Y[0] + FIT
-    door = box((DOOR_X[0] + FIT, DOOR_X[1] - FIT), (top, DOOR_Y[1] - FIT), (-BATTERY, ledge))
+    # Only 0.1 mm of play at the tab end, so the snap cannot back out of
+    # its groove.
+    door = box((DOOR_X[0] + FIT, DOOR_X[1] - FIT), (top, DOOR_Y[1] - 0.1), (-BATTERY, ledge))
     for x0, x1 in door_tabs():
-        door += box((x0, x1), (DOOR_Y[1] - FIT - 0.1, DOOR_Y[1] + 1.2), (ledge - 0.8, ledge))
+        door += box((x0, x1), (DOOR_Y[1] - 0.2, DOOR_Y[1] + 1.2), (ledge - 0.8, ledge))
     # A slot leaves a bar along the top edge that bends back as the snap
     # passes the shell's edge.
     door -= box((mid - 11.0, mid + 11.0), (top + SPRING, top + SPRING + 1.0), (-BATTERY - 1, ledge + 1))
-    door += at(mid - 4.0, top, ledge - NOSE) * Rot(0, 90, 0) * Cylinder(
+    door += at(mid - 4.0, top + NOSE - NOSE_OUT, ledge - NOSE) * Rot(0, 90, 0) * Cylinder(
         NOSE, 8.0, align=(Align.CENTER, Align.CENTER, Align.MIN))
     return door
 
