@@ -52,11 +52,10 @@ RIB = 0.5              # the board rests this far off the back's floor
 LEDGE = 0.8            # width of the step the board's edge rests on
 BACK_WALL = 2.0        # back wall under the board
 POST = 6.0             # screw posts in the back half
-RIB_DROP = 0.3         # the ribs stop this far under the board, so a sagging bridge cannot lift it
+POST_DROP = 0.3        # the posts and their ribs stop this far under the board: they print as bridges and may sag
 # Across the front half, between the keys; the last stands on the wall
 # between the board and the battery bay.
-FRONT_RIBS_Y = (30.0, 42.0, 54.0, 66.0, 78.0, BOARD_END + 0.75)
-RIBS_Y = (17.0, 30.0, 42.0, 54.0, 66.0, 78.0, 90.0)
+FRONT_RIBS_Y = (HEAD_END + HEAD_SLOPE + 0.7, 30.0, 42.0, 54.0, 66.0, 78.0, BOARD_END + 0.75)
 
 # M2 x 5 self-tapping screws from the back: 2.0 mm under the head, through
 # the board, 2.0 mm into a boss in the front half. The pilot is 0.5 mm
@@ -226,22 +225,23 @@ def back_part(shell):
     back = shell - (Pos(0, 0, SPLIT) * half)
     above_board_end = box((-5, WIDTH + 5), (-5, BOARD_END + BOARD_GAP), (-50, 50))
     # The board's pocket, then a shallower room under it. The step between
-    # them and the ribs carry the board.
+    # them carries the board.
     back -= column(2.0 - BOARD_GAP) & above_board_end & box((-5, 45), (-5, 160), (SPLIT - BOARD, SPLIT + 1))
     floor = SPLIT - BOARD - RIB
     under = column(2.0 + LEDGE) & above_board_end & box((-5, 45), (-5, 160), (floor, SPLIT))
-    # Hollow down to a wall of BACK_WALL. The ribs and the screw posts
-    # stand on that wall and reach up to the board.
+    # Hollow down to a wall of BACK_WALL. The screw posts stand on that
+    # wall and stop just under the board.
     # The hollow stops 3.5 mm short of the board's end: the door's groove
     # and the fingernail slots are cut into the solid behind it. The
     # battery wires' ends get a shallow room there.
     under += (column(4.0) & (Pos(0, 0, BACK_WALL) * slab(front=False))
               & box((-5, 45), (-5, BOARD_END - 3.5), (-50, floor + 0.2)))
     under += column(4.0) & box((-5, 45), (BOARD_END - 3.6, BOARD_END - 0.5), (floor - 1.5, floor + 0.2))
-    for y in RIBS_Y:
-        under -= box((0, WIDTH), (y - 0.6, y + 0.6), (-50, SPLIT - BOARD - RIB_DROP))
+    # A rib from wall to wall through each post, so the post prints on a
+    # bridge and not as a disc hanging off one wall.
     for x, y in BOARD_SCREWS:
-        under -= rod(x, y, -50, SPLIT - BOARD, POST)
+        under -= rod(x, y, -50, SPLIT - BOARD - POST_DROP, POST)
+        under -= box((0, WIDTH), (y - 0.6, y + 0.6), (-50, SPLIT - BOARD - POST_DROP))
     # The IR LED's clipped leads stick out under the board at the top end.
     under += column(2.0 + LEDGE) & box((-5, 45), (-5, 22), (floor - 1.2, SPLIT - BOARD))
     back -= under
