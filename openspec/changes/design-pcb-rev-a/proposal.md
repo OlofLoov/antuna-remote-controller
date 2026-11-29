@@ -18,8 +18,8 @@ before layout.
   found, and one alternate (design.md, from
   `docs/research/pcb-components/`).
 - The pin plan for the nRF54L15 module.
-- Power checks: supply range, reset margin under IR bursts, IR LED
-  current, status light at low voltage, and a current budget.
+- Power checks: supply range, reset margin, status light at low
+  voltage, and a current budget.
 - A height check for the 11 mm body.
 - A KiCad 10 project in `hardware/pcb/` with a repo-local symbol and
   footprint library, the schematic, and ERC in CI.
@@ -32,7 +32,7 @@ Out of scope:
 - The enclosure model. The enclosure change reads this board's placement
   export.
 - Product firmware. This change only needs test firmware that prints key
-  changes and sends IR.
+  changes and advertises over Bluetooth.
 - Certification testing.
 
 ## Capabilities
@@ -51,8 +51,8 @@ None.
 - New: `hardware/pcb/` (KiCad project and library), a KiCad ERC step in CI
   and in `scripts/fast-checks.sh`.
 - Implements the board side of `define-keys-and-layout` and `define-power`.
-- Layout was to wait for `prove-the-apple-tv-link` to show that the IR
-  codes and Bluetooth codes work. The owner waived
+- Layout was to wait for `prove-the-apple-tv-link` to show that the
+  Bluetooth codes work. The owner waived
   that on 2026-11-26; the board is built by script, so a change from the
   bench rebuilds it. No order before the bench passes.
 - LCSC has no stock of the module (2026-11-26). It is ordered through

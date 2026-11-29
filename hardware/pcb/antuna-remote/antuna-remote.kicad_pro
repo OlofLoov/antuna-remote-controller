@@ -326,14 +326,6 @@
       {
         "netclass": "Power",
         "pattern": "/GND"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "/IR_A"
-      },
-      {
-        "netclass": "Power",
-        "pattern": "/IR_K"
       }
     ]
   },

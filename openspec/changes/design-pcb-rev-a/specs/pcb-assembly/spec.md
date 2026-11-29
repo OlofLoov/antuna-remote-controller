@@ -1,12 +1,12 @@
 ## ADDED Requirements
 
 ### Requirement: Arrives assembled
-A rev A board SHALL arrive from the assembler with every part fitted, so that at most the two wires to the battery contacts and, if the assembler cannot fit it, the IR LED's two leads are soldered by hand.
+A rev A board SHALL arrive from the assembler with every part fitted, so that only the two wires to the battery contacts are soldered by hand.
 
 #### Scenario: Unboxing boards
 - **GIVEN** a delivery of assembled rev A boards
 - **WHEN** the owner counts what is left to fit
-- **THEN** it is the two battery wires, plus the IR LED only if the order said so
+- **THEN** it is the two battery wires and nothing else
 
 ### Requirement: Programs without a connector
 A board SHALL be programmed and debugged through pads that a spring-pin cable presses onto, with no connector soldered on.
@@ -17,11 +17,11 @@ A board SHALL be programmed and debugged through pads that a spring-pin cable pr
 - **THEN** the firmware runs and the board advertises over Bluetooth
 
 ### Requirement: Fits under 11 mm
-Every part on the board SHALL sit on its top side and stand no more than 2.1 mm above the board, except the IR LED at the top edge, so the remote stays within 11 mm over the keys and at its top end.
+Every part on the board SHALL sit on its top side and stand no more than 2.1 mm above the board, so the remote stays within 11 mm over the keys and at its top end.
 
 #### Scenario: Caliper on a board
 - **GIVEN** an assembled board
-- **WHEN** the tallest part on the top side is measured, the IR LED aside
+- **WHEN** the tallest part on the top side is measured
 - **THEN** it stands no more than 2.1 mm above the board, and the bottom side has no parts
 
 ### Requirement: Each key reads alone and together
@@ -37,13 +37,13 @@ A board in its enclosure SHALL keep its Bluetooth link to an Apple TV 10 m away 
 
 #### Scenario: Far end of the room
 - **GIVEN** a paired remote held at its battery end 10 m from the Apple TV
-- **WHEN** the user presses right 20 times, pointing the remote away from the Apple TV so infrared cannot reach it
+- **WHEN** the user presses right 20 times, pointing the remote away from the Apple TV
 - **THEN** the focus moves 20 times
 
 ### Requirement: Low cells keep it running
-The board SHALL keep running, without resetting, through infrared bursts from cells at 2.0 V.
+The board SHALL keep running, without resetting, while it sends over Bluetooth from cells at 2.0 V.
 
-#### Scenario: A burst on tired cells
+#### Scenario: Presses on tired cells
 - **GIVEN** a board powered from a 2.0 V supply with 2 Ohm in series, standing in for two worn AAA cells
-- **WHEN** it sends 50 infrared frames back to back
+- **WHEN** it sends 50 key presses back to back to a paired Apple TV
 - **THEN** it does not reset, and its supply never drops below 1.8 V on a scope

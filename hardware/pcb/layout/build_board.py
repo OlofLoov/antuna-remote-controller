@@ -39,7 +39,7 @@ LEFT, RIGHT, TOP, BOTTOM = 2.0, 38.0, 2.0, 100.0
 CORNER_R = 9.0  # the shell's 11 mm corner, 2 mm in
 # The module's antenna end must sit on a board edge (Raytac AN54LQ datasheet
 # v1.3, section 2.3), so the board steps down to it at the top left. Right
-# of the step the board reaches the top edge for the IR LED.
+# of the step the board reaches the top edge, as the shell does.
 MODULE_TOP = 5.0
 STEP_X = 19.4
 # Raytac's drawing has the module near the left of the board and at least
@@ -87,17 +87,7 @@ PARTS = {
     "L1": (MODULE_LEFT - 2.9, u1_left(9)[1] + 0.1, 180),
     "C2": (MODULE_LEFT - 0.6, u1_left(10)[1] + 0.4, 90),
     "Y1": (MODULE_LEFT - 1.3, u1_left(13)[1] + 1.35, 90),
-    # IR LED laid flat with its lens in the shell's top wall, on the part
-    # of the board right of the step.
-    "D1": (24.4, 10.6, 180),
-    # IR drive below the LED: the pulse runs C1, R1, D1, Q1 and back to
-    # C1's ground pad, straight under Q1's source.
-    "R2": (23.9, 14.6, 180),
-    "Q1": (27.4, 15.7, 0),
-    "R1": (21.5, 17.6, 90),
-    "C1": (25.0, 18.7, 0),
-    "TP3": (19.0, 19.2, 0),
-    # Status light on the top face, centred, under the IR LED.
+    # Status light on the top face, centred.
     "D2": (20.0, 14.0, 0),
     "R3": (18.2, 16.3, 0),
     # Programming pads below Power.
@@ -168,8 +158,6 @@ PREROUTES = [
     ("/XL2", 0.15, [u1_left(13), (u1_left(13)[0] - 0.6, u1_left(13)[1]),
                     (u1_left(13)[0] - 0.6, PARTS["Y1"][1] + 0.9),
                     (PARTS["Y1"][0] + 0.8, PARTS["Y1"][1] + 1.25)]),
-    # Q1's source to C1's ground pad, the IR pulse's way back.
-    ("/GND", 0.4, [(PARTS["Q1"][0] - 0.94, PARTS["Q1"][1] + 0.95), (PARTS["C1"][0] + 1.47, PARTS["C1"][1])]),
     ("/SWDIO", 0.2, [j1_pad(-1, -1), (j1_pad(-1, -1)[0], J1_PADS[1] - 0.6)]),
     ("/SWDCLK", 0.2, [j1_pad(0, -1), (j1_pad(0, -1)[0], J1_PADS[1] - 0.6)]),
     ("/VBAT", 0.2, [j1_pad(-1, 1), (j1_pad(-1, 1)[0], J1_PADS[3] + 0.6)]),
@@ -475,10 +463,9 @@ def place(board, parts, nets):
                 sys.exit(f"{ref}: 3D model {model.m_Filename} is not in hardware/pcb/lib/models")
         if ref == "BT1":
             fp.SetExcludedFromPosFiles(True)  # wires, soldered at home
-        if (ref[0] in "RCL" or ref == "D2") and ref != "C1":
+        if ref[0] in "RCL" or ref == "D2":
             # Small parts meet the pours through thermal spokes, so both
             # ends heat alike in reflow and the part does not stand up.
-            # C1 carries the IR pulses and stays solid.
             for pad in fp.Pads():
                 pad.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_THERMAL)
         if ref in key_of:
@@ -704,8 +691,8 @@ POINT = re.compile(r'(\(point\s+\(at ([-\d.]+) ([-\d.]+)\)\s+\(size [-\d.]+\)\s+
 def save(board, path):
     stable_uuids(board)
     pcbnew.SaveBoard(path, board)
-    # pcbnew's Python has no wrapper for footprint points (the IR LED's
-    # body markers), so their ids are set in the file.
+    # pcbnew's Python has no wrapper for footprint points, so their ids
+    # are set in the file.
     ns = uuid.UUID("8c5e1c34-55a3-4d52-9a0e-6c2f7e1b4d90")
     text = open(path).read()
     text = POINT.sub(lambda m: f'{m.group(1)}{uuid.uuid5(ns, "point/" + "/".join(m.groups()[1:]))}"', text)

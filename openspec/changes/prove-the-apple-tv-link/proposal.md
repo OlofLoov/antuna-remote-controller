@@ -19,26 +19,25 @@ summarized in design.md) found two links that can do this without MFi:
   October 2026. It needs a one-time pairing and takes about two seconds to
   reconnect after the remote sleeps.
 
-The owner is happy for the remote to carry both. No source confirms that
-either link reaches a third-party app's up, down, back and play/pause
-handlers, so this change shows both on a dev board, in the tvOS UI and in
-Antuna, before any schematic exists.
+The owner first wanted both, then decided on 2026-11-29 that the remote
+carries Bluetooth only: no IR LED, no line of sight, one link to get
+right. No source confirms that Bluetooth reaches a third-party app's up,
+down, back and play/pause handlers, so this change shows it on a dev
+board, in the tvOS UI and in Antuna. With one link there is no fallback:
+a key that tvOS will not take over Bluetooth has no other way in.
 
-Afterwards the owner knows which links the remote carries, the exact code
-each button sends on each link, and how the two links share a press.
+Afterwards the owner knows the exact code each button sends and how the
+remote comes back after it sleeps.
 
 ## What Changes
 
-- A dev board runs firmware that sends Apple's infrared remote codes
-  through an IR LED, and pairs as a Bluetooth LE HID device with keyboard
-  and consumer control reports.
-- A USB serial shell sends any IR code or HID usage on command, so every
-  key is tried without building a keypad.
-- An IR receiver on the same board captures the Siri Remote's own frames,
-  so the codes the firmware sends are checked against the real remote.
+- A dev board runs firmware that pairs as a Bluetooth LE HID device with
+  keyboard and consumer control reports.
+- A USB serial shell sends any HID usage on command, so every key is
+  tried without building a keypad.
 - A bench session runs the test list in design.md and logs it in
   `docs/bench/`.
-- The `apple-tv-link` capability records what the remote's links must do.
+- The `apple-tv-link` capability records what the remote's link must do.
 
 Out of scope:
 
@@ -51,17 +50,15 @@ Out of scope:
   session.
 - Any change to Antuna. If the bench shows the app needs one, it is
   proposed in the antenna repo.
-- Learning the TV's own IR codes. If the bench shows volume needs it,
-  a later change adds it.
+- Infrared, sending or learning. The owner dropped it on 2026-11-29.
 
 ## Capabilities
 
 ### New Capabilities
 
-- `apple-tv-link`: pairing and setup, which keys each link carries
+- `apple-tv-link`: pairing and setup, which keys the link carries
   (navigation, select, back, play/pause, Home, Power, volume and mute),
-  how a press acts once across two links, and how the remote comes back
-  after sleep.
+  how a press acts once, and how the remote comes back after sleep.
 
 ### Modified Capabilities
 
@@ -71,12 +68,11 @@ None.
 
 - New folder: `firmware/` (the bench firmware). The research report is in
   `docs/research/`.
-- Needs an nRF54L15 DK, a 940 nm IR LED with a MOSFET switch, a 38 kHz
-  IR receiver module, a raw-carrier IR receiver for learning, an Apple TV 4K on tvOS 26 or later with its Siri
+- Needs an nRF54L15 DK, an Apple TV 4K on tvOS 26 or later with its Siri
   Remote, and Antuna installed with the swipe setting on changing channel.
 - Depends on the antenna repo's
   antenna:tv-zap-bar-and-number-entry/swipe-up-and-down-to-change-channel.
-- Changes the repo's hard constraint on links: IR and Bluetooth LE HID are
-  both allowed, decided here.
-- Blocks every PCB change: the links decided here set the radio, the MCU,
-  the IR driver and the key codes.
+- Changes the repo's hard constraint on links: Bluetooth LE HID only,
+  decided here.
+- Blocks every PCB change: the link decided here sets the radio, the MCU
+  and the key codes.

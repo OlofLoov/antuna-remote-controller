@@ -3304,7 +3304,7 @@
 		)
 		(uuid "375b2839-ef24-468e-ba17-7ba96b2b595d")
 	)
-	(text "Keys on P0/P1 (wake), IR LED on P1 (PWM), outputs on P2"
+	(text "Keys on P0/P1 (wake), status light on P2"
 		(exclude_from_sim no)
 		(at 150 26 0)
 		(effects
@@ -3314,17 +3314,6 @@
 			(justify left bottom)
 		)
 		(uuid "b26d1f11-7fad-4a7d-b1dd-5e60d926a194")
-	)
-	(text "IR LED: about 170 mA fresh, 65 mA at 2.0 V"
-		(exclude_from_sim no)
-		(at 20 70 0)
-		(effects
-			(font
-				(size 2 2)
-			)
-			(justify left bottom)
-		)
-		(uuid "b50b7c48-b585-4672-ad95-9d1758393f52")
 	)
 	(no_connect
 		(at 233.68 86.36)
@@ -3392,16 +3381,6 @@
 		)
 		(uuid "0178e0a1-6a80-4cbd-bbc0-391aab963096")
 	)
-	(label "IR_K"
-		(at 68.58 99.06 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "06afdfdc-42c5-4ecf-9881-e3b2eca40feb")
-	)
 	(label "KEY_HOME"
 		(at 248.92 205.74 180)
 		(effects
@@ -3441,26 +3420,6 @@
 			(justify right bottom)
 		)
 		(uuid "15acf83b-3d17-4970-a2c7-0d3994e299cd")
-	)
-	(label "GND"
-		(at 68.58 109.22 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "1755b517-d959-4f6a-a73d-e0b982caf9d1")
-	)
-	(label "IR_A"
-		(at 30.48 87.63 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "17920271-e87d-47fc-925c-46b267e8476e")
 	)
 	(label "VBAT"
 		(at 167.64 77.47 180)
@@ -3526,16 +3485,6 @@
 		)
 		(uuid "276696ad-8390-4afc-860b-6ac737706c40")
 	)
-	(label "IR_LED"
-		(at 88.9 99.06 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "280c8c9c-dce4-497a-a1de-c1de591f1d05")
-	)
 	(label "GND"
 		(at 304.8 205.74 0)
 		(effects
@@ -3545,16 +3494,6 @@
 			(justify left bottom)
 		)
 		(uuid "283d7dbe-934f-4229-9bb8-04afc5929246")
-	)
-	(label "IR_K"
-		(at 41.91 93.98 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "28477440-559a-462d-8290-6b893c6b9e2a")
 	)
 	(label "GND"
 		(at 167.64 74.93 180)
@@ -3686,16 +3625,6 @@
 		)
 		(uuid "4af0b264-1b80-4906-a5e3-21df2fca2498")
 	)
-	(label "VBAT"
-		(at 30.48 80.01 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5099e4f0-1236-4715-8175-aa631f8548a0")
-	)
 	(label "KEY_UP"
 		(at 160.02 185.42 180)
 		(effects
@@ -3776,16 +3705,6 @@
 		)
 		(uuid "64e6a980-64dc-4d25-8154-e33a689c1681")
 	)
-	(label "GND"
-		(at 78.74 113.03 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "6dd0403f-899c-4f27-90f1-1aac241590aa")
-	)
 	(label "VBAT"
 		(at 327.66 40.64 90)
 		(effects
@@ -3847,16 +3766,6 @@
 		(uuid "8170bfc6-2a1a-43ff-97ed-7a1693a79923")
 	)
 	(label "GND"
-		(at 78.74 44.45 270)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "81a1b937-9a9a-4a0b-b831-c61010215406")
-	)
-	(label "GND"
 		(at 167.64 85.09 180)
 		(effects
 			(font
@@ -3867,7 +3776,7 @@
 		(uuid "86cecdc1-a93a-487f-904f-f983ce23bf65")
 	)
 	(label "KEY_SELECT"
-		(at 167.64 64.77 180)
+		(at 167.64 100.33 180)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -3935,16 +3844,6 @@
 			(justify right bottom)
 		)
 		(uuid "9053d195-c133-4e16-b128-0eb6ce65eabc")
-	)
-	(label "IR_LED"
-		(at 78.74 105.41 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "9151f961-255d-420d-ab60-4369ba29539b")
 	)
 	(label "KEY_PLAY"
 		(at 294.64 205.74 180)
@@ -4026,16 +3925,6 @@
 		)
 		(uuid "aedbf7d7-6aa9-4d5a-b9c0-f8fb05f2e991")
 	)
-	(label "IR_A"
-		(at 49.53 93.98 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "b3f4ff3a-3151-4c6a-9ae5-52616a348fa4")
-	)
 	(label "KEY_POWER"
 		(at 233.68 66.04 0)
 		(effects
@@ -4066,14 +3955,8 @@
 		)
 		(uuid "bbcbac4b-0a7b-4ea5-adbb-85a22eded1f4")
 	)
-	(label "IR_LED"
-		(at 167.64 102.87 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
+	(no_connect
+		(at 167.64 102.87)
 		(uuid "bd76b015-4cb8-4114-a2db-947bfb4b9141")
 	)
 	(label "GND"
@@ -4126,18 +4009,8 @@
 		)
 		(uuid "c699df9b-42c8-4192-8ebf-88e3ed809fdd")
 	)
-	(label "VBAT"
-		(at 78.74 36.83 90)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "c75b869d-5cf4-4653-be0d-15caa2ad64bc")
-	)
 	(no_connect
-		(at 167.64 100.33)
+		(at 167.64 64.77)
 		(uuid "c9c209bc-eaa6-4ade-8e73-7c2858839018")
 	)
 	(label "GND"
@@ -4269,241 +4142,6 @@
 			(justify left bottom)
 		)
 		(uuid "fa7e8279-0800-4af3-b754-7d797c58c79e")
-	)
-	(label "IR_LED"
-		(at 60.96 104.14 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "fb83bf77-5983-4bde-84b5-54f7376b5723")
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 78.74 109.22 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "1738ee10-bfdd-4087-b8ab-ee62b848acbb")
-		(property "Reference" "R2"
-			(at 81.28 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100k"
-			(at 81.28 114.3 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric"
-			(at 78.74 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 78.74 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 78.74 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "Holds Q1 off during reset"
-			(at 78.74 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C25803"
-			(at 78.74 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Uniroyal 0603WAF1003T5E"
-			(at 78.74 109.22 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b78bd747-efe6-482d-a63e-67ad40871c4b")
-		)
-		(pin "2"
-			(uuid "1381005f-b040-43db-bac7-88d30c1f289b")
-		)
-		(instances
-			(project "antuna-remote"
-				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
-					(reference "R2")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Transistor_FET:Q_NMOS_GSD")
-		(at 66.04 104.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "19c9a1bf-e36a-455b-b5e1-903949e1393d")
-		(property "Reference" "Q1"
-			(at 68.58 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "AO3416"
-			(at 68.58 109.22 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
-			(at 66.04 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.aosmd.com/res/datasheets/AO3416.pdf"
-			(at 66.04 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 66.04 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C43307"
-			(at 66.04 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "AOS AO3416"
-			(at 66.04 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Alternate" "Vishay Si2312CDS (C142518)"
-			(at 66.04 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "fc84e8e9-edf5-4933-ba61-913b0596db3e")
-		)
-		(pin "2"
-			(uuid "c053f80b-37a4-4801-98aa-bf5c25165cc3")
-		)
-		(pin "3"
-			(uuid "b1aa9cd6-3e1f-4fdd-9804-bd2535a2294f")
-		)
-		(instances
-			(project "antuna-remote"
-				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
-					(reference "Q1")
-					(unit 1)
-				)
-			)
-		)
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -5019,106 +4657,6 @@
 			(project "antuna-remote"
 				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
 					(reference "SW9")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:R")
-		(at 30.48 83.82 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "37aae4fe-8935-4e20-8c35-05be61e3249d")
-		(property "Reference" "R1"
-			(at 33.02 78.74 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10"
-			(at 33.02 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric"
-			(at 30.48 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 30.48 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 30.48 83.82 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C17415"
-			(at 30.48 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Uniroyal 0805W8F100JT5E"
-			(at 30.48 83.82 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b212109d-03a9-403e-9252-6fb243f6af32")
-		)
-		(pin "2"
-			(uuid "29019975-c4bf-4a5e-9ebf-a2186e699a61")
-		)
-		(instances
-			(project "antuna-remote"
-				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
-					(reference "R1")
 					(unit 1)
 				)
 			)
@@ -6723,81 +6261,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector:TestPoint")
-		(at 88.9 99.06 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board yes)
-		(in_pos_files no)
-		(dnp no)
-		(uuid "a62f5aec-5911-43d2-afca-30e4d200db36")
-		(property "Reference" "TP3"
-			(at 91.44 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "IR gate"
-			(at 91.44 104.14 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
-			(at 88.9 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 88.9 99.06 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 88.9 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "ac806d91-c3e2-4da3-b43e-730d2ec8d2f6")
-		)
-		(instances
-			(project "antuna-remote"
-				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
-					(reference "TP3")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Switch:SW_Push")
 		(at 210.82 205.74 0)
 		(unit 1)
@@ -6978,117 +6441,6 @@
 			(project "antuna-remote"
 				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
 					(reference "#FLG02")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:C")
-		(at 78.74 40.64 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "c1717004-f5b5-4f7c-bb9e-80244a80c5eb")
-		(property "Reference" "C1"
-			(at 81.28 35.56 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "100uF"
-			(at 81.28 45.72 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Capacitor_SMD:C_1206_3216Metric"
-			(at 78.74 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 78.74 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 78.74 40.64 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C15008"
-			(at 78.74 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Samsung CL31A107MQHNNNE"
-			(at 78.74 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "Next to D1"
-			(at 78.74 40.64 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "e45d4d7d-f0ef-47ef-a20d-33929ff2904e")
-		)
-		(pin "2"
-			(uuid "6bb52b5a-6369-4b77-8ce5-82efeb877b18")
-		)
-		(instances
-			(project "antuna-remote"
-				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
-					(reference "C1")
 					(unit 1)
 				)
 			)
@@ -7322,128 +6674,6 @@
 			(project "antuna-remote"
 				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
 					(reference "SW1")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Device:LED")
-		(at 45.72 93.98 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "cc00b43f-a591-4765-93cf-5540e7fedbac")
-		(property "Reference" "D1"
-			(at 48.26 88.9 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "TSAL6200"
-			(at 48.26 99.06 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "LED_THT:LED_D5.0mm_Horizontal_O1.27mm_Z3.0mm_IRBlack"
-			(at 45.72 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" "https://www.vishay.com/docs/81010/tsal6200.pdf"
-			(at 45.72 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 45.72 93.98 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "LCSC" "C55528"
-			(at 45.72 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "Vishay TSAL6200"
-			(at 45.72 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Alternate" "Vishay VSMB2948SL (C6604342), less reach"
-			(at 45.72 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Note" "Laid flat at the top edge"
-			(at 45.72 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "61b838cf-adf2-43c1-be54-7435e56824fc")
-		)
-		(pin "2"
-			(uuid "888b6131-4749-48c8-91ad-c628fe2909be")
-		)
-		(instances
-			(project "antuna-remote"
-				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
-					(reference "D1")
 					(unit 1)
 				)
 			)
