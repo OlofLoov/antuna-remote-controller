@@ -143,17 +143,17 @@ requirement.
 
 All parts on the top side. Tallest in the key area: the module at 1.8 mm
 (2.05 mm per Nordic's list) and the switches at 1.7 mm. Stack
-over the keys: 1.2 mm back wall, 0.5 mm of ribs, 1.0 mm board, 1.7 mm
-switch, 0.3 mm clearance, 1.2 mm front wall and caps 1.5 mm proud: about
-6 mm of body and 7.5 mm with the caps.
+over the keys: 0.5 mm of ribs, 1.6 mm board, 1.7 mm switch, 0.3 mm
+clearance and 1.2 mm front wall, 5.3 mm in a body 9 mm thick, with caps
+1.5 mm proud.
 
-Nothing stands taller at the top edge now. The IR LED did, at 5.9 mm,
-and set the head in `define-keys-and-layout` decision 2; the shell
-keeps that head until its next revision.
+Nothing stands taller at the top edge. The IR LED did, at 5.9 mm, and
+the shell had a raised head over it; both are gone and the front is flat
+(`define-keys-and-layout` decision 2).
 
 ### 6. Board
 
-- Two layers, 1.0 mm FR-4, 36 by 98 mm, 2 mm inside the shell all round,
+- Two layers, 1.6 mm FR-4 (JLCPCB's default), 36 by 98 mm, 2 mm inside the shell all round,
   the outline following the shell's top corners and stopping 1 mm short
   of the battery contacts.
 - U1 in the top left corner, antenna end up. Raytac's drawings (datasheet

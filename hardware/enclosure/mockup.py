@@ -3,10 +3,10 @@ together around the board, to judge the grip, the joint and the battery door.
 
     scripts/build-mockup.sh            # writes hardware/enclosure/out/
 
-- front: the key face, the head and the side walls down to the board's top.
+- front: the key face and the side walls down to the board's top.
   The keys are bumps on it, not moving caps.
 - back: the rest of the body, with a pocket for the board, a bay for two
-  AAA cells and six counterbored holes for M2 x 5 self-tapping screws.
+  AAA cells and six counterbored holes for M2 x 6 self-tapping screws.
 - door: the battery door. Two tabs hook in at the bottom end and a sprung
   bar snaps in at the other.
 
@@ -34,18 +34,19 @@ CORNER = 11.0          # front view, all four corners
 BODY = 9.0             # thickness over the keys, front face at z = 0
 BATTERY = 14.0         # thickness at the battery end
 SWELL = (64.0, 96.0)   # the back swells from BODY to BATTERY between these
-HEAD_RISE = 4.2        # the head stands this far above the key face
-HEAD_END, HEAD_SLOPE = 16.0, 4.5     # head is flat to 16 mm, down to the key face at 20.5
 SHOULDER = 6.0         # rounding of the back's edges, the part the palm holds
 FRONT_EDGE = 1.5       # rounding of the front's edges
 CAP = 1.5              # key bumps stand this far above the key face
+GUARD = 1.5            # the ring around Power stands this far above the key face
+GUARD_BORE, GUARD_WALL = 7.6, 1.0
+POWER_DROP = 0.9       # Power's bump ends this far under the ring's top
 WALL = 1.6             # side walls
 FACE = 1.2             # front wall, over the switches
 
 # Inside, from the key face down: front wall, 0.3 mm clear, the 1.7 mm
 # switches, then the board. The two halves meet at the board's top.
 SPLIT = -(FACE + 0.3 + 1.7)
-BOARD = 1.0
+BOARD = 1.6            # JLCPCB's default thickness
 BOARD_GAP = 0.3        # around the board's edge
 BOARD_END = 100.0      # the board's bottom edge
 RIB = 0.5              # the board rests this far off the back's floor
@@ -54,14 +55,15 @@ BACK_WALL = 2.0        # back wall under the board
 POST = 6.0             # screw posts in the back half
 POST_DROP = 0.3        # the posts stop this far under the board: they print as bridges and may sag
 SKIN = 0.2             # one layer left over each post's screw hole
-# Across the front half, between the keys; the last stands on the wall
-# between the board and the battery bay.
-FRONT_RIBS_Y = (HEAD_END + HEAD_SLOPE + 0.7, 30.0, 42.0, 54.0, 66.0, 78.0, BOARD_END + 0.75)
+# Across the front half, between the keys; the first runs between Power
+# and the d-pad, the last stands on the wall between the board and the
+# battery bay.
+FRONT_RIBS_Y = (21.2, 30.0, 42.0, 54.0, 66.0, 78.0, BOARD_END + 0.75)
 
-# M2 x 5 self-tapping screws from the back: 2.0 mm under the head, through
+# M2 x 6 self-tapping screws from the back: 2.4 mm under the head, through
 # the board, 2.0 mm into a boss in the front half. The pilot is 0.5 mm
 # deeper than the screw reaches.
-SCREW_SEAT = SPLIT - BOARD - 2.0
+SCREW_SEAT = SPLIT - BOARD - 2.4
 SCREW_CLEAR, SCREW_HEAD, SCREW_PILOT, BOSS = 2.3, 4.2, 1.7, 4.6
 BOARD_SCREWS = [(35.0, 25.0), (5.0, 52.0), (35.0, 68.0), (5.0, 82.0)]   # HOLES in build_board.py
 END_SCREWS = [(4.6, 143.0), (35.4, 143.0)]
@@ -115,7 +117,7 @@ def slab(front=True, back=True):
     """The side profile swept across the width. With front or back off,
     that face is left far away."""
     far = 30.0
-    top = [(-5, HEAD_RISE), (HEAD_END, HEAD_RISE), (HEAD_END + HEAD_SLOPE, 0), (LENGTH + 5, 0)]
+    top = [(-5, 0), (LENGTH + 5, 0)]
     bottom = [(LENGTH + 5, -BATTERY), (SWELL[1], -BATTERY), (SWELL[0], -BODY), (-5, -BODY)]
     if not front:
         top = [(-5, far), (LENGTH + 5, far)]
@@ -129,8 +131,6 @@ def slab(front=True, back=True):
         return [v for v in face.vertices()
                 if any(abs(v.X - x) < 1e-6 and abs(v.Y - y) < 1e-6 for x, y in points)]
 
-    if front:
-        face = fillet(corners(top[1:3]), 3.0)
     if back:
         face = fillet(corners(bottom[1:3]), 40.0)
     side = Plane(origin=(0, 0, 0), x_dir=(0, -1, 0), z_dir=(-1, 0, 0))
@@ -167,9 +167,11 @@ def keys(pos):
     parts.append(at(*pos["Mute"]) * cap(Circle(4.5)))
     up, dn = pos["Volup"], pos["Voldn"]
     parts.append(at((up[0] + dn[0]) / 2, (up[1] + dn[1]) / 2) * cap(RectangleRounded(9.0, 20.0, 4.4)))
-    # Power's bump ends 0.9 mm under the head's face, where a fingertip
-    # still reaches it.
-    parts.append(at(*pos["Power"], -0.2) * extrude(Circle(3.0), amount=HEAD_RISE - 0.9 + 0.2))
+    # Power sits in a ring as tall as the other keys, and ends under the
+    # ring's top, where a fingertip still reaches it.
+    ring = Circle(GUARD_BORE / 2 + GUARD_WALL) - Circle(GUARD_BORE / 2)
+    parts.append(at(*pos["Power"], -0.2) * extrude(ring, amount=GUARD + 0.2))
+    parts.append(at(*pos["Power"], -0.2) * extrude(Circle(3.0), amount=GUARD - POWER_DROP + 0.2))
     return parts
 
 
@@ -180,27 +182,16 @@ def rod(x, y, z0, z1, dia):
 def front_part(shell, pos, ref):
     half = Box(200, 400, 100, align=(Align.CENTER, Align.CENTER, Align.MIN))
     front = shell & (Pos(0, 0, SPLIT) * half)
-    # Hollow, with the front wall following the head.
     room = column(WALL) & (Pos(0, 0, -FACE) * slab(back=False)) & (Pos(0, 0, SPLIT - 1) * half)
-    # Power's recess is a cup that reaches down into the room.
-    cup = rod(*pos["Power"], -FACE, HEAD_RISE, 9.4)
-    room -= cup
-    # The cup's floor runs on to the side wall and to the front wall below
-    # the head, so it does not start in mid-air on the printer.
-    px, py = pos["Power"]
-    room -= box((px - 5.1, WIDTH), (py - 4.7, HEAD_END + HEAD_SLOPE + 1), (-FACE, 0))
     for x, y in BOARD_SCREWS + END_SCREWS:
         room -= rod(x, y, SPLIT, 0, BOSS)
     # Ribs across the room, from the bed up: they cut the front wall's
     # bridge into short spans, and they rest on the board's top face.
     for y in FRONT_RIBS_Y:
         room -= box((0, WIDTH), (y - 0.6, y + 0.6), (SPLIT - 1, 0))
-    # A leg under the free edge of Power's floor.
-    room -= box((px - 5.1, px - 4.1), (py - 2.4, py + 2.4), (SPLIT - 1, 0))
     front -= room
-    front -= rod(*pos["Power"], 0, HEAD_RISE + 1, 7.6)
-    # Status light: a dimple in the head.
-    front -= at(*ref["D2"], HEAD_RISE) * Cylinder(1.0, 0.8)
+    # Status light: a dimple in the key face.
+    front -= at(*ref["D2"]) * Cylinder(1.0, 0.8)
     for key in keys(pos):
         front += key
     for x, y in BOARD_SCREWS + END_SCREWS:
