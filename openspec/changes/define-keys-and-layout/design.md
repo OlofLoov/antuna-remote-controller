@@ -177,10 +177,13 @@ parts, and `scripts/build-mockup.sh` writes them as STEP and STL:
   off the LED.
 - The back half: the rest of the body, with a pocket the board drops
   into. Under the board it is hollow down to a 2 mm wall. The board
-  rests on the pocket's ledge. A post round each of its screws takes
-  the screw's head, on a rib that runs from wall to wall. Posts and
-  ribs stop 0.3 mm under the board: they print as bridges, and a
-  bridge that sags must not lift the board. The hollow
+  rests on the pocket's ledge. A beam 6 mm wide crosses from wall to
+  wall at each of its screws and takes the screw's head. A disc on a
+  narrow rib was tried first, and the slicer flagged the disc's sides
+  as hanging. The beams stop 0.3 mm under the board: they print as
+  bridges, and a bridge that sags must not lift the board. Each
+  beam's first layer is left whole over its screw hole, and the screw
+  pushes through it. The hollow
   ends 3.5 mm short of the board's end, so the door's groove and the
   fingernail slots are cut in solid. The battery end is solid around
   the bay.
@@ -229,8 +232,8 @@ front half; two more beside the battery bay, at 4.6/143 and 35.4/143 mm,
 hold the bottom end shut. Each has 2.0 mm of back under its head and
 2.0 mm of thread in its boss, and the pilot hole runs 0.5 mm past the
 screw's tip. The board lies in its pocket, clamped
-between the front half's bosses above and the back half's posts and
-ribs below, so it needs no notches. The top left
+between the front half's bosses above and the back half's beams
+below, so it needs no notches. The top left
 corner has no screw, since steel beside the antenna detunes it. The
 prototype shows whether that corner gapes; a printed hook there is the
 fix if it does. The PCB sits 2 mm inside the outline all round.

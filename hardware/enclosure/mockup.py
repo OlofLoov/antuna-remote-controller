@@ -52,7 +52,8 @@ RIB = 0.5              # the board rests this far off the back's floor
 LEDGE = 0.8            # width of the step the board's edge rests on
 BACK_WALL = 2.0        # back wall under the board
 POST = 6.0             # screw posts in the back half
-POST_DROP = 0.3        # the posts and their ribs stop this far under the board: they print as bridges and may sag
+POST_DROP = 0.3        # the posts stop this far under the board: they print as bridges and may sag
+SKIN = 0.2             # one layer left over each post's screw hole
 # Across the front half, between the keys; the last stands on the wall
 # between the board and the battery bay.
 FRONT_RIBS_Y = (HEAD_END + HEAD_SLOPE + 0.7, 30.0, 42.0, 54.0, 66.0, 78.0, BOARD_END + 0.75)
@@ -237,16 +238,21 @@ def back_part(shell):
     under += (column(4.0) & (Pos(0, 0, BACK_WALL) * slab(front=False))
               & box((-5, 45), (-5, BOARD_END - 3.5), (-50, floor + 0.2)))
     under += column(4.0) & box((-5, 45), (BOARD_END - 3.6, BOARD_END - 0.5), (floor - 1.5, floor + 0.2))
-    # A rib from wall to wall through each post, so the post prints on a
-    # bridge and not as a disc hanging off one wall.
+    # Each post is a beam from wall to wall, as wide as the post: its
+    # first layer prints as one plain bridge.
     for x, y in BOARD_SCREWS:
-        under -= rod(x, y, -50, SPLIT - BOARD - POST_DROP, POST)
-        under -= box((0, WIDTH), (y - 0.6, y + 0.6), (-50, SPLIT - BOARD - POST_DROP))
+        under -= box((0, WIDTH), (y - POST / 2, y + POST / 2), (-50, SPLIT - BOARD - POST_DROP))
     # The IR LED's clipped leads stick out under the board at the top end.
     under += column(2.0 + LEDGE) & box((-5, 45), (-5, 22), (floor - 1.2, SPLIT - BOARD))
     back -= under
-    for x, y in BOARD_SCREWS + END_SCREWS:
+    # The beam's first layer stays whole over each screw hole, so the
+    # bridge has no hole to print around. The screw pushes through it.
+    skin = SPLIT - BOARD - POST_DROP - SKIN
+    for x, y in BOARD_SCREWS:
+        back -= rod(x, y, SCREW_SEAT, skin, SCREW_CLEAR)
+    for x, y in END_SCREWS:
         back -= rod(x, y, SCREW_SEAT, SPLIT + 1, SCREW_CLEAR)
+    for x, y in BOARD_SCREWS + END_SCREWS:
         back -= rod(x, y, -BATTERY - 1, SCREW_SEAT, SCREW_HEAD)
 
     # Battery bay, open to the front half and to the door.
