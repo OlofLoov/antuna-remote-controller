@@ -12,6 +12,7 @@
 - [x] 2.5 Rebuild `mockup.py` as a hollow shell in three parts with screws and a battery door, and check the board against it in the build (`fit.py`)
 - [ ] 2.6 Print the three parts (PLA or PETG, 0.2 mm layers, no supports), fit six M2 by 5 mm self-tapping screws and two AAA cells, try it with three hand sizes, and log it in `docs/bench/` citing `form-factor/balanced-in-the-hand`, `form-factor/thumb-reaches-the-viewing-keys` and `form-factor/battery-door-without-tools`
 - [ ] 2.7 Update the board and design.md with what the prototype showed
+- [ ] 2.8 Rebuild the shell with a flat front, now that no part needs the head, and for a 1.6 mm board (JLCPCB's default thickness)
 
 ## 3. Built in rev A
 

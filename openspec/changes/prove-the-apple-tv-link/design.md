@@ -1,7 +1,7 @@
 ## Context
 
-Target: dev board only, no PCB revision. The question is which links a
-simple remote uses to drive tvOS and Antuna, and what each button sends.
+Target: dev board only, no PCB revision. The question is whether
+Bluetooth alone drives tvOS and Antuna, and what each button sends.
 
 What we know, from the research of 2026-11-25:
 
@@ -36,61 +36,45 @@ What we know, from the research of 2026-11-25:
 
 ## Goals / Non-Goals
 
-Goals: a logged pass or fail for each requirement over each link on a named
-tvOS version; the code each button sends on each link; a rule for which
-link carries a press.
+Goals: a logged pass or fail for each requirement on a named tvOS
+version, and the code each button sends.
 
 Non-goals: key layout, enclosure, certification, a full power budget.
 
 ## Decisions
 
-### 1. Links: infrared and Bluetooth LE HID, both on the bench
+### 1. Link: Bluetooth LE HID only
 
 | Option | Setup | Line of sight | Parts | Certification if sold | Verdict |
 |--------|-------|---------------|-------|-----------------------|---------|
-| IR, Apple codes | None | Yes | MCU, IR LED, transistor | EMC self-declaration, no radio rules | Bench |
-| IR, Learn Remote | One pass in Settings | Yes | Same | Same | Fallback for IR |
+| IR, Apple codes | None | Yes | MCU, IR LED, transistor | EMC self-declaration, no radio rules | Dropped by the owner |
+| IR, Learn Remote | One pass in Settings | Yes | Same | Same | Dropped with it |
 | BLE HID | Pair once in Settings | No | Pre-certified module | Radio declaration, Bluetooth SIG listing | Bench |
 | HDMI-CEC | Enable CEC | No | Always-on HDMI box plus a second link | Depends on the box | Rejected |
 | Companion or MRP | PIN pairing | No | Wi-Fi MCU and a private crypto stack | Radio declaration | Rejected |
 | HomeKit, Matter, Thread | Home app | No | Thread module | Radio declaration | Rejected, no navigation |
 | BLE game controller | Pair | No | Module plus MFi | MFi | Rejected |
 
-The PCB carries IR only, BLE only, or both, depending on the bench result.
-If both, decision 4 applies.
+The research put IR first, as the link with no setup and no radio rules,
+and the first plan carried both. The owner decided on 2026-11-29 that the
+remote carries Bluetooth only: one link, no line of sight, no LED in the
+top end, and a board with five parts fewer. What it gives up is use
+before pairing and a second way in for a key tvOS will not take over
+Bluetooth. The bench shows whether any key is in that position.
 
-### 2. Bench hardware: Nordic nRF54L15 DK with an IR transmitter and receiver
+### 2. Bench hardware: Nordic nRF54L15 DK
 
 The PCB will use a Raytac AN54LQ-15 module (nRF54L15), chosen from
 datasheets in `docs/research/pcb-components/ble_module.md`, so the bench
-runs the same chip. The DK has an on-board debugger, and the nRF54L15's
-PWM makes the 38 kHz carrier in hardware. Two pin rules from the
-nRF54L15 carry over to the PCB and apply on the bench too: the PWM only
-drives P1 pins, and only P0 and P1 pins can wake the chip. The IR parts
-sit on a breadboard on the DK's header.
+runs the same chip. The DK has an on-board debugger. One pin rule from
+the nRF54L15 carries over to the PCB: only P0 and P1 pins can wake the
+chip.
 
 - Board: Nordic nRF54L15 DK,
   https://www.nordicsemi.com/Products/Development-hardware/nRF54L15-DK.
   Optional: Raytac AN54LQ-DB-15 (the module itself on a small board, a
   Zephyr target `raytac/an54lq_db_15`), to check the module's antenna
-  and current. Alternate: nRF52 DK (nRF52832), if the PCB falls back to
-  the MDBT42Q module. Source: Mouser or Digi-Key.
-- IR LED: Vishay TSAL6200, 940 nm, half angle 17 degrees, 72 mW/sr typical
-  at 100 mA, forward voltage 1.35 V typical and 1.6 V max at 100 mA,
-  https://www.vishay.com/docs/81010/tsal6200.pdf. Alternate: Vishay
-  VSMB2948SL side-looking SMD (less reach, about 6 m typical). Source: Mouser.
-- LED switch: AOS AO3416 N-channel MOSFET, at most 34 mOhm with 1.8 V on
-  the gate, so a GPIO turns it fully on even from low cells,
-  https://www.aosmd.com/res/datasheets/AO3416.pdf. Alternate: Vishay
-  Si2312CDS. Series resistor 10 Ohm: about 170 mA from fresh cells, inside
-  the LED's pulse rating, and about 65 mA at 2.0 V. Source: Mouser.
-- IR receiver for capture: Vishay TSOP38238, 38 kHz, decoded output,
-  https://www.vishay.com/docs/82491/tsop382.pdf, on the DK's 3.3 V. Used to
-  capture the Siri Remote's frames and check our own.
-- IR receiver for learning: Vishay TSMP96000, which outputs the raw carrier
-  (30 to 60 kHz) and runs from 2.0 V,
-  https://www.vishay.com/docs/82713/tsmp96000.pdf. It is the part planned
-  for the PCB, so the bench tries learning a TV's volume codes with it.
+  and current. Source: Mouser or Digi-Key.
 
 ### 3. Bench firmware: Zephyr through the nRF Connect SDK
 
@@ -101,100 +85,68 @@ Starting point: nRF Desktop in the nRF Connect SDK (v3.4.0 LTS, July
   control report with a 16-bit usage field, so usages above 0xFF are not
   cropped. LE Secure Connections with Just Works bonding, bond keys in
   flash, a short ASCII device name.
-- IR: Apple NEC frames from the PWM peripheral on a P1 pin, address 0xEE 0x87, remote
-  ID set from the shell (default 0x8C, the Siri Remote's), parity bit
-  computed, NEC repeat frames every 108 ms while a key is held.
-- IR capture: the receiver's output on a P1 pin, timed with a GPIOTE and
-  timer capture, and decoded into
-  address, command and remote ID, printed on the shell.
-- Shell: `ir <command> [hold-ms]`, `ir-id <id>`, `hid key <usage> [hold-ms]`,
-  `hid consumer <usage> [hold-ms]`, `capture`, plus a script that runs the
-  test list from the Mac.
+- Shell: `hid key <usage> [hold-ms]`, `hid consumer <usage> [hold-ms]`,
+  plus a script that runs the test list from the Mac.
 - The SDK version is pinned in `firmware/west.yml`.
 
 Starting codes per button:
 
-| Button | IR command (ID 0x8C) | BLE consumer | BLE keyboard alternative |
-|--------|----------------------|--------------|--------------------------|
-| Up | 0x0A | Menu Up 0x42 | Up Arrow |
-| Down | 0x0C | Menu Down 0x43 | Down Arrow |
-| Left | 0x09 | Menu Left 0x44 | Left Arrow |
-| Right | 0x06 | Menu Right 0x45 | Right Arrow |
-| Select | 0x5C | Menu Pick 0x41 | Return |
-| Back | 0x03 | Menu Escape 0x46 | Escape |
-| Play/Pause | 0x5F | Play/Pause 0xCD | none |
-| Home | 0x40 on address 0xE5 0x87 | Menu 0x40 | none |
-| Power | 0x2A on address 0xE5 0x87 (off) | System Sleep 0x82, then Sleep 0x32, then Power 0x30 | none |
-| Volume up | none known | Volume Increment 0xE9 | Volume Up |
-| Volume down | none known | Volume Decrement 0xEA | Volume Down |
-| Mute | none known | Mute 0xE2 | Mute |
+| Button | BLE consumer | BLE keyboard alternative |
+|--------|--------------|--------------------------|
+| Up | Menu Up 0x42 | Up Arrow |
+| Down | Menu Down 0x43 | Down Arrow |
+| Left | Menu Left 0x44 | Left Arrow |
+| Right | Menu Right 0x45 | Right Arrow |
+| Select | Menu Pick 0x41 | Return |
+| Back | Menu Escape 0x46 | Escape |
+| Play/Pause | Play/Pause 0xCD | none |
+| Home | Menu 0x40 | none |
+| Power | System Sleep 0x82, then Sleep 0x32, then Power 0x30 | none |
+| Volume up | Volume Increment 0xE9 | Volume Up |
+| Volume down | Volume Decrement 0xEA | Volume Down |
+| Mute | Mute 0xE2 | Mute |
 
-The Siri Remote sends no IR code of its own for volume. It drives the TV
-either over HDMI-CEC through the Apple TV or with the TV's own IR codes,
-which the Apple TV sets up. Volume over Bluetooth relies on the Apple TV
-passing consumer volume codes on the same way; nothing confirms it yet.
-Options if it does not:
-
-- A. An IR receiver on the remote's PCB, so the remote learns the TV's
-  volume and mute codes once, like a universal remote. One more part and a
-  learning mode in firmware.
-
-The owner decided on 2026-11-25 that the volume keys stay. A remote used
-over IR only has no Bluetooth path for volume at all, so rev A carries the
-IR receiver for A either way. The bench decides whether Bluetooth volume
-also works, which would make learning optional for paired remotes.
+The Siri Remote drives the TV's volume either over HDMI-CEC through the
+Apple TV or with the TV's own IR codes, which the Apple TV sets up. Volume
+from this remote relies on the Apple TV passing consumer volume codes on
+the same way; nothing confirms it yet. The owner decided on 2026-11-25
+that the volume keys stay. If the bench shows the Apple TV does not pass
+them on, the keys have no other path and the layout change decides what
+becomes of them.
 
 ### 4. A press acts once
 
-If the remote carries both links, a press must not reach the Apple TV
-twice. Options:
-
-- A. Bluetooth when connected, IR otherwise. The first press after the
-  remote slept goes over IR while Bluetooth reconnects. Fast first press,
-  works out of line of sight once connected. Risk: a press sent over IR is
-  also queued and sent over Bluetooth when the link comes up.
-- B. IR always, Bluetooth only for buttons IR cannot send. Simple, but
-  loses the reason for having Bluetooth.
-- C. A switch on the remote. Moves the choice to the user.
-
-A is the starting rule. The firmware never queues a press for Bluetooth
-that it already sent over IR. The bench checks it with the "a press acts
-once" scenarios, and the rule is final only after that.
+A press made while Bluetooth is reconnecting is held and sent once when
+the link is up. A press that has waited too long by then is dropped, so a
+key pressed at a sleeping Apple TV does not act long after. The bench
+checks it with the "a press acts once" scenarios and sets how long is
+too long.
 
 ### 5. Test list
 
 Run on the Home screen and in Antuna (full-screen Live, the guide, search,
-a movie), tapped and held, over each link:
+a movie), tapped and held:
 
-1. Capture the Siri Remote's IR frames for the seven buttons and compare
-   them with decision 3's table.
-2. The seven IR codes with ID 0x8C, then with another ID, on an Apple TV
-   that never learned a remote.
-3. Learn Remote with plain NEC codes from the same board.
-4. Held up and down in Live over IR (repeat frames) and over Bluetooth:
-   does Antuna zap once per step, and how fast.
-5. IR wake from sleep, and whether Menu first is needed.
-6. IR range and angle with the Apple TV where it normally sits.
-7. Bluetooth pairing, the seven consumer codes, then the keyboard
-   alternatives, with search focused.
-8. Bluetooth first-press delay after the remote's idle disconnect, and
-   after the Apple TV slept.
-9. Bond survives a power cycle.
-10. Both links on at once with decision 4's rule.
-11. DK current in idle connected and idle disconnected states, as a first
-    number for the power change.
-12. Home, Power and the volume and mute keys over each link, with the
-    Apple TV's volume control set to HDMI-CEC and then to IR.
+1. Bluetooth pairing, the consumer codes, then the keyboard alternatives,
+   with search focused.
+2. Held up and down in Live: does Antuna zap once per step, and how fast.
+3. First-press delay after the remote's idle disconnect, and after the
+   Apple TV slept, and whether that press wakes the Apple TV.
+4. Bond survives a power cycle.
+5. DK current in idle connected and idle disconnected states, as a first
+   number for the power change.
+6. Home, Power and the volume and mute keys, with the Apple TV's volume
+   control set to HDMI-CEC and then to IR.
 
 ## Risks / Trade-offs
 
 - tvOS behavior can change in a point release. The bench log names the
   tvOS version and the session is repeated on each major tvOS.
-- An Apple TV that learned another IR remote may ignore ours. The Learn
-  Remote fallback covers it.
+- With one link, a key tvOS ignores over Bluetooth has no fallback, and
+  the remote does nothing until it is paired.
 - Behavior may differ by Apple TV model. The log names the model.
 
 ## Open Questions
 
-- Whether IR repeat frames give Antuna a smooth held zap or one step.
+- Whether a held key gives Antuna a smooth held zap or one step.
 - Whether consumer Volume Up and Down reach the TV through HDMI-CEC.

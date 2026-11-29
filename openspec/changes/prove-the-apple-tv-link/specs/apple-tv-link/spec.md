@@ -1,18 +1,5 @@
 ## ADDED Requirements
 
-### Requirement: Works over infrared with no setup
-The remote SHALL control an Apple TV 4K over infrared out of the box, with no pairing and no learning step, on an Apple TV that has not been paired with another infrared remote.
-
-#### Scenario: First use
-- **GIVEN** a new remote and an Apple TV 4K showing the Home screen
-- **WHEN** the user points the remote at the Apple TV and presses an arrow
-- **THEN** the focus moves, with nothing set up on the Apple TV first
-
-#### Scenario: Apple TV learned another remote
-- **GIVEN** the Apple TV ignores the remote's infrared because it was paired with or taught another remote
-- **WHEN** the user runs Settings, Remotes and Devices, Learn Remote, and presses the remote's buttons when asked
-- **THEN** the remote controls the Apple TV from then on
-
 ### Requirement: Pairs over Bluetooth from the Apple TV settings
 The remote SHALL pair with an Apple TV 4K from Settings, Remotes and Devices, Bluetooth, with no app, code or dongle, and SHALL show there under its own name.
 
@@ -23,14 +10,14 @@ The remote SHALL pair with an Apple TV 4K from Settings, Remotes and Devices, Bl
 
 #### Scenario: Two Apple TVs in the house
 - **GIVEN** the remote is paired over Bluetooth with one Apple TV and a second Apple TV is in range
-- **WHEN** the user presses keys out of the second Apple TV's line of sight
+- **WHEN** the user presses keys
 - **THEN** only the paired Apple TV reacts
 
 ### Requirement: A press acts once
-The remote SHALL make each button press act once on the Apple TV, whichever link carries it, including while Bluetooth is reconnecting.
+The remote SHALL make each button press act once on the Apple TV, including while Bluetooth is reconnecting.
 
-#### Scenario: Both links reach the Apple TV
-- **GIVEN** the remote is paired over Bluetooth and pointed at the Apple TV
+#### Scenario: A press in the guide
+- **GIVEN** the remote is connected over Bluetooth
 - **WHEN** the user presses down once in Antuna's guide
 - **THEN** the focus moves one row, not two
 
@@ -40,7 +27,7 @@ The remote SHALL make each button press act once on the Apple TV, whichever link
 - **THEN** Antuna moves exactly one channel, and the bench log records how long the press took to act
 
 ### Requirement: Arrows move the focus
-The remote SHALL move the focus up, down, left and right on the Home screen and in Antuna, one step per press, and keep stepping while a key is held, over either link.
+The remote SHALL move the focus up, down, left and right on the Home screen and in Antuna, one step per press, and keep stepping while a key is held.
 
 #### Scenario: Home screen
 - **GIVEN** the Apple TV shows the Home screen
@@ -58,7 +45,7 @@ The remote SHALL move the focus up, down, left and right on the Home screen and 
 - **THEN** the focus leaves the field for the results, as it does with the Siri Remote
 
 ### Requirement: Select and back
-The remote SHALL open the focused item with its select key and go back one screen with its back key, on the Home screen and in Antuna, over either link.
+The remote SHALL open the focused item with its select key and go back one screen with its back key, on the Home screen and in Antuna.
 
 #### Scenario: Open and leave an app
 - **GIVEN** Antuna is focused on the Home screen
@@ -66,7 +53,7 @@ The remote SHALL open the focused item with its select key and go back one scree
 - **THEN** Antuna opens, and back leaves it the way the Siri Remote's back button does
 
 ### Requirement: Play and pause
-The remote SHALL pause and resume playback in Antuna with one key, as the Siri Remote's play/pause button does, over either link.
+The remote SHALL pause and resume playback in Antuna with one key, as the Siri Remote's play/pause button does.
 
 #### Scenario: Pausing a movie
 - **GIVEN** a movie is playing in Antuna
@@ -74,7 +61,7 @@ The remote SHALL pause and resume playback in Antuna with one key, as the Siri R
 - **THEN** the movie pauses, then resumes
 
 ### Requirement: Up and down change channel
-The remote's up and down keys SHALL change channel in Antuna's full-screen Live the way a swipe on the Siri Remote does, with Antuna's swipe setting on changing channel, over either link.
+The remote's up and down keys SHALL change channel in Antuna's full-screen Live the way a swipe on the Siri Remote does, with Antuna's swipe setting on changing channel.
 
 #### Scenario: Next channel
 - **GIVEN** the fourth of 42 channels in the current group plays full screen in Antuna
@@ -92,7 +79,7 @@ The remote's up and down keys SHALL change channel in Antuna's full-screen Live 
 - **THEN** Antuna skips the loading channel and moves on, as it does for a swipe
 
 ### Requirement: Home goes to the Home screen
-The remote's Home key SHALL take the Apple TV to its Home screen from anywhere, including Antuna's full-screen Live, as the Siri Remote's TV button does, over either link.
+The remote's Home key SHALL take the Apple TV to its Home screen from anywhere, including Antuna's full-screen Live, as the Siri Remote's TV button does.
 
 #### Scenario: Leaving Live
 - **GIVEN** a channel plays full screen in Antuna
@@ -100,7 +87,7 @@ The remote's Home key SHALL take the Apple TV to its Home screen from anywhere, 
 - **THEN** the Apple TV shows its Home screen
 
 ### Requirement: Power puts the Apple TV to sleep
-The remote's Power key SHALL put the Apple TV to sleep, and turn the TV off too when the Apple TV's HDMI-CEC setting does so for the Siri Remote, over either link.
+The remote's Power key SHALL put the Apple TV to sleep, and turn the TV off too when the Apple TV's HDMI-CEC setting does so for the Siri Remote.
 
 #### Scenario: Going to bed
 - **GIVEN** the Apple TV is awake
@@ -131,7 +118,7 @@ The remote SHALL work again without pairing after the Apple TV sleeps, after the
 #### Scenario: Apple TV was asleep
 - **GIVEN** the remote is paired and the Apple TV has been asleep for an hour
 - **WHEN** the user presses a key on the remote
-- **THEN** the bench log records whether the Apple TV wakes, over each link, and how long the press took
+- **THEN** the Apple TV wakes, and the bench log records how long the press took
 
 #### Scenario: Battery swap
 - **GIVEN** the remote is paired over Bluetooth

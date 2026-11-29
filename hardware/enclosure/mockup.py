@@ -66,11 +66,6 @@ SCREW_CLEAR, SCREW_HEAD, SCREW_PILOT, BOSS = 2.3, 4.2, 1.7, 4.6
 BOARD_SCREWS = [(35.0, 25.0), (5.0, 52.0), (35.0, 68.0), (5.0, 82.0)]   # HOLES in build_board.py
 END_SCREWS = [(4.6, 143.0), (35.4, 143.0)]
 
-# The IR parts' axes are 3 mm above the board.
-IR_Z = SPLIT + 3.0
-# The placement file gives D1's pad 1; its lens axis is one lead away.
-IR_LED_AXIS = -1.27
-IR_HOLES = {"D1": 6.0}
 
 CELL_D, CELL_L = 10.5, 44.5
 CELL_PITCH = 11.5
@@ -191,8 +186,7 @@ def front_part(shell, pos, ref):
     cup = rod(*pos["Power"], -FACE, HEAD_RISE, 9.4)
     room -= cup
     # The cup's floor runs on to the side wall and to the front wall below
-    # the head, so it does not start in mid-air on the printer. The IR LED
-    # lies to its left, so it cannot reach that wall.
+    # the head, so it does not start in mid-air on the printer.
     px, py = pos["Power"]
     room -= box((px - 5.1, WIDTH), (py - 4.7, HEAD_END + HEAD_SLOPE + 1), (-FACE, 0))
     for x, y in BOARD_SCREWS + END_SCREWS:
@@ -201,19 +195,12 @@ def front_part(shell, pos, ref):
     # bridge into short spans, and they rest on the board's top face.
     for y in FRONT_RIBS_Y:
         room -= box((0, WIDTH), (y - 0.6, y + 0.6), (SPLIT - 1, 0))
-    # A leg under the free edge of Power's floor, between the IR LED and
-    # Power's switch.
+    # A leg under the free edge of Power's floor.
     room -= box((px - 5.1, px - 4.1), (py - 2.4, py + 2.4), (SPLIT - 1, 0))
     front -= room
     front -= rod(*pos["Power"], 0, HEAD_RISE + 1, 7.6)
     # Status light: a dimple in the head.
     front -= at(*ref["D2"], HEAD_RISE) * Cylinder(1.0, 0.8)
-    # IR openings through the top wall.
-    for part, dia in IR_HOLES.items():
-        x = ref[part][0] + (IR_LED_AXIS if part == "D1" else 0.0)
-        front -= at(x, 0, IR_Z) * Rot(90, 0, 0) * Cylinder(dia / 2, 6.0)
-        # Open down to the split, so the front lifts straight off the parts.
-        front -= box((x - dia / 2, x + dia / 2), (-3, 3), (SPLIT - 1, IR_Z))
     for key in keys(pos):
         front += key
     for x, y in BOARD_SCREWS + END_SCREWS:
@@ -242,8 +229,6 @@ def back_part(shell):
     # first layer prints as one plain bridge.
     for x, y in BOARD_SCREWS:
         under -= box((0, WIDTH), (y - POST / 2, y + POST / 2), (-50, SPLIT - BOARD - POST_DROP))
-    # The IR LED's clipped leads stick out under the board at the top end.
-    under += column(2.0 + LEDGE) & box((-5, 45), (-5, 22), (floor - 1.2, SPLIT - BOARD))
     back -= under
     # The beam's first layer stays whole over each screw hole, so the
     # bridge has no hole to print around. The screw pushes through it.

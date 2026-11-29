@@ -29,14 +29,6 @@ When the cells have about 20 percent left, the remote SHALL blink its status lig
 - **WHEN** the battery level drops
 - **THEN** the remote reports the new level, and the bench log records whether the Apple TV shows it anywhere
 
-### Requirement: Infrared reach holds as cells drain
-The remote SHALL work over infrared from 5 m, within 20 degrees of pointing straight at the Apple TV, from fresh cells down to the warning level.
-
-#### Scenario: Old cells across the room
-- **GIVEN** cells at the warning level and the Apple TV 5 m away
-- **WHEN** the user points the remote within 20 degrees of the Apple TV and presses right
-- **THEN** the focus moves on every one of 20 presses
-
 ### Requirement: Nothing lost on a battery change
 Changing the cells SHALL keep the Bluetooth pairing and every setting, and the first press after new cells go in SHALL act.
 

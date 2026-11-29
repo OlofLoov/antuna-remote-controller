@@ -10,7 +10,7 @@ PCB exists, its placement export is the one source for key positions.
 
 Drawn in `boards/front.svg`, 40 by 154 mm:
 
-- Top edge: an opening in the top wall for the IR LED (decision 12). Top face: status light at center, Power
+- Top edge: closed (decision 12). Top face: status light at center, Power
   at upper right, recessed in a ring.
 - D-pad, 30 mm across, one ring that tilts onto four switches, with select
   in the middle, 13 mm across with a 0.4 mm gap to the ring, centered
@@ -51,6 +51,9 @@ thicker toward the hand, with no steps.
   the key face by 20.5 mm: the IR LED lies flat on the board and its
   5.8 mm flange, centered 3.0 mm above the board, reaches 5.9 mm up. Power sits in the head, which is how it ends up
   below the surface around it. The head is 13.2 mm through.
+- The IR LED went on 2026-11-29 (`design-pcb-rev-a` decision 2), so
+  nothing needs the head any more. The prototype keeps it until the
+  shell's next revision (task 2.8), which makes the front flat.
 
 Options considered for the back: a back curved across its whole width,
 like the remote the owner named (the CAD kernel could not round its ends,
@@ -118,9 +121,7 @@ loose parts. A TPU membrane stays an option if both rattle.
 ### 5. Key repeat in firmware
 
 The firmware repeats the d-pad and volume keys at 400 ms then 8 per
-second, on both links, instead of relying on the Apple TV. Over IR each
-repeat is a new frame rather than an NEC repeat frame, unless the bench in
-`prove-the-apple-tv-link` shows repeat frames behave better.
+second, instead of relying on the Apple TV.
 
 ### 6. Pairing hold: back and Home for 3 seconds
 
@@ -169,10 +170,8 @@ parts, and `scripts/build-mockup.sh` writes them as STEP and STL:
   to press on. Seven ribs cross it: one under the foot of the head's
   slope, five between the keys and one on the wall between the board
   and the battery bay. They stand on the bed and rest on the board's
-  top face; without them the front wall is one bridge 37 mm wide. A leg between the IR LED and Power's switch
-  carries the free edge of the floor under Power. The
-  IR openings are slots open to the split, so the front lifts straight
-  off the LED.
+  top face; without them the front wall is one bridge 37 mm wide. A leg beside Power's switch
+  carries the free edge of the floor under Power.
 - The back half: the rest of the body, with a pocket the board drops
   into. Under the board it is hollow down to a 2 mm wall. The board
   rests on the pocket's ledge. A beam 6 mm wide crosses from wall to
@@ -243,13 +242,13 @@ The shell opens with a screwdriver, and the programming pads face the
 front shell, so a finished remote is updated over Bluetooth, not by
 cable. The cable is for bare boards.
 
-### 12. IR opening in the top wall
+### 12. No opening in the top wall
 
-Printed PETG, dark or not, cannot be trusted to pass 940 nm, so the top
-wall has a 6 mm hole for the IR LED, 23.1 mm from the left, whose lens
-sits in the hole, centered 3 mm above the board. A saddle rib behind the LED's flange keeps it from being pushed
-in. A window of IR-pass acrylic was considered: a bought
-part cut to size and glued or clipped, against a printed hole.
+The top wall had a 6 mm hole for the IR LED's lens. The LED went with
+infrared on 2026-11-29 and the wall is closed. Bluetooth passes PLA and
+PETG.
+
+A window of IR-pass acrylic was considered while the LED was there.
 Rejected for rev A.
 
 ## Risks / Trade-offs
@@ -258,9 +257,8 @@ Rejected for rev A.
   viewing keys span 70 mm, and a hand at the battery end covers mute and
   volume with the base of the thumb. The paper cut-out and the printed
   prototype come before the enclosure change, and can move every key.
-- The head rises 4.2 mm above the key face 3 mm above the d-pad ring. If
-  it gets in the thumb's way, the fallback is the IR parts on the
-  board's bottom side.
+- The head rises 4.2 mm above the key face 3 mm above the d-pad ring. It
+  goes with the shell's next revision (task 2.8).
 - Face down on a cushion, the caps stand 1.5 mm proud and can be pressed
   through the remote's back; only Power is protected, by its recess. On
   a firm surface the head keeps them clear. The prototype tries the

@@ -101,10 +101,9 @@ Run `scripts/setup.sh` once per clone. It points git at `scripts/githooks`
 
 - Works with an unmodified Apple TV 4K on tvOS 26 or later. No dongle, no
   receiver box, no app on the TV other than Antuna.
-- Standard links only: infrared with Apple's remote codes, and Bluetooth
-  LE HID over GATT. No MFi claims, no Apple trademarks, no Siri Remote
-  look-alike.
-- A button press acts once on the Apple TV, whichever link carries it.
+- One standard link: Bluetooth LE HID over GATT. No infrared, no MFi
+  claims, no Apple trademarks, no Siri Remote look-alike.
+- A button press acts once on the Apple TV.
 - The radio is a pre-certified module with the vendor's reference antenna
   layout and keep-out. No custom RF design.
 - Every key sends a code that tvOS handles or that an Antuna spec names.
