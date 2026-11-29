@@ -168,18 +168,19 @@ parts, and `scripts/build-mockup.sh` writes them as STEP and STL:
 - The front half: the key face, the head and the side walls down to the
   board's top face, hollow, with a boss per screw. The keys are bumps on
   it. Moving caps come with the enclosure change, once there is a board
-  to press on. Six ribs cross it, five between the keys and one on the
-  wall between the board and the battery bay. They stand on the bed and
-  rest on the board's top face; without them the front wall is one
-  bridge 37 mm wide. A leg between the IR LED and Power's switch
+  to press on. Seven ribs cross it: one under the foot of the head's
+  slope, five between the keys and one on the wall between the board
+  and the battery bay. They stand on the bed and rest on the board's
+  top face; without them the front wall is one bridge 37 mm wide. A leg between the IR LED and Power's switch
   carries the free edge of the floor under Power. The
   IR openings are slots open to the split, so the front lifts straight
   off the LED.
 - The back half: the rest of the body, with a pocket the board drops
   into. Under the board it is hollow down to a 2 mm wall. The board
-  rests on the pocket's ledge and on a post round each of its screws.
-  Seven ribs across the width stop 0.3 mm under it: they print as
-  bridges, and a bridge that sags must not lift the board. The hollow
+  rests on the pocket's ledge. A post round each of its screws takes
+  the screw's head, on a rib that runs from wall to wall. Posts and
+  ribs stop 0.3 mm under the board: they print as bridges, and a
+  bridge that sags must not lift the board. The hollow
   ends 3.5 mm short of the board's end, so the door's groove and the
   fingernail slots are cut in solid. The battery end is solid around
   the bay.
@@ -200,8 +201,13 @@ Each part prints with its outside up and its inside on the bed, so the
 faces the hand touches need no supports. The price is a butt joint: a
 lip from one half into the other would have to hang below the bed. The
 screws line the halves up. `printable.py` slices each part into 0.2 mm
-layers and fails the build when a region has nothing under it; the floor
-of Power's recess runs on to the side wall for that reason. The bay is 45 mm long so bare cells do not
+layers and fails the build on a region with nothing under it, and on a
+cantilever: a region over air that sticks out more than 3 mm past the
+span of the places where it is held. Bridges and closed ceilings pass.
+The limit comes from one case: Bambu Studio flagged the front half
+when the floor under Power stuck out 4.1 mm. It is this repo's rule,
+not the slicer's, so a slicer can still object to a part that passes.
+The bay is 45 mm long so bare cells do not
 slide; the real bay is 50 mm, runs under the end wall and has spring
 contacts (decision 3).
 

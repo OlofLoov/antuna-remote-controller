@@ -1,7 +1,7 @@
 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391  hardware/enclosure/.gitkeep
 aea9f188db00f3036f3048bad2b3671185f2edea  hardware/enclosure/fit.py
-770e6e9e2a641d23387066cbc5be2828e1c3c7c4  hardware/enclosure/mockup.py
-b721ca2984ca64c7733cedaebb754dd898677372  hardware/enclosure/printable.py
+debf56b79575777a27f8e1a4593105b680ebe429  hardware/enclosure/mockup.py
+b5ac22911365a015270ba98bfc46524f6989964a  hardware/enclosure/printable.py
 cc57123638b77d084ce54ab92546f926cd23826e  hardware/enclosure/pyproject.toml
 0e3445816ae4b2d23df25f35f582d4be21e85faa  hardware/enclosure/render.py
 0bcdc92a34b6c984d02fdad5d7776a80a0f8b713  hardware/enclosure/uv.lock
