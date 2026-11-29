@@ -10,8 +10,7 @@ PCB exists, its placement export is the one source for key positions.
 
 Drawn in `boards/front.svg`, 40 by 154 mm:
 
-- Top edge: two openings in the top wall, one for the IR LED and one for
-  the IR receiver (decision 12). Top face: status light at center, Power
+- Top edge: an opening in the top wall for the IR LED (decision 12). Top face: status light at center, Power
   at upper right, recessed in a ring.
 - D-pad, 30 mm across, one ring that tilts onto four switches, with select
   in the middle, 13 mm across with a 0.4 mm gap to the ring, centered
@@ -50,8 +49,7 @@ thicker toward the hand, with no steps.
   1.5 mm.
 - The head, the top 16 mm, rises 4.2 mm on the front and comes down to
   the key face by 20.5 mm: the IR LED lies flat on the board and its
-  5.8 mm flange, centered 3.0 mm above the board, reaches 5.9 mm up; the
-  receiver stands 5.3 mm. Power sits in the head, which is how it ends up
+  5.8 mm flange, centered 3.0 mm above the board, reaches 5.9 mm up. Power sits in the head, which is how it ends up
   below the surface around it. The head is 13.2 mm through.
 
 Options considered for the back: a back curved across its whole width,
@@ -197,8 +195,8 @@ parts, and `scripts/build-mockup.sh` writes them as STEP and STL:
 Key and part positions come from the board's placement file. The same
 script exports the board as STEP and `fit.py` fails the build when any
 part of the board shares space with either half. The export leaves out
-the parts whose models are VRML, so the switches, the radio module and
-the IR receiver are checked as boxes of their datasheet sizes.
+the parts whose models are VRML, so the switches and the radio module
+are checked as boxes of their datasheet sizes.
 
 Each part prints with its outside up and its inside on the bed, so the
 faces the hand touches need no supports. The price is a butt joint: a
@@ -245,15 +243,13 @@ The shell opens with a screwdriver, and the programming pads face the
 front shell, so a finished remote is updated over Bluetooth, not by
 cable. The cable is for bare boards.
 
-### 12. IR openings in the top wall
+### 12. IR opening in the top wall
 
 Printed PETG, dark or not, cannot be trusted to pass 940 nm, so the top
-wall has two holes: 6 mm for the IR LED, 23.1 mm from the left, whose lens
-sits in the hole, and 4.5 mm for the receiver, 30.2 mm from the left,
-chamfered to its 50 degree half angle. Both are centered 3 mm above the
-board. A saddle rib behind the LED's flange keeps it from being pushed
-in. One window of IR-pass acrylic across both was considered: a bought
-part cut to size and glued or clipped, against two printed holes.
+wall has a 6 mm hole for the IR LED, 23.1 mm from the left, whose lens
+sits in the hole, centered 3 mm above the board. A saddle rib behind the LED's flange keeps it from being pushed
+in. A window of IR-pass acrylic was considered: a bought
+part cut to size and glued or clipped, against a printed hole.
 Rejected for rev A.
 
 ## Risks / Trade-offs

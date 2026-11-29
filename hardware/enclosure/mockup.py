@@ -70,7 +70,7 @@ END_SCREWS = [(4.6, 143.0), (35.4, 143.0)]
 IR_Z = SPLIT + 3.0
 # The placement file gives D1's pad 1; its lens axis is one lead away.
 IR_LED_AXIS = -1.27
-IR_HOLES = {"D1": 6.0, "U2": 4.5}
+IR_HOLES = {"D1": 6.0}
 
 CELL_D, CELL_L = 10.5, 44.5
 CELL_PITCH = 11.5

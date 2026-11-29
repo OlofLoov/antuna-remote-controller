@@ -39,7 +39,7 @@ LEFT, RIGHT, TOP, BOTTOM = 2.0, 38.0, 2.0, 100.0
 CORNER_R = 9.0  # the shell's 11 mm corner, 2 mm in
 # The module's antenna end must sit on a board edge (Raytac AN54LQ datasheet
 # v1.3, section 2.3), so the board steps down to it at the top left. Right
-# of the step the board reaches the top edge for the IR LED and receiver.
+# of the step the board reaches the top edge for the IR LED.
 MODULE_TOP = 5.0
 STEP_X = 19.4
 # Raytac's drawing has the module near the left of the board and at least
@@ -87,15 +87,9 @@ PARTS = {
     "L1": (MODULE_LEFT - 2.9, u1_left(9)[1] + 0.1, 180),
     "C2": (MODULE_LEFT - 0.6, u1_left(10)[1] + 0.4, 90),
     "Y1": (MODULE_LEFT - 1.3, u1_left(13)[1] + 1.35, 90),
-    # IR LED laid flat with its lens in the shell's top wall, receiver
-    # beside it, lens up, both on the part of the board right of the step.
+    # IR LED laid flat with its lens in the shell's top wall, on the part
+    # of the board right of the step.
     "D1": (24.4, 10.6, 180),
-    "U2": (30.2, 5.2, 180),
-    # The receiver's supply filter and pull-up, under its pads as Vishay's
-    # application circuit draws them.
-    "R5": (27.95, 7.4, 180),
-    "C5": (29.9, 7.16, 270),
-    "R4": (32.0, 7.4, 180),
     # IR drive below the LED: the pulse runs C1, R1, D1, Q1 and back to
     # C1's ground pad, straight under Q1's source.
     "R2": (23.9, 14.6, 180),
@@ -135,12 +129,9 @@ ANTENNA_KEEPOUT = [
 # right of the module, down to the no-ground area's lower edge, just above
 # pads 1 and 39.
 ANTENNA_BAND = (LEFT - 1.0, MODULE_TOP - 1.0, MODULE_RIGHT + 3.5, KEEPOUT_BOTTOM)
-# Ground only from there to the receiver's pads, level with the antenna, so
-# the ground Raytac asks for to the module's right is not cut by tracks.
-BESIDE_ANTENNA = (ANTENNA_BAND[2], TOP - 1.0, 26.4, KEEPOUT_BOTTOM)
-# From there to 15 mm from the module the receiver and its filter are on the top
-# layer, so the bottom layer carries the ground on: no tracks on it.
-UNDER_RECEIVER = (BESIDE_ANTENNA[2], TOP - 1.0, MODULE_RIGHT + 15.5, KEEPOUT_BOTTOM)
+# Ground only from there to 15 mm from the module, level with the antenna,
+# so the ground Raytac asks for to the module's right is not cut by tracks.
+BESIDE_ANTENNA = (ANTENNA_BAND[2], TOP - 1.0, MODULE_RIGHT + 15.5, KEEPOUT_BOTTOM)
 # Inside the module's pad ring: ground pour and ground vias only, as in
 # Raytac's drawing. The inner pads 40 and 41 are not connected.
 MODULE_BODY = (U1_X - 3.75, KEEPOUT_BOTTOM, U1_X + 3.75, U1_Y + 5.75)
@@ -184,12 +175,10 @@ PREROUTES = [
     ("/VBAT", 0.2, [j1_pad(-1, 1), (j1_pad(-1, 1)[0], J1_PADS[3] + 0.6)]),
     ("/RESET", 0.2, [j1_pad(0, 1), (j1_pad(0, 1)[0], J1_PADS[3] + 0.6)]),
     ("/GND", 0.2, [j1_pad(1, 1), (j1_pad(1, 1)[0], J1_PADS[3] + 1.0)]),
-    # C5's ground pad, boxed in by the filter: down to a via under Power.
-    ("/GND", 0.3, [(PARTS["C5"][0], PARTS["C5"][1] + 0.48), (PARTS["C5"][0], PARTS["C5"][1] + 1.4)]),
 ]
 # Vias at the ends of the tracks above.
 VIAS = [("/VBAT", SUPPLY_VIA)]
-GROUND_VIAS = [(j1_pad(1, 1)[0], J1_PADS[3] + 1.0), (PARTS["C5"][0], PARTS["C5"][1] + 1.4)]
+GROUND_VIAS = [(j1_pad(1, 1)[0], J1_PADS[3] + 1.0)]
 
 
 def mm(x, y):
@@ -380,11 +369,10 @@ def ground_and_keepout(board):
 
     rule_area(board, "antenna no-ground area", ANTENNA_KEEPOUT, fill=False, tracks=False, vias=False)
     rule_area(board, "antenna band", corners(ANTENNA_BAND), tracks=False, vias=False)
-    # Vias stay allowed in the next four so ground vias can go in; the
+    # Vias stay allowed in the next three so ground vias can go in; the
     # project's .kicad_dru keeps signal vias out, and with no tracks
     # allowed the router has no way in.
     rule_area(board, "ground beside the antenna", corners(BESIDE_ANTENNA), tracks=False)
-    rule_area(board, "ground under the receiver", corners(UNDER_RECEIVER), tracks=False, layers=[pcbnew.B_Cu])
     rule_area(board, "module body", corners(MODULE_BODY), tracks=False)
     rule_area(board, "under the module", corners(UNDER_MODULE), tracks=False, layers=[pcbnew.B_Cu])
     rule_area(board, "under the crystal", corners(CRYSTAL), tracks=False, layers=[pcbnew.B_Cu])
@@ -613,7 +601,7 @@ def ground_vias(board, drawn):
             continue
         own = pad.GetParentFootprint().GetReference()
         centre = pad.GetPosition()
-        if own in ("J1", "C5", "C2"):
+        if own in ("J1", "C2"):
             continue  # drawn above
         if inside(ANTENNA_BAND, centre):
             continue  # the module's top corner pads reach ground through the top pour
