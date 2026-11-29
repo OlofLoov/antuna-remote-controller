@@ -53,7 +53,9 @@ LEDGE = 0.8            # width of the step the board's edge rests on
 BACK_WALL = 2.0        # back wall under the board
 POST = 6.0             # screw posts in the back half
 RIB_DROP = 0.3         # the ribs stop this far under the board, so a sagging bridge cannot lift it
-FRONT_RIBS_Y = (30.0, 42.0, 54.0, 66.0, 78.0)   # across the front half, between the keys
+# Across the front half, between the keys; the last stands on the wall
+# between the board and the battery bay.
+FRONT_RIBS_Y = (30.0, 42.0, 54.0, 66.0, 78.0, BOARD_END + 0.75)
 RIBS_Y = (17.0, 30.0, 42.0, 54.0, 66.0, 78.0, 90.0)
 
 # M2 x 5 self-tapping screws from the back: 2.0 mm under the head, through
@@ -192,13 +194,16 @@ def front_part(shell, pos, ref):
     # the head, so it does not start in mid-air on the printer. The IR LED
     # lies to its left, so it cannot reach that wall.
     px, py = pos["Power"]
-    room -= box((px - 4.7, WIDTH), (py - 4.7, HEAD_END + HEAD_SLOPE + 1), (-FACE, 0))
+    room -= box((px - 5.1, WIDTH), (py - 4.7, HEAD_END + HEAD_SLOPE + 1), (-FACE, 0))
     for x, y in BOARD_SCREWS + END_SCREWS:
         room -= rod(x, y, SPLIT, 0, BOSS)
-    # Ribs across the room: they cut the front wall's bridge into short
-    # spans and stop 0.1 mm over the board.
+    # Ribs across the room, from the bed up: they cut the front wall's
+    # bridge into short spans, and they rest on the board's top face.
     for y in FRONT_RIBS_Y:
-        room -= box((0, WIDTH), (y - 0.6, y + 0.6), (SPLIT + 0.1, 0))
+        room -= box((0, WIDTH), (y - 0.6, y + 0.6), (SPLIT - 1, 0))
+    # A leg under the free edge of Power's floor, between the IR LED and
+    # Power's switch.
+    room -= box((px - 5.1, px - 4.1), (py - 2.4, py + 2.4), (SPLIT - 1, 0))
     front -= room
     front -= rod(*pos["Power"], 0, HEAD_RISE + 1, 7.6)
     # Status light: a dimple in the head.

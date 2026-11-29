@@ -168,8 +168,11 @@ parts, and `scripts/build-mockup.sh` writes them as STEP and STL:
 - The front half: the key face, the head and the side walls down to the
   board's top face, hollow, with a boss per screw. The keys are bumps on
   it. Moving caps come with the enclosure change, once there is a board
-  to press on. Five ribs cross it between the keys and stop 0.1 mm over
-  the board; without them the front wall is one bridge 37 mm wide. The
+  to press on. Six ribs cross it, five between the keys and one on the
+  wall between the board and the battery bay. They stand on the bed and
+  rest on the board's top face; without them the front wall is one
+  bridge 37 mm wide. A leg between the IR LED and Power's switch
+  carries the free edge of the floor under Power. The
   IR openings are slots open to the split, so the front lifts straight
   off the LED.
 - The back half: the rest of the body, with a pocket the board drops
