@@ -703,7 +703,7 @@ def main():
     parts, nets = read_netlist()
     board = pcbnew.BOARD()
     board.SetCopperLayerCount(2)
-    board.GetDesignSettings().SetBoardThickness(pcbnew.FromMM(1.0))
+    board.GetDesignSettings().SetBoardThickness(pcbnew.FromMM(1.6))
     outline(board)
     place(board, parts, nets)
     ground_and_keepout(board)
