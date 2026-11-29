@@ -11,7 +11,7 @@ PCB exists, its placement export is the one source for key positions.
 Drawn in `boards/front.svg`, 40 by 154 mm:
 
 - Top edge: closed (decision 12). Top face: status light at center, Power
-  at upper right, recessed in a ring.
+  at upper right, inside a raised ring.
 - D-pad, 30 mm across, one ring that tilts onto four switches, with select
   in the middle, 13 mm across with a 0.4 mm gap to the ring, centered
   36 mm from the top.
@@ -27,7 +27,7 @@ Options considered: volume on the side edge (easy to press by accident
 when gripping, harder to print), and play/pause inside the d-pad ring
 (fewer keys to find but a crowded center). Both rejected.
 
-### 2. Profile: a back that swells into the palm, a head for the IR parts
+### 2. Profile: a flat front, a back that swells into the palm
 
 Inside the limits of 11 mm over the keys and 14 mm at the battery end.
 The owner found 20 mm too chunky on 2026-11-25, and the first printed
@@ -37,23 +37,26 @@ Samsung-style TV remote as the grip to aim for: a rounded back that grows
 thicker toward the hand, with no steps.
 
 - Over the keys, 9 mm of body and 10.5 mm with the caps. From the front:
-  1.2 mm front wall, 0.3 mm clearance, 1.7 mm switches, 1.0 mm PCB with
-  every part on the top side, 0.5 mm of ribs under it, then the back.
-  The back is thicker than the 1.3 mm it needs, so its edges can be
-  rounded 6 mm.
+  1.2 mm front wall, 0.3 mm clearance, 1.7 mm switches, 1.6 mm PCB with
+  every part on the top side, 0.5 mm of ribs under it, then 3.7 mm of
+  back, hollowed to a 2 mm wall. That depth lets the back's edges be
+  rounded 6 mm. The board is 1.6 mm because that is JLCPCB's default;
+  the first plan had 1.0 mm.
 - The back swells from 9 mm at 64 mm from the top to 14 mm at 96 mm, in
   one curve under the lower keys, and stays 14 mm to the end: a 10.5 mm
   cell, the 1.2 mm front wall, a 1.6 mm door and 0.7 mm of clearance.
   The key face stays flat to the end.
 - The back's edges are rounded 6 mm all the way round, the front's
   1.5 mm.
-- The head, the top 16 mm, rises 4.2 mm on the front and comes down to
-  the key face by 20.5 mm: the IR LED lies flat on the board and its
-  5.8 mm flange, centered 3.0 mm above the board, reaches 5.9 mm up. Power sits in the head, which is how it ends up
-  below the surface around it. The head is 13.2 mm through.
-- The IR LED went on 2026-11-29 (`design-pcb-rev-a` decision 2), so
-  nothing needs the head any more. The prototype keeps it until the
-  shell's next revision (task 2.8), which makes the front flat.
+- The front is flat from end to end. Until 2026-11-29 the top 16 mm
+  rose 4.2 mm, a head over an IR LED that lay on the board. The LED
+  went with infrared (`design-pcb-rev-a` decision 2) and the head with
+  it.
+- Power sits inside a ring 9.6 mm across that stands 1.5 mm above the
+  key face, as high as the other keys. Power's cap ends 0.9 mm under
+  the ring's top, in a 7.6 mm opening a fingertip reaches into. In the
+  head, Power was a hole in a raised face; the ring gives the same
+  opening and depth on a flat front.
 
 Options considered for the back: a back curved across its whole width,
 like the remote the owner named (the CAD kernel could not round its ends,
@@ -62,11 +65,10 @@ with larger corner radii (still a step under the palm). Both rejected.
 The flat back with 6 mm edges is the first to print; a fuller curve is
 the next thing to try if it is still not comfortable.
 
-Options considered for the IR parts: a body thick enough all the way with
-caps 0.8 mm proud (simplest shell, but caps too low to find by touch),
-and the two IR parts on the board's bottom side so the head rises on the
-back (a flat front, but a second assembly side for one part). Both
-rejected.
+Options considered for Power: a cap flush with the key face (a hand
+gripping the top end presses it) and a cap sunk into the 1.2 mm front
+wall (0.5 mm of depth at most, too little to keep a cushion off it).
+Both rejected.
 
 ### 3. Batteries past the PCB's end, contacts held by the shell
 
@@ -131,9 +133,8 @@ one more part and a pinhole in the shell. Rejected.
 
 ### 7. Status light: one LED under a printed light pipe
 
-A single small LED under a translucent PETG light pipe, about 5 mm long,
-since the status light sits in the head where the front wall is 6 mm
-above the board. Orange, not teal: teal and cyan LEDs need about 2.6 V or more and
+A single small LED under a translucent PETG light pipe, about 2 mm long:
+the front wall's outside is 3.2 mm above the board. Orange, not teal: teal and cyan LEDs need about 2.6 V or more and
 stay dark on low cells, while a low-current orange LED lights at 2 mA
 with about 1.8 V across it (`docs/research/pcb-components/`). Colors and patterns: blinking for pairing mode, a short double
 blink on a press when the battery is low (see `define-power`). RGB was
@@ -142,8 +143,8 @@ considered and rejected: more parts, more firmware, little gain.
 ### 8. Not a Siri Remote
 
 The Siri Remote (2021) is about 36 by 136 by 9 mm, aluminum, with a
-clickpad. This remote is wider and longer, has a raised head and steps up
-to 14 mm at the battery end, is bright teal matte plastic, and has a
+clickpad. This remote is wider and longer, swells to
+14 mm at the battery end, is bright teal matte plastic, and has a
 d-pad ring that clicks and no touch surface. No Apple
 names or glyphs: the Home key shows a generic TV glyph, not Apple's.
 
@@ -164,14 +165,13 @@ colors are picked in the enclosure change from test prints.
 `hardware/enclosure/mockup.py` builds the shell with build123d as three
 parts, and `scripts/build-mockup.sh` writes them as STEP and STL:
 
-- The front half: the key face, the head and the side walls down to the
+- The front half: the key face and the side walls down to the
   board's top face, hollow, with a boss per screw. The keys are bumps on
   it. Moving caps come with the enclosure change, once there is a board
-  to press on. Seven ribs cross it: one under the foot of the head's
-  slope, five between the keys and one on the wall between the board
+  to press on. Seven ribs cross it: one between Power and the
+  d-pad, five between the keys and one on the wall between the board
   and the battery bay. They stand on the bed and rest on the board's
-  top face; without them the front wall is one bridge 37 mm wide. A leg beside Power's switch
-  carries the free edge of the floor under Power.
+  top face; without them the front wall is one bridge 37 mm wide.
 - The back half: the rest of the body, with a pocket the board drops
   into. Under the board it is hollow down to a 2 mm wall. The board
   rests on the pocket's ledge. A beam 6 mm wide crosses from wall to
@@ -204,8 +204,8 @@ screws line the halves up. `printable.py` slices each part into 0.2 mm
 layers and fails the build on a region with nothing under it, and on a
 cantilever: a region over air that sticks out more than 3 mm past the
 span of the places where it is held. Bridges and closed ceilings pass.
-The limit comes from one case: Bambu Studio flagged the front half
-when the floor under Power stuck out 4.1 mm. It is this repo's rule,
+The limit comes from one case: Bambu Studio flagged an earlier front
+half, where a floor under Power stuck out 4.1 mm. It is this repo's rule,
 not the slicer's, so a slicer can still object to a part that passes.
 The bay is 45 mm long so bare cells do not
 slide; the real bay is 50 mm, runs under the end wall and has spring
@@ -222,12 +222,12 @@ standing up from it (the hook would point into the bed). All rejected.
 
 ### 11. Screws through the PCB
 
-Six M2 by 5 mm self-tapping screws go in from the back, each in a
+Six M2 by 6 mm self-tapping screws go in from the back, each in a
 counterbore. Four pass through unplated 2.2 mm holes in the PCB, at
 35/25, 5/52, 35/68 and 5/82 mm (x/y on the board), into bosses in the
 front half; two more beside the battery bay, at 4.6/143 and 35.4/143 mm,
-hold the bottom end shut. Each has 2.0 mm of back under its head and
-2.0 mm of thread in its boss, and the pilot hole runs 0.5 mm past the
+hold the bottom end shut. Each has 2.4 mm of back under its head, passes the 1.6 mm board
+and has 2.0 mm of thread in its boss, and the pilot hole runs 0.5 mm past the
 screw's tip. The board lies in its pocket, clamped
 between the front half's bosses above and the back half's beams
 below, so it needs no notches. The top left
@@ -257,12 +257,11 @@ Rejected for rev A.
   viewing keys span 70 mm, and a hand at the battery end covers mute and
   volume with the base of the thumb. The paper cut-out and the printed
   prototype come before the enclosure change, and can move every key.
-- The head rises 4.2 mm above the key face 3 mm above the d-pad ring. It
-  goes with the shell's next revision (task 2.8).
-- Face down on a cushion, the caps stand 1.5 mm proud and can be pressed
-  through the remote's back; only Power is protected, by its recess. On
-  a firm surface the head keeps them clear. The prototype tries the
-  buttons spec's face-down scenario.
+- Face down, the remote lies on its caps, which stand 1.5 mm proud. Its
+  own weight, under 75 g, is less than one switch's force, but a hand or
+  a cushion pressing on the back can press a key; only Power is
+  protected, by its ring. The prototype tries the buttons spec's
+  face-down scenario.
 - No metallic or carbon-filled filament, and no metallic label, near the
   top left corner: the antenna is there.
 

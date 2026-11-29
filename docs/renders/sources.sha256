@@ -1,12 +1,12 @@
 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391  hardware/enclosure/.gitkeep
 38c64f56eb19c0427b028b976fe97aae3c4268c2  hardware/enclosure/fit.py
-e86ebab1aeb6a3796e0100915e23aea9f5538ba9  hardware/enclosure/mockup.py
+a84f8a84b17a76404ce76e91a02d65db41d79714  hardware/enclosure/mockup.py
 b5ac22911365a015270ba98bfc46524f6989964a  hardware/enclosure/printable.py
 cc57123638b77d084ce54ab92546f926cd23826e  hardware/enclosure/pyproject.toml
 0e3445816ae4b2d23df25f35f582d4be21e85faa  hardware/enclosure/render.py
 0bcdc92a34b6c984d02fdad5d7776a80a0f8b713  hardware/enclosure/uv.lock
 a345b0d86b2a3eb9754371032bc76c51f7a53f75  hardware/pcb/antuna-remote/antuna-remote.kicad_dru
-381c6ddfaac4fa031abac3f3b10a84a240811a50  hardware/pcb/antuna-remote/antuna-remote.kicad_pcb
+a5d4188e9df9b150f876beeb50e321443ecdc9f4  hardware/pcb/antuna-remote/antuna-remote.kicad_pcb
 b21f8edc41e53fbad2912f3ea4774408240f8ff6  hardware/pcb/antuna-remote/antuna-remote.kicad_pro
 1b9d5a62368588e80e9fb5025480e0e46a750c6b  hardware/pcb/antuna-remote/antuna-remote.kicad_sch
 36bf6eebdd02ac35ad4c1ccafed54ca3a502a865  hardware/pcb/antuna-remote/fp-lib-table
