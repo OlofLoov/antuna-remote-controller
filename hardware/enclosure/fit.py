@@ -1,12 +1,14 @@
 """Check that the board fits the shell: no part of it may share space
-with the front or the back half.
+with the front or the back half, and every switch must be reachable
+through the front.
 
     scripts/build-mockup.sh            # runs this after building
 
 The board comes from `kicad-cli pcb export step`. That export leaves out
 the parts whose models are VRML, so the switches and the radio module are
 added here as boxes, with the sizes hardware/pcb/lib/models/make_models.py
-draws them at.
+draws them at. The module is taken at 2.05 mm tall, the larger of the two
+heights its vendors give.
 """
 
 import sys
@@ -18,9 +20,10 @@ import mockup
 
 # Size in x, y and z, and where the body's centre sits from the part's
 # placement point in shell x and y, for the rotation each part has on the board.
+SWITCH = "SW_Push_1P1T_XKB_TS-1187A"
 BODIES = {
-    "SW_Push_1P1T_XKB_TS-1187A": ((5.1, 5.1, 1.7), (0.0, 0.0)),
-    "Raytac_AN54LQ-15": ((9.5, 13.75, 1.8), (0.0, -0.095)),
+    SWITCH: ((5.1, 5.1, 1.7), (0.0, 0.0)),
+    "Raytac_AN54LQ-15": ((9.5, 13.75, 2.05), (0.0, -0.095)),
 }
 # Shared volume below this is the board's copper and mask touching the
 # faces it rests on.
@@ -60,6 +63,18 @@ def main():
     if bad:
         sys.exit("the board does not fit the shell")
     print("the board fits: no part of it touches the front or the back half")
+    # Each switch's stem must be open to the front, so it can be pressed.
+    shut = []
+    for row in mockup.rows(placement):
+        if row["Package"] == SWITCH:
+            x, y = float(row["PosX"]), -float(row["PosY"])
+            stem = mockup.rod(x, y, mockup.SPLIT, 1.0, 3.0)
+            covered = front & stem
+            if covered and covered.volume > 0.01:
+                shut.append(row["Val"])
+    if shut:
+        sys.exit("the front covers the switch under: " + ", ".join(shut))
+    print("every switch is open to the front through its key's opening")
 
 
 if __name__ == "__main__":

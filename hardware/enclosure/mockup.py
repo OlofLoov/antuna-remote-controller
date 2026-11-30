@@ -3,14 +3,16 @@ together around the board, to judge the grip, the joint and the battery door.
 
     scripts/build-mockup.sh            # writes hardware/enclosure/out/
 
-- front: the key face and the side walls down to the board's top.
-  The keys are bumps on it, not moving caps.
+- front: the key face and the side walls down to the board's top, with
+  an opening over each key's switches. There are no caps yet: a finger
+  or a pen presses the switches through the openings.
 - back: the rest of the body, with a pocket for the board, a bay for two
   AAA cells and six counterbored holes for M2 x 6 self-tapping screws.
 - door: the battery door. Two tabs hook in at the bottom end and a sprung
   bar snaps in at the other.
 
-Each part prints flat on the bed with its outside up and no supports. The
+The front prints with its face on the bed, the back and the door with
+their outsides up, all without supports. The
 bay is 45 mm long so bare cells sit still; the real bay is longer and has
 spring contacts.
 
@@ -24,8 +26,8 @@ import sys
 from pathlib import Path
 
 from build123d import (
-    Align, Axis, Box, BuildSketch, Circle, Cylinder,
-    Plane, Polygon, Pos, RectangleRounded, Rot, export_step,
+    Align, Box, BuildSketch, Circle, Cylinder,
+    Plane, Polygon, Pos, RectangleRounded, Rot, chamfer, export_step,
     export_stl, extrude, fillet,
 )
 
@@ -35,17 +37,17 @@ BODY = 9.0             # thickness over the keys, front face at z = 0
 BATTERY = 14.0         # thickness at the battery end
 SWELL = (64.0, 96.0)   # the back swells from BODY to BATTERY between these
 SHOULDER = 6.0         # rounding of the back's edges, the part the palm holds
-FRONT_EDGE = 1.5       # rounding of the front's edges
-CAP = 1.5              # key bumps stand this far above the key face
-GUARD = 1.5            # the ring around Power stands this far above the key face
-GUARD_BORE, GUARD_WALL = 7.6, 1.0
-POWER_DROP = 0.9       # Power's bump ends this far under the ring's top
+FRONT_EDGE = 1.2       # chamfer on the front's edges: the face prints on the bed
 WALL = 1.6             # side walls
 FACE = 1.2             # front wall, over the switches
 
-# Inside, from the key face down: front wall, 0.3 mm clear, the 1.7 mm
-# switches, then the board. The two halves meet at the board's top.
-SPLIT = -(FACE + 0.3 + 1.7)
+# Inside, from the key face down: front wall, room for the parts, then
+# the board. The tallest part is the radio module, 1.8 mm in Raytac's
+# data sheet and 2.05 mm in Nordic's module list. The two halves meet at
+# the board's top.
+ROOM = 2.5
+SPLIT = -(FACE + ROOM)
+GAP = 0.3              # around a key's cap in its opening
 BOARD = 1.6            # JLCPCB's default thickness
 BOARD_GAP = 0.3        # around the board's edge
 BOARD_END = 100.0      # the board's bottom edge
@@ -54,6 +56,8 @@ LEDGE = 0.8            # width of the step the board's edge rests on
 BACK_WALL = 2.0        # back wall under the board
 POST = 6.0             # screw posts in the back half
 POST_DROP = 0.3        # the posts stop this far under the board: they print as bridges and may sag
+# Thin beams between the posts, so the back wall's inside prints in short spans.
+BACK_RIBS_Y = (13.0, 38.5)
 SKIN = 0.2             # one layer left over each post's screw hole
 # Across the front half, between the keys; the first runs between Power
 # and the d-pad, the last stands on the wall between the board and the
@@ -61,10 +65,11 @@ SKIN = 0.2             # one layer left over each post's screw hole
 TOP_RIB_X = 24.0
 FRONT_RIBS_Y = (21.2, 30.0, 42.0, 54.0, 66.0, 78.0, BOARD_END + 0.75)
 
-# M2 x 6 self-tapping screws from the back: 2.4 mm under the head, through
-# the board, 2.0 mm into a boss in the front half. The pilot is 0.5 mm
+# M2 x 6 self-tapping screws from the back: 2.0 mm under the head, through
+# the board, 2.4 mm into a boss in the front half. The pilot is 0.5 mm
 # deeper than the screw reaches.
-SCREW_SEAT = SPLIT - BOARD - 2.4
+SCREW_SEAT = SPLIT - BOARD - 2.0
+THREAD = 2.4
 SCREW_CLEAR, SCREW_HEAD, SCREW_PILOT, BOSS = 2.3, 4.2, 1.7, 4.6
 BOARD_SCREWS = [(35.0, 25.0), (5.0, 52.0), (35.0, 68.0), (5.0, 82.0)]   # HOLES in build_board.py
 END_SCREWS = [(4.6, 143.0), (35.4, 143.0)]
@@ -145,35 +150,29 @@ def body():
     back = [e for e in solid.edges() if e.bounding_box().max.Z < -BODY + 0.01]
     solid = fillet(back, SHOULDER)
     front = [e for e in solid.edges() if e.bounding_box().min.Z > -0.01]
-    return fillet(front, FRONT_EDGE)
+    return chamfer(front, FRONT_EDGE)
 
 
-def cap(shape):
-    """A key bump: the sketch pushed up from just under the key face."""
-    solid = extrude(shape, amount=CAP + 0.2)
-    solid = fillet(solid.edges().group_by(Axis.Z)[-1], 0.4)
-    return Pos(0, 0, -0.2) * solid
-
-
-def keys(pos):
-    parts = []
+def openings(pos, ref, grow=0.0):
+    """A hole through the front wall over each key, the size of the cap
+    that will sit in it plus GAP, and one over the status light. With
+    grow, each is that much larger all round."""
+    g = GAP + grow
     ring_xy = [pos[k] for k in ("Up", "Down", "Left", "Right")]
     cx = sum(p[0] for p in ring_xy) / 4
     cy = sum(p[1] for p in ring_xy) / 4
-    parts.append(at(cx, cy) * cap(Circle(15.0) - Circle(7.0)))
-    parts.append(at(*pos["Select"]) * cap(Circle(6.0)))
-    parts.append(at(*pos["Back"]) * cap(Circle(5.0)))
-    parts.append(at(*pos["Home"]) * cap(RectangleRounded(10.0, 10.0, 3.0)))
-    parts.append(at(*pos["Play"]) * cap(Circle(5.5)))
-    parts.append(at(*pos["Mute"]) * cap(Circle(4.5)))
     up, dn = pos["Volup"], pos["Voldn"]
-    parts.append(at((up[0] + dn[0]) / 2, (up[1] + dn[1]) / 2) * cap(RectangleRounded(9.0, 20.0, 4.4)))
-    # Power sits in a ring as tall as the other keys, and ends under the
-    # ring's top, where a fingertip still reaches it.
-    ring = Circle(GUARD_BORE / 2 + GUARD_WALL) - Circle(GUARD_BORE / 2)
-    parts.append(at(*pos["Power"], -0.2) * extrude(ring, amount=GUARD + 0.2))
-    parts.append(at(*pos["Power"], -0.2) * extrude(Circle(3.0), amount=GUARD - POWER_DROP + 0.2))
-    return parts
+    sketches = [
+        ((cx, cy), Circle(15.0 + g)),                 # d-pad ring and select
+        (pos["Back"], Circle(5.0 + g)),
+        (pos["Home"], RectangleRounded(10.0 + 2 * g, 10.0 + 2 * g, 3.0 + g)),
+        (pos["Play"], Circle(5.5 + g)),
+        (pos["Mute"], Circle(4.5 + g)),
+        (((up[0] + dn[0]) / 2, (up[1] + dn[1]) / 2), RectangleRounded(9.0 + 2 * g, 20.0 + 2 * g, 4.4 + g)),
+        (pos["Power"], Circle(3.5 + g)),
+        (ref["D2"], Circle(1.0 + grow)),              # status light
+    ]
+    return [at(x, y, SPLIT - 1) * extrude(sketch, amount=-SPLIT + 2) for (x, y), sketch in sketches]
 
 
 def rod(x, y, z0, z1, dia):
@@ -186,20 +185,22 @@ def front_part(shell, pos, ref):
     room = column(WALL) & (Pos(0, 0, -FACE) * slab(back=False)) & (Pos(0, 0, SPLIT - 1) * half)
     for x, y in BOARD_SCREWS + END_SCREWS:
         room -= rod(x, y, SPLIT, 0, BOSS)
-    # Ribs across the room, from the bed up: they cut the front wall's
-    # bridge into short spans, and they rest on the board's top face.
-    for y in FRONT_RIBS_Y:
-        room -= box((0, WIDTH), (y - 0.6, y + 0.6), (SPLIT - 1, 0))
-    # One more from the top wall to the first rib, between the status
-    # light and Power: the top end is otherwise a 19 mm bridge.
-    room -= box((TOP_RIB_X - 0.6, TOP_RIB_X + 0.6), (0, FRONT_RIBS_Y[0]), (SPLIT - 1, 0))
+    # Ribs across the room: they stiffen the front wall and rest on the
+    # board's top face. One more runs from the top wall to the first
+    # rib, between the status light and Power. Each stops 1.2 mm short
+    # of a key's opening.
+    ribs = [box((0, WIDTH), (y - 0.6, y + 0.6), (SPLIT - 1, 0)) for y in FRONT_RIBS_Y]
+    ribs.append(box((TOP_RIB_X - 0.6, TOP_RIB_X + 0.6), (0, FRONT_RIBS_Y[0]), (SPLIT - 1, 0)))
+    clear = openings(pos, ref, grow=1.2)
+    for rib in ribs:
+        for hole in clear:
+            rib -= hole
+        room -= rib
     front -= room
-    # Status light: a dimple in the key face.
-    front -= at(*ref["D2"]) * Cylinder(1.0, 0.8)
-    for key in keys(pos):
-        front += key
+    for hole in openings(pos, ref):
+        front -= hole
     for x, y in BOARD_SCREWS + END_SCREWS:
-        front -= rod(x, y, SPLIT - 1, SPLIT + 2.5, SCREW_PILOT)
+        front -= rod(x, y, SPLIT - 1, SPLIT + THREAD + 0.5, SCREW_PILOT)
     return front
 
 
@@ -224,6 +225,8 @@ def back_part(shell):
     # first layer prints as one plain bridge.
     for x, y in BOARD_SCREWS:
         under -= box((0, WIDTH), (y - POST / 2, y + POST / 2), (-50, SPLIT - BOARD - POST_DROP))
+    for y in BACK_RIBS_Y:
+        under -= box((0, WIDTH), (y - 0.6, y + 0.6), (-50, SPLIT - BOARD - POST_DROP))
     back -= under
     # The beam's first layer stays whole over each screw hole, so the
     # bridge has no hole to print around. The screw pushes through it.
@@ -280,8 +283,9 @@ def build(placement):
 
 
 def on_bed(front, back, door):
-    """The parts as they print: outside up, side by side."""
-    front = Pos(0, 0, -SPLIT) * front
+    """The parts as they print, side by side: the front with its face on
+    the bed, the back and the door with their outsides up."""
+    front = Pos(WIDTH, 0, 0) * Rot(0, 180, 0) * front
     back = Pos(2 * WIDTH + 10, 0, SPLIT) * Rot(0, 180, 0) * back
     door = Pos(3 * WIDTH + 20, 0, -BATTERY + DOOR) * Rot(0, 180, 0) * door
     return front, back, door
