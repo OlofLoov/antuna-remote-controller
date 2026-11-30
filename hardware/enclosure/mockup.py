@@ -58,6 +58,7 @@ SKIN = 0.2             # one layer left over each post's screw hole
 # Across the front half, between the keys; the first runs between Power
 # and the d-pad, the last stands on the wall between the board and the
 # battery bay.
+TOP_RIB_X = 24.0
 FRONT_RIBS_Y = (21.2, 30.0, 42.0, 54.0, 66.0, 78.0, BOARD_END + 0.75)
 
 # M2 x 6 self-tapping screws from the back: 2.4 mm under the head, through
@@ -189,6 +190,9 @@ def front_part(shell, pos, ref):
     # bridge into short spans, and they rest on the board's top face.
     for y in FRONT_RIBS_Y:
         room -= box((0, WIDTH), (y - 0.6, y + 0.6), (SPLIT - 1, 0))
+    # One more from the top wall to the first rib, between the status
+    # light and Power: the top end is otherwise a 19 mm bridge.
+    room -= box((TOP_RIB_X - 0.6, TOP_RIB_X + 0.6), (0, FRONT_RIBS_Y[0]), (SPLIT - 1, 0))
     front -= room
     # Status light: a dimple in the key face.
     front -= at(*ref["D2"]) * Cylinder(1.0, 0.8)
