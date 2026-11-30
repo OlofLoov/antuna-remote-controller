@@ -13,6 +13,9 @@
 - [ ] 2.6 Print the three parts (PLA or PETG, 0.2 mm layers, no supports), fit six M2 by 6 mm self-tapping screws and two AAA cells, try it with three hand sizes, and log it in `docs/bench/` citing `form-factor/balanced-in-the-hand`, `form-factor/thumb-reaches-the-viewing-keys` and `form-factor/battery-door-without-tools`
 - [ ] 2.7 Update the board and design.md with what the prototype showed
 - [x] 2.8 Rebuild the shell with a flat front, now that no part needs the head, and for a 1.6 mm board (JLCPCB's default thickness)
+- [x] 2.9 Print the flat-front shell and try it (the owner, 2026-11-30: the grip is good; the door needed work to fit, the insides were stringy, the front was not flat, and there was no visible room for a board with parts)
+- [x] 2.10 Rebuild the shell to take a real board: an opening over each key's switches in place of the bumps, 2.5 mm of room over the board, the front printed face down, and a build check that every switch can be reached
+- [ ] 2.11 Print it again, and when the boards arrive, screw one in and press every switch through its opening
 
 ## 3. Built in rev A
 

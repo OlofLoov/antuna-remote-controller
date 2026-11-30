@@ -143,8 +143,8 @@ requirement.
 
 All parts on the top side. Tallest in the key area: the module at 1.8 mm
 (2.05 mm per Nordic's list) and the switches at 1.7 mm. Stack
-over the keys: 0.5 mm of ribs, 1.6 mm board, 1.7 mm switch, 0.3 mm
-clearance and 1.2 mm front wall, 5.3 mm in a body 9 mm thick, with caps
+over the keys: 0.5 mm of ribs, 1.6 mm board, 2.5 mm of room for the
+parts and 1.2 mm front wall, 5.8 mm in a body 9 mm thick, with caps
 1.5 mm proud.
 
 Nothing stands taller at the top edge. The IR LED did, at 5.9 mm, and
