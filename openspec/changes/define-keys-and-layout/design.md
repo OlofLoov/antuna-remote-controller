@@ -171,7 +171,10 @@ parts, and `scripts/build-mockup.sh` writes them as STEP and STL:
   to press on. Seven ribs cross it: one between Power and the
   d-pad, five between the keys and one on the wall between the board
   and the battery bay. They stand on the bed and rest on the board's
-  top face; without them the front wall is one bridge 37 mm wide.
+  top face; without them the front wall is one bridge 37 mm wide. An
+  eighth runs lengthwise from the top wall to the first rib, between
+  the status light and Power, where no part stands; without it the top
+  end is a 19 mm bridge.
 - The back half: the rest of the body, with a pocket the board drops
   into. Under the board it is hollow down to a 2 mm wall. The board
   rests on the pocket's ledge. A beam 6 mm wide crosses from wall to
