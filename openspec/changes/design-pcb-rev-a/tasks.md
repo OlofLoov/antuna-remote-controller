@@ -30,7 +30,7 @@
 - [x] 5.2b Route with `scripts/route-board.sh`, DRC clean with schematic parity, DRC in CI
 - [ ] 5.2c Send the layout to Raytac for their free review
 - [ ] 5.3 Export the placement file and a STEP model for the enclosure change. `kicad-cli pcb export step` skips the VRML bodies, so first draw STEP bodies for the switches and U1. Add a table of what the placement file lacks: the switch stem's top, the screw holes and the outline
-- [x] 5.4 Add C3, the serial log pads, two spare-pin pads, SWO on J1 and the bottom silkscreen marks
+- [x] 5.4 Add C3, the serial log pads, two spare-pin pads, SWO on J1, the debug light, a ground hole for a scope and the bottom silkscreen marks
 
 ## 6. Order
 

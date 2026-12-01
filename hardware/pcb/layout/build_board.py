@@ -105,6 +105,12 @@ PARTS = {
     "TP4": (3.3, 10.7, 0),
     "TP5": (12.5, 22.8, 0),
     "TP6": (17.6, 19.0, 0),
+    # Debug light right of the status light's resistor, left of the
+    # front shell's lengthwise rib.
+    "D3": (22.0, 16.5, 0),
+    "R4": (22.0, 18.5, 0),
+    # A plated hole in the ground pours for a scope's ground wire.
+    "TP7": (34.0, 75.0, 0),
 }
 
 # M2 screws through the board into the front shell's bosses. None near the
@@ -472,7 +478,7 @@ def place(board, parts, nets):
                 sys.exit(f"{ref}: 3D model {model.m_Filename} is not in hardware/pcb/lib/models")
         if ref == "BT1":
             fp.SetExcludedFromPosFiles(True)  # wires, soldered at home
-        if ref[0] in "RCL" or ref == "D2":
+        if ref[0] in "RCL" or ref in ("D2", "D3"):
             # Small parts meet the pours through thermal spokes, so both
             # ends heat alike in reflow and the part does not stand up.
             for pad in fp.Pads():
