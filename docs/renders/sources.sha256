@@ -6,9 +6,9 @@ cc57123638b77d084ce54ab92546f926cd23826e  hardware/enclosure/pyproject.toml
 0e3445816ae4b2d23df25f35f582d4be21e85faa  hardware/enclosure/render.py
 0bcdc92a34b6c984d02fdad5d7776a80a0f8b713  hardware/enclosure/uv.lock
 a345b0d86b2a3eb9754371032bc76c51f7a53f75  hardware/pcb/antuna-remote/antuna-remote.kicad_dru
-a5d4188e9df9b150f876beeb50e321443ecdc9f4  hardware/pcb/antuna-remote/antuna-remote.kicad_pcb
+e942a91d5ff7d09aadd01cc42c1832922d8bb31c  hardware/pcb/antuna-remote/antuna-remote.kicad_pcb
 b21f8edc41e53fbad2912f3ea4774408240f8ff6  hardware/pcb/antuna-remote/antuna-remote.kicad_pro
-1b9d5a62368588e80e9fb5025480e0e46a750c6b  hardware/pcb/antuna-remote/antuna-remote.kicad_sch
+aa97a201155db516f9db7c603b4e5d5ef1c07166  hardware/pcb/antuna-remote/antuna-remote.kicad_sch
 36bf6eebdd02ac35ad4c1ccafed54ca3a502a865  hardware/pcb/antuna-remote/fp-lib-table
 ba884cca8437136c365f140ce424ab598bbf0fbf  hardware/pcb/antuna-remote/sym-lib-table
 2e9f6893da982c95d6df6184e8c3ac047c6a6e2e  hardware/pcb/lib/antuna.kicad_sym
@@ -17,6 +17,7 @@ ba884cca8437136c365f140ce424ab598bbf0fbf  hardware/pcb/antuna-remote/sym-lib-tab
 1d39be141fc4cbe09b23eec371a754f34a10f240  hardware/pcb/lib/models/Raytac_AN54LQ-15.wrl
 ce9e268cd23ed1b00f544accd5b2a52c69848880  hardware/pcb/lib/models/XKB_TS-1187A.wrl
 a5725e143e2db0a0a1e499bd95c9c9da94a4f82b  hardware/pcb/lib/models/kicad/Capacitor_SMD.3dshapes/C_0402_1005Metric.step
+a63c4915166c2f63d6b5c1fa8b659de9c8fbd719  hardware/pcb/lib/models/kicad/Capacitor_SMD.3dshapes/C_0603_1608Metric.step
 7593064e36c2f574dfcf18d470bedce6402d76c9  hardware/pcb/lib/models/kicad/Crystal.3dshapes/Crystal_SMD_3215-2Pin_3.2x1.5mm.step
 a43760e234d4abd6eef8badd3f5a7527f5788f43  hardware/pcb/lib/models/kicad/Inductor_SMD.3dshapes/L_0603_1608Metric.step
 27e84fa595b966f19495d95e911adec2c3eac663  hardware/pcb/lib/models/kicad/LED_SMD.3dshapes/LED_0603_1608Metric.step

@@ -21,7 +21,8 @@ at 2.0 V.
                                        XL1/XL2 ── Y1 32.768 kHz
                                        12 keys: P0/P1 ── SW1..SW12 ── GND (internal pull-ups)
                                        P2 out ── R3 ── D2 status LED ── GND
-                                       SWDIO, SWDCLK, RESET, VDD, GND ── J1 Tag-Connect pads
+                                       SWDIO, SWDCLK, SWO, RESET, VDD, GND ── J1 Tag-Connect pads
+                                       P1.09, P1.10 ── serial log pads
 ```
 
 ### 2. Parts
@@ -40,6 +41,7 @@ the module.
 | U1 | Raytac AN54LQ-15, nRF54L15 module, chip antenna | VDD 1.7 to 3.6 V, reset needs at least 1.75 V; 13.7 x 9.5 x 1.8 mm (Nordic's list says 2.05 mm); 31 GPIO; FCC SH6AN54LQ, IC 8017A-AN54LQ, EU and UKCA declarations; System ON idle with RTC and 64 KB RAM 1.5 µA. Datasheet v1.3, raytac.com | C49419243, extended, Standard PCBA with X-ray | u-blox NORA-B206, the same nRF54L15 with a PCB trace antenna, C42859754, 14.3 x 10.4 x 1.9 mm, 1.7 to 3.5 V. It has to sit in the centre of a board edge with 10 mm of ground on its other three sides (system integration manual R03, section 3.2.4.1), so it needs the top end laid out again |
 | L1 | Murata LQM18PN4R7MFRL, 4.7 µH 20 %, 0603, between DCC (pad 9) and DECD (pad 8) | Raytac reference circuit, datasheet v1.3 section 8. Without L1 the chip stays in LDO mode, which Nordic does not support for low power. 620 mA and 550 mOhm, against the 120 mA and at most 650 mOhm of the inductor in Nordic's reference design. Multilayer and shielded, beside the crystal | C114862, extended | |
 | C2 | Samsung CL05A475MP5NRNC, 4.7 µF 10 V X5R, 0402, on VDD_NRF (pad 11) | Raytac reference circuit (their C10). DECD's 2.2 µF is inside the module | C23733, basic | |
+| C3 | Samsung CL10A106KP8NNNC, 10 µF 10 V X5R, 0603, on VBAT beside the battery wires | Holds the supply while a knock bounces a cell off its contact. The 100 µF that went with the IR LED had done that by the way | C19702, basic, 11.8 million at JLCPCB on 2026-12-01 | |
 | Y1 | ECS ECS-.327-7-34B-C-TR, 32.768 kHz, 3.2 x 1.5 mm, on XL1/XL2 (pads 12, 13), no load capacitors | The SDK expects it. 7 pF load and 70 kOhm series resistance, 1.05 pF shunt and up to 1.0 µW drive, inside what the nRF54L15's oscillator takes: 6 to 9 pF load, at most 100 kOhm, at most 2.0 pF shunt, and it drives at most 0.5 µW (Nordic's datasheet, table "32.768 kHz crystal oscillator (LFXO)", read 2026-11-27). The chip sets the load with its internal capacitors, which is why Raytac's reference marks both load capacitors NC; the board has no footprints for them, so the crystal's tracks have no stubs. The internal capacitors go from 3 to 18 pF in 0.65 pF steps; firmware asks for 7 pF less about 1 pF of pad and track. The cheapest 3215 crystal at LCSC, Epson's C32346, is 12.5 pF and out of range | C2450085, extended | HCI FC31M2-32.768-N07LLDTL, 7 pF, C5120558 |
 | SW1 to SW12 | XKB TS-1187A-C-C-B tactile switch, 260 gf | 2.6 N, inside the 1.5 to 3.0 N requirement with margin either side; 5.1 x 5.1 mm body, 1.7 mm high (height code C), round 2.0 mm brass stem, travel 0.2 mm (XKB drawing TS-1187A-X-X-X rev A0). Pads A and B are one contact, C and D the other. KiCad's `SW_Push_1P1T_XKB_TS-1187A` matches the drawing: four 1.0 x 0.75 mm pads, 7.0 and 5.0 mm across their outer and inner edges, 4.5 and 3.0 mm the other way. 260 gf and 300,000 cycles (XKB spec SP-A0162-53) | C318889 | XKB TS-1187A-B-A-B, 160 gf (1.57 N, too close to the 1.5 N floor), C318884, basic part |
 | Q2 | Diodes DMP2035U-7 P-channel MOSFET, SOT-23 | At most 62 mOhm at -1.8 V gate drive; about 9 mV drop at 150 mA | C110499, extended | AO3401A, C15127, basic, but only specified from -2.5 V, so not a swap for cells below that |
@@ -64,7 +66,10 @@ keys.
 | KEY_PLAY, KEY_VOLUP, KEY_VOLDN | P1.04 (17) to P1.06 (19) | Same |
 | STATUS_LED | P2.09 (32) | Output only, high drive |
 | SWDIO, SWDCLK, RESET | 36, 37, 39 | Dedicated |
-| Spare | P0.02, P0.04, P1.08 to P1.10, P1.13, P2.00 to P2.08, P2.10 | No-connect flags |
+| SWO | P2.07 (30) | The chip's trace output, to J1's sixth pad; needs extra high drive |
+| LOG_TX, LOG_RX | P1.09 (2), P1.10 (3) | Test pads TP3 and TP4. UARTE20 to 22 take any P1 pin; on P2 a UART gets fixed pins only and costs more current |
+| SPARE_P1_08, SPARE_P2_04 | P1.08 (21), P2.04 (27) | Test pads TP5 and TP6, for a fix by wire. P1.08 can wake the chip, and is a clock pin and the ADC's reference input |
+| Spare | P0.02, P0.04, P1.13, P2.00 to P2.03, P2.05, P2.06, P2.08, P2.10 | No-connect flags |
 
 Layout may swap pins within the same port rule to ease routing; the
 schematic and this table change together. The plan follows where each
@@ -106,6 +111,29 @@ What the firmware must do because of this board:
 - Drop a key's pull-up after it has been held for a minute: a stuck key
   draws about 0.23 mA through the 14 kOhm pull-up.
 - Leave RESET alone during power-up (errata 100 and 103).
+- Start from Raytac's own Zephyr board, `raytac/an54lq_db_15`: it sets
+  the regulator to DC/DC and both crystals to the chip's internal load
+  capacitors. Its 32.768 kHz value is for Raytac's crystal; this board's
+  is 7 pF.
+- Wake on keys with pin sense (`sense-edge-mask` on the GPIO node), not
+  GPIOTE input events. Nordic's low-power course measures about 3 µA
+  against about 20 µA.
+- Keep the serial log's receiver off unless a cable is on: Nordic's
+  forum gives about 130 µA for an nRF54L15 idling with UART receive
+  enabled. Pull LOG_RX up.
+- Turn the NFC peripheral off as well as setting its pads to GPIO;
+  Raytac's board file enables it.
+- Ask the Apple TV for connection parameters with a request after
+  connecting. Apple's hosts ignore the preferred-parameters
+  characteristic, and want the interval times (latency + 1) at 2 s or
+  less and a supervision timeout over three times that.
+- Advertise undirected to reconnect: Apple's hosts change their address,
+  so directed advertising does not find them.
+
+All of these come from the search of 2026-12-01 into what goes wrong on
+nRF54L15 boards (Nordic's documentation, errata and forum, Raytac's
+data sheet v1.3 and Zephyr's board files). Nothing in it was about tvOS
+itself; that stays for the bench.
 
 ### 4. Power checks
 
@@ -193,7 +221,12 @@ the shell had a raised head over it; both are gone and the front is flat
 - Two plated holes at the bottom edge for the battery wires.
 - Programming pads: `build_board.py` draws each pad's track straight out
   of the pad field and keeps the router out of it.
-- Test points: VBAT, GND.
+- Test points, all 1.0 mm pads on the top side: TP1 VBAT and TP2 GND by
+  the battery wires, TP3 LOG_TX and TP4 LOG_RX left of the module's pads
+  2 and 3, TP5 P1.08 under the module, TP6 P2.04 at its lower right
+  corner. The board is too dense for names in silkscreen.
+- Bottom silkscreen: the board's name and revision, and the text JLCPCB
+  swaps for its order number, so that does not land among the keys.
 - No fiducials or tooling holes: the board is narrower than JLCPCB's
   70 mm minimum for assembly, so they add rails with their own.
 
@@ -339,6 +372,17 @@ not diff in git.
   adds about two weeks and a markup.
 - Early AN54LQ lots used nRF54L15 revision 1 silicon. The order asks for
   revision 2 (build code C00).
+- The modules come with Raytac's test firmware, not blank (data sheet
+  v1.3 section 8). The first flash may need a recover, which erases the
+  chip.
+- Programming from the DK's debug-out header is the bring-up step
+  Nordic's forum reports most trouble with. The DK does not power the
+  target: the cells do, and J1 carries VBAT back as the reference. The
+  DK's own supply is set to match (it starts at 1.8 V), and the cable
+  stays short. The DK only switches to the outside target when the
+  header's select pin is grounded there; whether the TC2030-CTX-NL cable
+  does that through its ground wire is checked with a meter before the
+  first flash. A J-Link is the fallback.
 
 ## Open Questions
 

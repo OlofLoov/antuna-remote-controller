@@ -97,6 +97,14 @@ PARTS = {
     "Q2": (20.0, 95.4, 0),
     "TP1": (16.0, 93.3, 0),
     "TP2": (16.0, 95.7, 0),
+    # 10 uF across the supply, beside the battery wires.
+    "C3": (11.5, 95.2, 0),
+    # Serial log pads beside their module pads (2 and 3), below the
+    # antenna band; spare pins below the module.
+    "TP3": (5.0, 9.5, 0),
+    "TP4": (3.3, 10.7, 0),
+    "TP5": (12.5, 22.8, 0),
+    "TP6": (17.6, 19.0, 0),
 }
 
 # M2 screws through the board into the front shell's bosses. None near the
@@ -160,6 +168,7 @@ PREROUTES = [
                     (PARTS["Y1"][0] + 0.8, PARTS["Y1"][1] + 1.25)]),
     ("/SWDIO", 0.2, [j1_pad(-1, -1), (j1_pad(-1, -1)[0], J1_PADS[1] - 0.6)]),
     ("/SWDCLK", 0.2, [j1_pad(0, -1), (j1_pad(0, -1)[0], J1_PADS[1] - 0.6)]),
+    ("/SWO", 0.2, [j1_pad(1, -1), (j1_pad(1, -1)[0], J1_PADS[1] - 0.6)]),
     ("/VBAT", 0.2, [j1_pad(-1, 1), (j1_pad(-1, 1)[0], J1_PADS[3] + 0.6)]),
     ("/RESET", 0.2, [j1_pad(0, 1), (j1_pad(0, 1)[0], J1_PADS[3] + 0.6)]),
     ("/GND", 0.2, [j1_pad(1, 1), (j1_pad(1, 1)[0], J1_PADS[3] + 1.0)]),
@@ -496,6 +505,23 @@ def place(board, parts, nets):
         fp.SetPosition(mm(x, y))
 
 
+# Bottom silkscreen: the board's name and revision, and the text JLCPCB
+# replaces with its order number, so they do not put it among the keys.
+MARKS = [("ANTUNA REMOTE REV A", (18.0, 40.0)), ("JLCJLCJLCJLC", (18.0, 43.0))]
+
+
+def marks(board):
+    for words, at in MARKS:
+        text = pcbnew.PCB_TEXT(board)
+        text.SetText(words)
+        text.SetLayer(pcbnew.B_SilkS)
+        text.SetPosition(mm(*at))
+        text.SetTextSize(pcbnew.VECTOR2I(pcbnew.FromMM(1.0), pcbnew.FromMM(1.0)))
+        text.SetTextThickness(pcbnew.FromMM(0.15))
+        text.SetMirrored(True)
+        board.Add(text)
+
+
 def add_track(board, net, a, b, width):
     track = pcbnew.PCB_TRACK(board)
     track.SetStart(a)
@@ -706,6 +732,7 @@ def main():
     board.GetDesignSettings().SetBoardThickness(pcbnew.FromMM(1.6))
     outline(board)
     place(board, parts, nets)
+    marks(board)
     ground_and_keepout(board)
     ground_vias(board, preroute(board))
     # The placement export reads from here: shell coordinates, x right, y down.
