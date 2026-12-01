@@ -222,6 +222,19 @@ Main first, then each pull request; newest commit first.
 
 # pr-23
 
+## 2026-12-01-1524-eef850b
+
+![board-bottom](pr-23/2026-12-01-1524-eef850b/board-bottom.png)
+![board-iso](pr-23/2026-12-01-1524-eef850b/board-iso.png)
+![board-top](pr-23/2026-12-01-1524-eef850b/board-top.png)
+![enclosure-mockup-back](pr-23/2026-12-01-1524-eef850b/enclosure-mockup-back.png)
+![enclosure-mockup-front](pr-23/2026-12-01-1524-eef850b/enclosure-mockup-front.png)
+![enclosure-mockup-inside](pr-23/2026-12-01-1524-eef850b/enclosure-mockup-inside.png)
+![enclosure-mockup-side](pr-23/2026-12-01-1524-eef850b/enclosure-mockup-side.png)
+![layout-bottom](pr-23/2026-12-01-1524-eef850b/layout-bottom.png)
+![layout-top](pr-23/2026-12-01-1524-eef850b/layout-top.png)
+![schematic-antuna-remote](pr-23/2026-12-01-1524-eef850b/schematic-antuna-remote.png)
+
 ## 2026-12-01-1521-f625985
 
 ![board-bottom](pr-23/2026-12-01-1521-f625985/board-bottom.png)
