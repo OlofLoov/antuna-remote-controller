@@ -264,9 +264,10 @@ table 6), so the owner chose the NORA-B216 on 2026-12-01: the
 nRF54L10, 1.0 MB of flash and 192 kB of RAM, enough for a Bluetooth HID
 remote. LCSC had 26 that day. JLCPCB's assembly stock had none, so the
 modules are bought into JLCPCB's parts library from LCSC before the
-board order, the route that failed for the Raytac module. If JLCPCB
-cancels again, what is left is consigned modules or soldering them at
-home.
+board order, the route that failed for the Raytac module. JLCPCB took
+this pre-order, and the owner ordered five boards with two assembled on
+2026-12-01. If JLCPCB cancels after all, what is left is consigned
+modules or soldering them at home.
 
 Stock on 2026-12-01. A board takes one of each, twelve switches. The
 module's number is LCSC's own; the rest are from JLCPCB's parts search,
@@ -401,8 +402,9 @@ not diff in git.
 - XKB's specification gives 260 gf with no tolerance, so the margin to
   the 3.0 N limit is unknown until the bench measures it.
 - JLCPCB has had none of three modules in its assembly stock, and
-  cancelled the one pre-order tried (decision 7). The board order waits
-  for the modules to arrive in its parts library.
+  cancelled the first pre-order tried (decision 7). The boards are
+  ordered with the NORA-B216; until they ship, JLCPCB can still come
+  back about the module.
 - The module is rated for 1 kV of static on its pins (data sheet section
   4.1.1), below the 3 kV first read for the chip alone.
 - Programming from the DK's debug-out header is the bring-up step
