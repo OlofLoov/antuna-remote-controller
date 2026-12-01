@@ -37,10 +37,11 @@
 
 ## 6. Order
 
-- [ ] 6.1 Pre-order five NORA-B216-00B (C48541627) into JLCPCB's parts library and wait until they show there
+- [x] 6.1 Pre-order five NORA-B216-00B (C48541627) into JLCPCB's parts library (2026-12-01)
 - [x] 6.2a `scripts/build-fab.sh` writes the Gerber and drill zip and JLCPCB's BOM and placement files, and CI attaches them to each run
 - [ ] 6.2b Upload them to JLCPCB, check every part's rotation in the placement preview and add what is turned to `hardware/pcb/fab/rotations.tsv`, read the quote and the DFM remarks, and tag `pcb-rev-a`
-- [ ] 6.3 Order five boards with two assembled, and the battery contacts from Digi-Key
+- [x] 6.3a Order five boards with two assembled (2026-12-01, U1 as C48541627 in the order's BOM)
+- [ ] 6.3b Order the battery contacts from Digi-Key and the TC2030-CTX-NL cable from a Tag-Connect dealer
 
 ## 7. Bring-up
 
