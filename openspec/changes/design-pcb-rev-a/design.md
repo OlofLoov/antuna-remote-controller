@@ -23,6 +23,7 @@ at 2.0 V.
                                        P2 out ── R3 ── D2 status LED ── GND
                                        SWDIO, SWDCLK, SWO, RESET, VDD, GND ── J1 Tag-Connect pads
                                        P1.09, P1.10 ── serial log pads
+                                       P2 out ── R4 ── D3 debug LED ── GND
 ```
 
 ### 2. Parts
@@ -47,6 +48,7 @@ the module.
 | Q2 | Diodes DMP2035U-7 P-channel MOSFET, SOT-23 | At most 62 mOhm at -1.8 V gate drive; about 9 mV drop at 150 mA | C110499, extended | AO3401A, C15127, basic, but only specified from -2.5 V, so not a swap for cells below that |
 | D2 | Kingbright APTD1608LSECK/J4-PF, orange, 0603 | Forward voltage 1.8 V typical, 2.1 V max at 2 mA, bright at low current | C5879215, extended | Kingbright APTD1608LCGCK yellow-green, C5342733, about 50 times dimmer |
 | R3 | 330 Ohm, 0603 | About 1.2 mA at 2.2 V and 4 mA at 3.2 V with a typical LED. The pin is on P2, which has no PWM, so firmware evens out the brightness by switching the pin from a timer | C23138, basic (LCSC's own stock was 0 on 2026-11-27) | Yageo RC0603FR-07330RL, C105881, 7.1 million in stock on 2026-11-27 |
+| D3, R4 | Hubei KENTO KT-0603R, red, 0603, with 330 Ohm | A second light for bring-up, on a pin firmware drives, so it costs nothing when off. It is under the front shell with no opening, seen with the front off. A light on the supply itself was considered: about 1 mA all the time against a 17 µA budget. Rejected. Forward voltage 1.8 to 2.4 V at 20 mA (LCSC's listing), so it dims on low cells | C2286, basic, 8.2 million at JLCPCB on 2026-12-01; R4 as R3 | |
 | BT1 | Two plated 1.0 mm holes on 11.5 mm centers for wires from the battery contacts. The contacts sit in the shell: Keystone 5204 (negative) and 5226 (positive) by the board, a 5213 or 5214 bridge at the far end | The contact plates stand at right angles to the board, so the shell holds them and takes the springs' push (`define-keys-and-layout` decision 3). 49.5 mm between the plates for AAA (Keystone catalog page 42). PCB-mount AAA spring contacts are 11 to 20 mm tall, too tall for a 14 mm battery end | contacts not stocked, buy from Digi-Key | Keystone 230-1 board-edge contact, mounting to confirm |
 | J1 | Tag-Connect TC2030-NL footprint | No part on the board; the TC2030-CTX-NL cable fits the DK's debug header. KiCad's `Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical` matches drawing TC2030-IDC-NL-FP rev B: six 0.787 mm pads at 1.27 mm, three 0.991 mm unplated holes, no paste. Layout rules from the drawing: no track or via between the pads, other copper 0.5 mm clear, which `antuna-remote.kicad_dru` checks. J1 and the test points are out of the BOM and placement file | none | 2 x 5 1.27 mm header |
 
@@ -67,9 +69,10 @@ keys.
 | STATUS_LED | P2.09 (32) | Output only, high drive |
 | SWDIO, SWDCLK, RESET | 36, 37, 39 | Dedicated |
 | SWO | P2.07 (30) | The chip's trace output, to J1's sixth pad; needs extra high drive |
+| DEBUG_LED | P2.05 (28) | Output only, high drive |
 | LOG_TX, LOG_RX | P1.09 (2), P1.10 (3) | Test pads TP3 and TP4. UARTE20 to 22 take any P1 pin; on P2 a UART gets fixed pins only and costs more current |
 | SPARE_P1_08, SPARE_P2_04 | P1.08 (21), P2.04 (27) | Test pads TP5 and TP6, for a fix by wire. P1.08 can wake the chip, and is a clock pin and the ADC's reference input |
-| Spare | P0.02, P0.04, P1.13, P2.00 to P2.03, P2.05, P2.06, P2.08, P2.10 | No-connect flags |
+| Spare | P0.02, P0.04, P1.13, P2.00 to P2.03, P2.06, P2.08, P2.10 | No-connect flags |
 
 Layout may swap pins within the same port rule to ease routing; the
 schematic and this table change together. The plan follows where each
@@ -225,6 +228,8 @@ the shell had a raised head over it; both are gone and the front is flat
   the battery wires, TP3 LOG_TX and TP4 LOG_RX left of the module's pads
   2 and 3, TP5 P1.08 under the module, TP6 P2.04 at its lower right
   corner. The board is too dense for names in silkscreen.
+- TP7 is a plated 1.0 mm hole in a 2.0 mm pad, in both ground pours at
+  34/75 mm: a scope's ground wire is soldered into it.
 - Bottom silkscreen: the board's name and revision, and the text JLCPCB
   swaps for its order number, so that does not land among the keys.
 - No fiducials or tooling holes: the board is narrower than JLCPCB's
