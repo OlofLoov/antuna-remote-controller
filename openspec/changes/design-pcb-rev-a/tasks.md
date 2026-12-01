@@ -30,6 +30,7 @@
 - [x] 5.2b Route with `scripts/route-board.sh`, DRC clean with schematic parity, DRC in CI
 - [ ] 5.2c Send the layout to Raytac for their free review
 - [ ] 5.3 Export the placement file and a STEP model for the enclosure change. `kicad-cli pcb export step` skips the VRML bodies, so first draw STEP bodies for the switches and U1. Add a table of what the placement file lacks: the switch stem's top, the screw holes and the outline
+- [x] 5.4 Add C3, the serial log pads, two spare-pin pads, SWO on J1 and the bottom silkscreen marks
 
 ## 6. Order
 
@@ -40,6 +41,7 @@
 
 ## 7. Bring-up
 
+- [ ] 7.0 Before the first flash: check with a meter that the Tag-Connect cable grounds the DK debug-out header's select pin, and set the DK's supply to the cells' voltage
 - [ ] 7.1 Program over the Tag-Connect cable, check each key alone and in pairs, and log it in `docs/bench/`
 - [ ] 7.2 Measure idle current and the supply during presses on low cells on a scope, knock the remote to bounce a cell off its contact, and log them
 - [ ] 7.3 Check that the crystal starts and holds 32.768 kHz with the DC/DC and radio running, and each key's force with a gauge

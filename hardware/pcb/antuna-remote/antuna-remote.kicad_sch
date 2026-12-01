@@ -3315,17 +3315,500 @@
 		)
 		(uuid "b26d1f11-7fad-4a7d-b1dd-5e60d926a194")
 	)
-	(no_connect
-		(at 233.68 86.36)
-		(uuid "104c61f7-2426-45e3-8824-0372a47c3e1c")
+	(symbol
+		(lib_id "Device:C")
+		(at 81.28 40.64 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "48842ef8-20dc-5028-a536-3c729a8d40af")
+		(property "Reference" "C3"
+			(at 83.82 35.56 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10uF"
+			(at 83.82 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric"
+			(at 81.28 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 81.28 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 81.28 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Note" "On VBAT by the battery wires, against a cell bouncing off its contact"
+			(at 81.28 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "LCSC" "C19702"
+			(at 81.28 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "Samsung CL10A106KP8NNNC"
+			(at 81.28 40.64 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a4f06781-9d37-56d2-aa5f-0259edb28de4")
+		)
+		(pin "2"
+			(uuid "4b570621-16f0-5c70-be1a-d344bb8fe6e0")
+		)
+		(instances
+			(project "antuna-remote"
+				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
+					(reference "C3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "VBAT"
+		(at 81.28 36.83 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "51c02129-d6d8-5b9b-9561-03f9cc6fff54")
+	)
+	(label "GND"
+		(at 81.28 44.45 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "738aed8f-5a98-55e7-9da8-e15f5b89db43")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 134.62 45.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "2d35dcdb-c8ad-51c6-a60a-54eb55127387")
+		(property "Reference" "TP3"
+			(at 137.16 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LOG_TX"
+			(at 137.16 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 134.62 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 134.62 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 134.62 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a526693b-7a0a-5964-9c98-4166b6ac5875")
+		)
+		(instances
+			(project "antuna-remote"
+				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
+					(reference "TP3")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LOG_TX"
+		(at 134.62 45.72 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "a2e37798-3e8a-5649-ac1f-bcc289a4fe50")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 139.7 45.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "89e2ec07-e543-5596-ab1a-8ec304bf4117")
+		(property "Reference" "TP4"
+			(at 142.24 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LOG_RX"
+			(at 142.24 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 139.7 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 139.7 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 139.7 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "3a56bc27-96ed-5d24-8634-f80dde63d7fb")
+		)
+		(instances
+			(project "antuna-remote"
+				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
+					(reference "TP4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "LOG_RX"
+		(at 139.7 45.72 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "b26165d3-2784-5157-af98-ad780aa641f9")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 144.78 45.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "a034fb91-008c-528a-97e5-d97caaaada66")
+		(property "Reference" "TP5"
+			(at 147.32 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SPARE_P1_08"
+			(at 147.32 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 144.78 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 144.78 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 144.78 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "80b38641-69a9-58be-93a3-b471f69a4e1f")
+		)
+		(instances
+			(project "antuna-remote"
+				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
+					(reference "TP5")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "SPARE_P1_08"
+		(at 144.78 45.72 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "f5893bd0-ef79-5d39-8679-51077b613bfd")
+	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 149.86 45.72 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board yes)
+		(in_pos_files no)
+		(dnp no)
+		(uuid "8c3df826-6f71-5b0b-9f24-73071a78b9eb")
+		(property "Reference" "TP6"
+			(at 152.4 40.64 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "SPARE_P2_04"
+			(at 152.4 50.8 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "TestPoint:TestPoint_Pad_D1.0mm"
+			(at 149.86 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 149.86 45.72 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 149.86 45.72 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "d308dc06-eb42-58a1-9c36-6f70fa4853f6")
+		)
+		(instances
+			(project "antuna-remote"
+				(path "/dc8d99ce-47f1-4dff-968b-70e32a66c823"
+					(reference "TP6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(label "SPARE_P2_04"
+		(at 149.86 45.72 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "ddbcb4f5-b5aa-5922-8a82-320244e159fa")
+	)
+	(label "SWO"
+		(at 233.68 86.36 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "86c980c7-00a1-51bf-b279-b0935af71a99")
 	)
 	(no_connect
 		(at 233.68 88.9)
 		(uuid "13e9de29-5148-4ca7-b505-dd9870c185d8")
 	)
-	(no_connect
-		(at 337.82 55.88)
-		(uuid "15df0838-12e0-4bec-93af-68489a22b3c4")
+	(label "SWO"
+		(at 337.82 55.88 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "205fc1cc-dbaa-5bcf-8763-c4e192f6de16")
 	)
 	(no_connect
 		(at 233.68 99.06)
@@ -3339,9 +3822,15 @@
 		(at 233.68 104.14)
 		(uuid "8df44a3f-3ac7-4766-b723-9faeb1869e56")
 	)
-	(no_connect
-		(at 167.64 57.15)
-		(uuid "97d28607-65e3-4312-9270-73d1c1fe4326")
+	(label "LOG_RX"
+		(at 167.64 57.15 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4f0e1c30-68b1-5d93-839e-4b5d63718b78")
 	)
 	(no_connect
 		(at 233.68 60.96)
@@ -3359,13 +3848,25 @@
 		(at 233.68 101.6)
 		(uuid "cb13714d-1f6f-481a-b0d3-04643e061530")
 	)
-	(no_connect
-		(at 167.64 54.61)
-		(uuid "cf2ff207-bc7f-4c11-9430-96500396dd06")
+	(label "LOG_TX"
+		(at 167.64 54.61 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "12f88acb-672b-5b75-860c-0ff9864d9311")
 	)
-	(no_connect
-		(at 233.68 93.98)
-		(uuid "eeedea1a-d033-402f-a7a4-786697118ad7")
+	(label "SPARE_P2_04"
+		(at 233.68 93.98 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "89ad2563-47a6-512f-af3f-ef8a51d076f3")
 	)
 	(no_connect
 		(at 233.68 91.44)
@@ -3955,9 +4456,15 @@
 		)
 		(uuid "bbcbac4b-0a7b-4ea5-adbb-85a22eded1f4")
 	)
-	(no_connect
-		(at 167.64 102.87)
-		(uuid "bd76b015-4cb8-4114-a2db-947bfb4b9141")
+	(label "SPARE_P1_08"
+		(at 167.64 102.87 180)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right bottom)
+		)
+		(uuid "4c85a248-41d3-5c35-bfe3-ebc9a9480846")
 	)
 	(label "GND"
 		(at 233.68 96.52 0)
