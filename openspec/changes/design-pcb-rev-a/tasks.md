@@ -8,6 +8,7 @@
 - [x] 2.2 Check every pin in the pin plan against the module's pad drawing
 - [x] 2.3 Confirm the TS-1187A's stem size from its datasheet
 - [x] 2.4 Check live LCSC stock for every part and record the date in design.md
+- [x] 2.5 Read u-blox's NORA-B2 data sheet R04 and system integration manual R03 for the module that replaced Raytac's on 2026-12-01: pads, pin names, supply range, antenna rules, what is inside the module
 
 ## 3. KiCad project
 
@@ -28,16 +29,17 @@
 - [ ] 5.1 Wait for `prove-the-apple-tv-link` to pass its Bluetooth tests (waived by the owner on 2026-11-26: layout goes ahead, the bench can still change it)
 - [x] 5.2a Place parts to the board in `define-keys-and-layout` and keep the module's keep-out, in `hardware/pcb/layout/build_board.py`
 - [x] 5.2b Route with `scripts/route-board.sh`, DRC clean with schematic parity, DRC in CI
-- [ ] 5.2c Send the layout to Raytac for their free review
+- [x] 5.2c Send the layout to Raytac for their free review (dropped on 2026-12-01 with the Raytac module; u-blox reviews only designs built on its reference designs)
 - [ ] 5.3 Export the placement file and a STEP model for the enclosure change. `kicad-cli pcb export step` skips the VRML bodies, so first draw STEP bodies for the switches and U1. Add a table of what the placement file lacks: the switch stem's top, the screw holes and the outline
 - [x] 5.4 Add C3, the serial log pads, two spare-pin pads, SWO on J1, the debug light, a ground hole for a scope and the bottom silkscreen marks
+- [x] 5.5 Swap U1 for u-blox's NORA-B206: symbol and footprint from the data sheet, L1 and TP5 out, the module to the centre of the top edge, every pad under it brought out by `build_board.py`, the status light, crystal and debug parts moved, routed and DRC clean
 
 ## 6. Order
 
-- [ ] 6.1 Recheck LCSC stock for U1, order it through Global Sourcing or consign it
+- [ ] 6.1 Recheck JLCPCB's stock of U1 (57 on 2026-12-01) just before ordering
 - [x] 6.2a `scripts/build-fab.sh` writes the Gerber and drill zip and JLCPCB's BOM and placement files, and CI attaches them to each run
 - [ ] 6.2b Upload them to JLCPCB, check every part's rotation in the placement preview and add what is turned to `hardware/pcb/fab/rotations.tsv`, read the quote and the DFM remarks, and tag `pcb-rev-a`
-- [ ] 6.3 Order five boards with two or more assembled, and the battery contacts from Digi-Key
+- [ ] 6.3 Order five boards with two assembled, and the battery contacts from Digi-Key
 
 ## 7. Bring-up
 
@@ -45,6 +47,7 @@
 - [ ] 7.1 Program over the Tag-Connect cable, check each key alone and in pairs, and log it in `docs/bench/`
 - [ ] 7.2 Measure idle current and the supply during presses on low cells on a scope, knock the remote to bounce a cell off its contact, and log them
 - [ ] 7.3 Check that the crystal starts and holds 32.768 kHz with the DC/DC and radio running, and each key's force with a gauge
+- [ ] 7.4 Measure the radio's range in the closed shell, since the antenna sits closer to the plastic than u-blox asks
 
 ## 8. Verify
 

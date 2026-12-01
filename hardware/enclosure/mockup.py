@@ -42,9 +42,8 @@ WALL = 1.6             # side walls
 FACE = 1.2             # front wall, over the switches
 
 # Inside, from the key face down: front wall, room for the parts, then
-# the board. The tallest part is the radio module, 1.8 mm in Raytac's
-# data sheet and 2.05 mm in Nordic's module list. The two halves meet at
-# the board's top.
+# the board. The tallest part is the radio module, 1.9 mm give or take
+# 0.1 in u-blox's data sheet. The two halves meet at the board's top.
 ROOM = 2.5
 SPLIT = -(FACE + ROOM)
 GAP = 0.3              # around a key's cap in its opening
@@ -62,7 +61,7 @@ SKIN = 0.2             # one layer left over each post's screw hole
 # Across the front half, between the keys; the first runs between Power
 # and the d-pad, the last stands on the wall between the board and the
 # battery bay.
-TOP_RIB_X = 24.0
+TOP_RIB_X = 11.0
 FRONT_RIBS_Y = (21.2, 30.0, 42.0, 54.0, 66.0, 78.0, BOARD_END + 0.75)
 
 # M2 x 6 self-tapping screws from the back: 2.0 mm under the head, through
@@ -187,8 +186,8 @@ def front_part(shell, pos, ref):
         room -= rod(x, y, SPLIT, 0, BOSS)
     # Ribs across the room: they stiffen the front wall and rest on the
     # board's top face. One more runs from the top wall to the first
-    # rib, between the status light and Power. Each stops 1.2 mm short
-    # of a key's opening.
+    # rib, left of the radio module, where no part stands. Each stops
+    # 1.2 mm short of a key's opening.
     ribs = [box((0, WIDTH), (y - 0.6, y + 0.6), (SPLIT - 1, 0)) for y in FRONT_RIBS_Y]
     ribs.append(box((TOP_RIB_X - 0.6, TOP_RIB_X + 0.6), (0, FRONT_RIBS_Y[0]), (SPLIT - 1, 0)))
     clear = openings(pos, ref, grow=1.2)

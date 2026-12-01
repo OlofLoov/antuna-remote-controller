@@ -11,7 +11,7 @@ import sys
 import pcbnew
 
 sys.path.insert(0, os.path.dirname(__file__))
-from build_board import ROUTER_KEEPOUTS, corners, no_via, rule_area, save  # noqa: E402
+from build_board import FAN_AREA, ROUTER_KEEPOUTS, corners, no_via, rule_area, save  # noqa: E402
 
 GRID = 3.0          # mm between stitching via candidates
 VIA_D, VIA_DRILL = 0.6, 0.3
@@ -230,8 +230,8 @@ def main():
         board = pcbnew.LoadBoard(path)
         # Keep-outs for the router alone; the tracks build_board.py drew
         # inside them stay.
-        for n, box in enumerate(ROUTER_KEEPOUTS):
-            rule_area(board, f"router keep-out {n + 1}", corners(box), tracks=False, vias=False)
+        for n, shape in enumerate([corners(box) for box in ROUTER_KEEPOUTS] + [FAN_AREA]):
+            rule_area(board, f"router keep-out {n + 1}", shape, tracks=False, vias=False)
         # The Specctra export makes every rule area a full keep-out, so a
         # pour-only rule would shut the router out. Locked tracks and vias
         # are build_board.py's; the router keeps them. Everything is
@@ -239,7 +239,9 @@ def main():
         # Python wrappers unusable.
         drop = [zone for zone in (board.GetArea(i) for i in range(board.GetAreaCount()))
                 if zone.GetIsRuleArea() and not zone.GetDoNotAllowTracks() and not zone.GetDoNotAllowVias()]
-        drop += [track for track in board.GetTracks() if not track.IsLocked()]
+        # A second round (--keep) starts from what the first one routed.
+        if "--keep" not in sys.argv:
+            drop += [track for track in board.GetTracks() if not track.IsLocked()]
         for item in drop:
             board.Remove(item)
         if not pcbnew.ExportSpecctraDSN(board, sys.argv[3]):
@@ -247,12 +249,20 @@ def main():
         return
     if sys.argv[2] != "--stitch":
         board = pcbnew.LoadBoard(path)
-        for track in list(board.GetTracks()):
-            if not track.IsLocked():
+        loose = [track for track in board.GetTracks() if not track.IsLocked()]
+        if loose:
+            # An earlier round's tracks go first. A removal leaves pcbnew's
+            # Python wrappers unusable, so the import runs in a fresh
+            # interpreter.
+            for track in loose:
                 board.Remove(track)
+            pcbnew.SaveBoard(path, board)
+            os.execv(sys.executable, [sys.executable, __file__] + sys.argv[1:])
         if not pcbnew.ImportSpecctraSES(board, sys.argv[2]):
             sys.exit("could not import " + sys.argv[2])
         save(board, path)
+        if "--between-rounds" in sys.argv:
+            return
         # After a session import pcbnew's Python wrappers hand back bare
         # objects, so the stitching runs in a fresh interpreter.
         os.execv(sys.executable, [sys.executable, __file__, path, "--stitch"])

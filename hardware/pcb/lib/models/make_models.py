@@ -8,11 +8,12 @@ XKB_TS-1187A.wrl: 5.1 mm square, base 0.9 mm, cover to 1.2 mm, a 2.0 mm
 stem to 1.7 mm (height code C), terminals on a 3.7 mm pitch (XKB drawing
 TS-1187A-X-X-X rev A0).
 
-Raytac_AN54LQ-15.wrl: 9.5 x 13.7 x 1.8 mm (datasheet v1.3), a shield
-over all but the antenna end, which is the footprint's -y end.
+ublox_NORA-B206.wrl: 10.4 x 14.3 x 1.9 mm on a 0.5 mm board (data sheet
+UBXDOC-1023859458-38975 R04, figure 7), a shield over all but the antenna
+end, which is the footprint's -y end.
 
-LCSC's models for all three state no license, and this repo is public,
-so these stand in for them.
+LCSC's models for both state no license, and this repo is public, so
+these stand in for them.
 """
 
 import os
@@ -63,18 +64,18 @@ def ts1187a():
     return "#VRML V2.0 utf8\n" + "".join(parts)
 
 
-def an54lq():
-    board, shield, chip = "0.1 0.45 0.2", "0.78 0.79 0.8", "0.15 0.15 0.15"
-    # Footprint y -6.97 (antenna end) .. 6.78, so model y -6.78 .. 6.97.
-    parts = [box(0, 0.095, 0.4, 9.5, 13.75, 0.8, board),
-             box(0, -1.55, 1.3, 9.1, 10.05, 1.0, shield),
-             box(0, 5.2, 1.0, 3.2, 1.6, 0.4, chip)]
+def nora_b206():
+    board, shield = "0.1 0.45 0.2", "0.78 0.79 0.8"
+    # Footprint y -8.05 (antenna end) .. 6.25, so model y -6.25 .. 8.05.
+    # The shield covers 10.9 mm from the pad end.
+    parts = [box(0, 0.9, 0.25, 10.4, 14.3, 0.5, board),
+             box(0, -0.7, 1.2, 10.0, 10.7, 1.4, shield)]
     return "#VRML V2.0 utf8\n" + "".join(parts)
 
 
 MODELS = {
     "XKB_TS-1187A.wrl": ts1187a,
-    "Raytac_AN54LQ-15.wrl": an54lq,
+    "ublox_NORA-B206.wrl": nora_b206,
 }
 
 if __name__ == "__main__":

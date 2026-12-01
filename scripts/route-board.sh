@@ -31,13 +31,22 @@ quiet() { "$@" 2> >(grep -v -e Fontconfig -e wxApp -e 'memory leak' >&2); }
 # Freerouting gives the same routes for the same board, and build_board.py
 # writes the same board for the same inputs, so one run settles it: a
 # route that leaves something unconnected needs a placement change.
-quiet "$python" "$finish" "$board" --export "$work/board.dsn"
-if ! "$java" -jar "$jar" -de "$work/board.dsn" -do "$work/board.ses" \
-  -mt 1 --router.autorouter.max_passes=100 --gui.enabled=false >"$work/freerouting.log" 2>&1; then
-  cat "$work/freerouting.log" >&2
-  echo "Freerouting failed; $board is still the placed board" >&2
-  exit 1
-fi
+# Freerouting stops when ten passes bring no gain, which on this board can
+# leave a connection or two open. A further round starts from what the
+# last one routed and finishes them.
+keep=""
+for _ in 1 2 3 4 5; do
+  quiet "$python" "$finish" "$board" --export "$work/board.dsn" $keep
+  if ! "$java" -jar "$jar" -de "$work/board.dsn" -do "$work/board.ses" \
+    -mt 1 --router.autorouter.max_passes=100 --gui.enabled=false >"$work/freerouting.log" 2>&1; then
+    cat "$work/freerouting.log" >&2
+    echo "Freerouting failed; $board is still the placed board" >&2
+    exit 1
+  fi
+  grep -q 'items still unconnected' "$work/freerouting.log" || break
+  quiet "$python" "$finish" "$board" "$work/board.ses" --between-rounds
+  keep="--keep"
+done
 quiet "$python" "$finish" "$board" "$work/board.ses"
 if "$kicad" pcb drc --schematic-parity --severity-error --exit-code-violations \
   -o "$work/drc.rpt" "$board" >/dev/null 2>&1; then

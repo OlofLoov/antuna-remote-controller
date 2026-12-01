@@ -7,8 +7,8 @@ through the front.
 The board comes from `kicad-cli pcb export step`. That export leaves out
 the parts whose models are VRML, so the switches and the radio module are
 added here as boxes, with the sizes hardware/pcb/lib/models/make_models.py
-draws them at. The module is taken at 2.05 mm tall, the larger of the two
-heights its vendors give.
+draws them at. The module is taken at 2.0 mm tall, the top of the
+tolerance in its data sheet.
 """
 
 import sys
@@ -23,7 +23,7 @@ import mockup
 SWITCH = "SW_Push_1P1T_XKB_TS-1187A"
 BODIES = {
     SWITCH: ((5.1, 5.1, 1.7), (0.0, 0.0)),
-    "Raytac_AN54LQ-15": ((9.5, 13.75, 2.05), (0.0, -0.095)),
+    "ublox_NORA-B206": ((10.4, 14.3, 2.0), (0.0, -0.9)),
 }
 # Shared volume below this is the board's copper and mask touching the
 # faces it rests on.

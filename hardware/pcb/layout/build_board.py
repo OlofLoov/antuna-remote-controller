@@ -37,28 +37,37 @@ ORIGIN = (100.0, 50.0)
 # battery contacts, which sit in slots in the shell at y = 101.
 LEFT, RIGHT, TOP, BOTTOM = 2.0, 38.0, 2.0, 100.0
 CORNER_R = 9.0  # the shell's 11 mm corner, 2 mm in
-# The module's antenna end must sit on a board edge (Raytac AN54LQ datasheet
-# v1.3, section 2.3), so the board steps down to it at the top left. Right
-# of the step the board reaches the top edge, as the shell does.
-MODULE_TOP = 5.0
-STEP_X = 19.4
-# Raytac's drawing has the module near the left of the board and at least
-# 15 mm of ground to its right. 5 mm to the left edge leaves a channel
-# for the supply parts, the crystal and the tracks from pads 4 to 7.
-U1_X = 11.75
-MODULE_LEFT = U1_X - 4.75
-MODULE_RIGHT = U1_X + 4.75
-# The footprint's origin is 6.95 mm below the module's antenna edge and
-# 6.75 mm above its other end. The module sits 0.3 mm in from the board
-# edge so its corner ground pads keep the fab's edge clearance.
-MODULE_EDGE = MODULE_TOP + 0.3
-U1_Y = MODULE_EDGE + 6.95
-MODULE_BOTTOM = U1_Y + 6.75
+# u-blox wants the NORA-B206 in the centre of a board edge, antenna end on
+# the edge, with ground 10 mm to either side (system integration manual
+# R03, section 3.2.4.1). The footprint's origin is on pad row F, 8.05 mm
+# below the antenna edge and 6.25 mm above the other end; the module is
+# 10.4 mm wide (data sheet R04, figure 5).
+U1_X = 20.0
+U1_Y = TOP + 8.05
+MODULE_LEFT = U1_X - 5.2
+MODULE_RIGHT = U1_X + 5.2
+MODULE_BOTTOM = U1_Y + 6.25
+MODULE_ROWS = "ABCDEFGHJK"
 
 
-def u1_left(n):
-    """Centre of module pad n, 1 to 13, on its left edge."""
-    return (U1_X - 4.2, U1_Y - 3.2 + 0.7 * (n - 1))
+def u1(x, y):
+    """A point given in the module's own millimetres, x right and y down
+    from the footprint's origin."""
+    return (round(U1_X + x, 4), round(U1_Y + y, 4))
+
+
+def pad(name):
+    """Centre of a module pad: 0.6 mm pads on a 1.1 mm grid, column 9 on
+    the left, row A at the bottom, in the top view of figure 5. The pairs
+    in columns 4 and 5 of rows E, F, G and J sit half a pitch in."""
+    row, col = name[0], int(name[1])
+    up = {"L": 5.9, "M": 7.4}.get(row)
+    if up is None:
+        up = (MODULE_ROWS.index(row) - 5) * 1.1
+    x = (5 - col) * 1.1
+    if col in (4, 5) and row in "EFGJ":
+        x = 0.55 if col == 4 else -0.55
+    return u1(x, -up)
 
 
 # Keys by the net they pull low, centred under their caps in front.svg.
@@ -81,15 +90,15 @@ KEYS = {
 # Everything else by reference: (x, y, rotation in degrees, counter-clockwise).
 PARTS = {
     "U1": (U1_X, U1_Y, 0),
-    # In the channel left of the module, each beside its pads: the DC/DC
-    # inductor at DECD and DCC (8, 9), the supply capacitor at GND and VDD
-    # (10, 11), the crystal at XL1 and XL2 (12, 13).
-    "L1": (MODULE_LEFT - 2.9, u1_left(9)[1] + 0.1, 180),
-    "C2": (MODULE_LEFT - 0.6, u1_left(10)[1] + 0.4, 90),
-    "Y1": (MODULE_LEFT - 1.3, u1_left(13)[1] + 1.35, 90),
-    # Status light on the top face, centred.
-    "D2": (20.0, 14.0, 0),
-    "R3": (18.2, 16.3, 0),
+    # Supply capacitor left of the module's bottom corner, on the track to
+    # the VCC pads A7, A8 and B7.
+    "C2": (13.6, U1_Y + 6.35, 180),
+    # Crystal below the module's left half, by the XL1 and XL2 pads B6 and
+    # C6, upright so the status light keeps the centre line.
+    "Y1": (16.5, 18.6, 270),
+    # Status light on the top face, centred, between the module and Up.
+    "D2": (20.0, 18.6, 0),
+    "R3": (26.6, 15.7, 270),
     # Programming pads below Power.
     "J1": (31.5, 20.3, 0),
     # Supply at the battery end: the two wire holes on the cells' axes.
@@ -99,89 +108,188 @@ PARTS = {
     "TP2": (16.0, 95.7, 0),
     # 10 uF across the supply, beside the battery wires.
     "C3": (11.5, 95.2, 0),
-    # Serial log pads beside their module pads (2 and 3), below the
-    # antenna band; spare pins below the module.
-    "TP3": (5.0, 9.5, 0),
-    "TP4": (3.3, 10.7, 0),
-    "TP5": (12.5, 22.8, 0),
-    "TP6": (17.6, 19.0, 0),
-    # Debug light right of the status light's resistor, left of the
-    # front shell's lengthwise rib.
-    "D3": (22.0, 16.5, 0),
-    "R4": (22.0, 18.5, 0),
+    # Serial log pads below their module pads (B4 and A3); the spare
+    # pin's pad right of the module.
+    "TP3": (24.9, 18.0, 0),
+    "TP4": (22.6, 17.9, 0),
+    "TP6": (35.6, 15.4, 0),
+    # Debug light above Power.
+    "D3": (32.6, 6.8, 180),
+    "R4": (29.4, 6.8, 0),
     # A plated hole in the ground pours for a scope's ground wire.
     "TP7": (34.0, 75.0, 0),
 }
 
 # M2 screws through the board into the front shell's bosses. None near the
-# antenna: the shell holds that corner with a plastic hook.
+# antenna.
 HOLES = [(35.0, 25.0), (5.0, 52.0), (35.0, 68.0), (5.0, 82.0)]
 HOLE_CLEAR = 2.5  # mm from a hole's centre kept free of copper, for the boss
 
-# Raytac's "no ground pad" area under the antenna (datasheet v1.3, section
-# 2.2) is a T: 3.3 mm down from the module's antenna edge, 7.35 mm wide
-# between the corner ground pads for the first 1.2 mm, then the module's
-# full 9.5 mm width.
-KEEPOUT_BOTTOM = MODULE_EDGE + 3.3
+# u-blox's antenna keep-out (data sheet figure 5, manual figure 6): no
+# copper on any layer in a T under the antenna, 8.2 mm wide from 4.7 to
+# 7.1 mm above the origin and 6.0 mm wide from there to the board edge.
+# The six ground pads L1, L9, M1, M2, M8 and M9 stand just outside it.
+KEEPOUT_BOTTOM = U1_Y - 4.7
 ANTENNA_KEEPOUT = [
-    (MODULE_LEFT + 1.0, MODULE_TOP - 0.5), (MODULE_LEFT + 8.35, MODULE_TOP - 0.5),
-    (MODULE_LEFT + 8.35, MODULE_EDGE + 1.2), (MODULE_RIGHT, MODULE_EDGE + 1.2),
-    (MODULE_RIGHT, KEEPOUT_BOTTOM), (MODULE_LEFT, KEEPOUT_BOTTOM),
-    (MODULE_LEFT, MODULE_EDGE + 1.2), (MODULE_LEFT + 1.0, MODULE_EDGE + 1.2),
+    u1(-3.0, -8.55), u1(3.0, -8.55), u1(3.0, -7.1), u1(4.1, -7.1),
+    u1(4.1, -4.7), u1(-4.1, -4.7), u1(-4.1, -7.1), u1(-3.0, -7.1),
 ]
-# No tracks or vias across the antenna end: from the left edge to 3.5 mm
-# right of the module, down to the no-ground area's lower edge, just above
-# pads 1 and 39.
-ANTENNA_BAND = (LEFT - 1.0, MODULE_TOP - 1.0, MODULE_RIGHT + 3.5, KEEPOUT_BOTTOM)
-# Ground only from there to 15 mm from the module, level with the antenna,
-# so the ground Raytac asks for to the module's right is not cut by tracks.
-BESIDE_ANTENNA = (ANTENNA_BAND[2], TOP - 1.0, MODULE_RIGHT + 15.5, KEEPOUT_BOTTOM)
-# Inside the module's pad ring: ground pour and ground vias only, as in
-# Raytac's drawing. The inner pads 40 and 41 are not connected.
-MODULE_BODY = (U1_X - 3.75, KEEPOUT_BOTTOM, U1_X + 3.75, U1_Y + 5.75)
+# Ground only, on both layers, across the board level with the antenna:
+# the ground u-blox asks for on either side of the module.
+BESIDE_ANTENNA = (LEFT - 1.0, TOP - 1.0, RIGHT + 1.0, KEEPOUT_BOTTOM)
 # On the bottom layer nothing but ground under the whole module.
-UNDER_MODULE = (MODULE_LEFT - 0.5, KEEPOUT_BOTTOM, MODULE_RIGHT + 0.5, MODULE_BOTTOM + 0.5)
+UNDER_MODULE = (MODULE_LEFT - 0.5, KEEPOUT_BOTTOM, MODULE_RIGHT + 0.5, MODULE_BOTTOM + 0.3)
+# The top layer under the module is drawn here; the router stays out.
+MODULE_BODY = (MODULE_LEFT + 0.1, KEEPOUT_BOTTOM, MODULE_RIGHT - 0.1, MODULE_BOTTOM + 0.2)
 # Solid ground under the crystal and its two tracks.
-CRYSTAL = (MODULE_LEFT - 2.5, u1_left(12)[1] - 0.2, MODULE_LEFT - 0.5, u1_left(13)[1] + 3.6)
+CRYSTAL = (15.3, MODULE_BOTTOM + 0.4, 18.3, 20.7)
 # Tag-Connect's drawing keeps other copper 0.5 mm from its pads.
 J1_PADS = (PARTS["J1"][0] - 2.2, PARTS["J1"][1] - 1.6, PARTS["J1"][0] + 2.2, PARTS["J1"][1] + 1.6)
-# Where the router may not go though KiCad's own rules allow it: the top
-# layer by the crystal, and between and beside the programming pads.
-ROUTER_KEEPOUTS = [CRYSTAL, J1_PADS]
+# Where the router may not go though KiCad's own rules allow it.
+ROUTER_KEEPOUTS = [CRYSTAL, J1_PADS, MODULE_BODY]
+# FAN_AREA, a polygon, joins them further down.
 
 
 def j1_pad(col, row):
     return (PARTS["J1"][0] + 1.27 * col, PARTS["J1"][1] + 0.635 * row)
 
 
-# The supply comes up to C2 on the bottom layer, through a via in the one
-# free spot between the inductor and the crystal.
-SUPPLY_VIA = (PARTS["C2"][0] - 1.1, PARTS["C2"][1] + 0.4)
+def local(name):
+    x, y = pad(name)
+    return (round(x - U1_X, 4), round(y - U1_Y, 4))
+
+
+# The twelve key pads on the module's left side, top to bottom.
+LEFT_PADS = ["J9", "J8", "H9", "H8", "G9", "G8", "F9", "F8", "E9", "E8", "D8", "C8"]
+FAN_X = 7.5      # where the fan ends in a via each and the router takes over
+FAN_Y = 5.9      # the top track there
+FAN_PITCH = 1.2  # room for those vias
+FAN_START = -5.8
+
+
+def out_left(name):
+    """A pad in column 9 leaves straight to the left; one in column 8
+    leaves through the 0.5 mm gap below its neighbour in column 9. That
+    puts twelve tracks 0.55 mm apart, too close for a via: left to
+    itself the router boxes some of them in. So each runs on at 45
+    degrees until they are FAN_PITCH apart, and ends in a via."""
+    x, y = local(name)
+    if name[1] == "9":
+        points = [u1(x, y)]
+    else:
+        y += 0.55
+        points = [u1(x, y - 0.55), u1(x - 0.55, y)]
+    start = u1(FAN_START, y)
+    end_y = FAN_Y + FAN_PITCH * LEFT_PADS.index(name)
+    drop = end_y - start[1]
+    return points + [start, (round(start[0] - abs(drop), 4), end_y), (FAN_X, end_y)]
+
+
+# The router stays out of the fan on both layers, so the bottom layer is
+# solid ground there, beside the module. The lower edge runs along the
+# last track.
+FAN_END_Y = FAN_Y + FAN_PITCH * (len(LEFT_PADS) - 1)
+FAN_AREA = [
+    (FAN_X + 0.45, FAN_Y - 0.5), (MODULE_LEFT + 0.1, FAN_Y - 0.5),
+    (MODULE_LEFT + 0.1, U1_Y + 3.85 + 0.4), (U1_X + FAN_START, U1_Y + 3.85 + 0.4),
+    (U1_X + FAN_START - (FAN_END_Y - U1_Y - 3.85), FAN_END_Y + 0.4), (FAN_X + 0.45, FAN_END_Y + 0.4),
+]
+
+
+def out_right(name):
+    x, y = local(name)
+    if name[1] == "1":
+        return [u1(x, y), u1(5.6, y)]
+    return [u1(x, y), u1(x + 0.55, y + 0.55), u1(5.6, y + 0.55)]
+
+
+def out_down(name, lane):
+    """A pad in row B or C leaves between two pads of the rows below it,
+    on the lane at x; a pad in row A leaves straight down."""
+    x, y = local(name)
+    if lane == x:
+        return [u1(x, y), u1(x, 6.7)]
+    return [u1(x, y), u1(lane, y + 0.55), u1(lane, 6.7)]
+
+
+# The crystal's pads, 1.25 mm either side of its centre. The tracks end
+# on the pad centres: the router only counts a track that does as
+# connected, and gives up on the rest of the board when it cannot finish.
+Y1_PADS = [(PARTS["Y1"][0], PARTS["Y1"][1] - 1.25), (PARTS["Y1"][0], PARTS["Y1"][1] + 1.25)]
+SUPPLY_Y = U1_Y + 6.35
+# The supply reaches C2 through a via below it, then the module.
+SUPPLY_VIA = (PARTS["C2"][0] + 0.48, SUPPLY_Y + 1.0)
+# The supply's other two ends get a via each in open board, so the router
+# joins the three on the bottom layer. Left to itself it fenced one in.
+J1_SUPPLY_VIA = (PARTS["J1"][0] - 3.3, J1_PADS[3] + 1.0)
+BATTERY_SUPPLY_VIA = (PARTS["TP1"][0], PARTS["TP1"][1] - 1.4)
+C2_GROUND_VIA = (PARTS["C2"][0] - 1.0, SUPPLY_Y + 0.9)
 
 # Tracks drawn here, not by the router: (net, width, points), top layer.
-# The crystal and the DC/DC want them short and direct, and the
-# programming pads want them leaving straight out.
+# The module's pads are a grid with 0.5 mm between them, so every pad
+# inside the outer ring is brought out here, one track to a gap. The
+# crystal's and the supply's want to be short and direct, and the
+# programming pads' want to leave straight out.
 PREROUTES = [
-    ("/DCC", 0.3, [u1_left(9), (PARTS["L1"][0] + 0.79, u1_left(9)[1])]),
-    ("/DECD", 0.25, [u1_left(8), (PARTS["L1"][0] - 0.79, u1_left(8)[1]),
-                     (PARTS["L1"][0] - 0.79, PARTS["L1"][1])]),
-    ("/GND", 0.3, [u1_left(10), (PARTS["C2"][0], PARTS["C2"][1] - 0.48)]),
-    ("/VBAT", 0.3, [u1_left(11), (PARTS["C2"][0], PARTS["C2"][1] + 0.48), SUPPLY_VIA]),
-    ("/XL1", 0.15, [u1_left(12), (u1_left(12)[0] - 0.75, u1_left(12)[1]),
-                    (PARTS["Y1"][0] + 0.5, PARTS["Y1"][1] - 1.45)]),
-    ("/XL2", 0.15, [u1_left(13), (u1_left(13)[0] - 0.6, u1_left(13)[1]),
-                    (u1_left(13)[0] - 0.6, PARTS["Y1"][1] + 0.9),
-                    (PARTS["Y1"][0] + 0.8, PARTS["Y1"][1] + 1.25)]),
+    ("/KEY_VOLDN", 0.15, out_left("J9")),
+    ("/KEY_MUTE", 0.15, out_left("J8")),
+    ("/KEY_VOLUP", 0.15, out_left("H9")),
+    ("/KEY_PLAY", 0.15, out_left("H8")),
+    ("/KEY_HOME", 0.15, out_left("G9")),
+    ("/KEY_BACK", 0.15, out_left("G8")),
+    ("/KEY_DOWN", 0.15, out_left("F9")),
+    ("/KEY_RIGHT", 0.15, out_left("F8")),
+    ("/KEY_LEFT", 0.15, out_left("E9")),
+    ("/KEY_SELECT", 0.15, out_left("E8")),
+    ("/KEY_UP", 0.15, out_left("D8")),
+    ("/KEY_POWER", 0.15, out_left("C8")),
+    ("/RESET", 0.15, [pad("J3"), u1(2.75, -3.85), u1(5.6, -3.85)]),
+    ("/SWDCLK", 0.15, out_right("J2")),
+    ("/SWDIO", 0.15, out_right("H2")),
+    ("/DEBUG_LED", 0.15, out_right("E1")),
+    ("/SPARE_P2_04", 0.15, out_right("E2")),
+    ("/STATUS_LED", 0.15, out_right("C1")),
+    ("/LOG_TX", 0.15, out_down("B4", 0.55)),
+    ("/SWO", 0.15, out_down("C4", 1.65)),
+    ("/LOG_RX", 0.15, out_down("A3", 2.2) + [PARTS["TP4"][:2]]),
+    # The crystal: XL2 from C6 to its upper pad, XL1 from B6 round to the
+    # lower one, 4 and 7 mm long.
+    ("/XL2", 0.15, [pad("C6"), u1(-1.65, 3.85), (18.35, Y1_PADS[0][1] - 0.35), (18.0, Y1_PADS[0][1]),
+                    Y1_PADS[0]]),
+    ("/XL1", 0.15, [pad("B6"), u1(-0.55, 4.95), (19.45, Y1_PADS[1][1] - 3.05),
+                    (17.85, Y1_PADS[1][1] - 1.45), (17.85, Y1_PADS[1][1]), Y1_PADS[1]]),
+    # The supply: C2, then pads A8, A7 and B7.
+    ("/VBAT", 0.3, [SUPPLY_VIA, (SUPPLY_VIA[0], SUPPLY_Y), (pad("A8")[0], SUPPLY_Y), pad("A8"),
+                    pad("A7"), pad("B7")]),
+    ("/GND", 0.3, [(PARTS["C2"][0] - 0.48, SUPPLY_Y), C2_GROUND_VIA]),
+    # The module's ground pads, each to a via or to a neighbour with one.
+    # The six beside the antenna sit in the top pour, with a via each side.
+    ("/GND", 0.2, [pad("B8"), pad("A9"), u1(-5.5, 5.5)]),
+    ("/GND", 0.2, [pad("B2"), pad("A1"), u1(5.5, 5.5)]),
+    ("/GND", 0.2, [pad("F5"), pad("E5"), u1(-0.55, 2.2)]),
+    ("/GND", 0.2, [pad("F4"), pad("E4"), u1(0.55, 2.2)]),
+    ("/GND", 0.15, [pad("K5"), u1(0, -2.2)]),
+    ("/GND", 0.2, [pad("K8"), pad("K7"), u1(-1.375, -3.575), u1(-1.375, -2.2)]),
+    ("/GND", 0.2, [pad("K2"), pad("K3"), u1(1.375, -3.575), u1(1.375, -2.2)]),
     ("/SWDIO", 0.2, [j1_pad(-1, -1), (j1_pad(-1, -1)[0], J1_PADS[1] - 0.6)]),
     ("/SWDCLK", 0.2, [j1_pad(0, -1), (j1_pad(0, -1)[0], J1_PADS[1] - 0.6)]),
     ("/SWO", 0.2, [j1_pad(1, -1), (j1_pad(1, -1)[0], J1_PADS[1] - 0.6)]),
-    ("/VBAT", 0.2, [j1_pad(-1, 1), (j1_pad(-1, 1)[0], J1_PADS[3] + 0.6)]),
+    ("/VBAT", 0.2, [j1_pad(-1, 1), (j1_pad(-1, 1)[0], J1_PADS[3] + 1.0), J1_SUPPLY_VIA]),
+    ("/VBAT", 0.3, [PARTS["TP1"][:2], BATTERY_SUPPLY_VIA]),
     ("/RESET", 0.2, [j1_pad(0, 1), (j1_pad(0, 1)[0], J1_PADS[3] + 0.6)]),
     ("/GND", 0.2, [j1_pad(1, 1), (j1_pad(1, 1)[0], J1_PADS[3] + 1.0)]),
 ]
 # Vias at the ends of the tracks above.
-VIAS = [("/VBAT", SUPPLY_VIA)]
-GROUND_VIAS = [(j1_pad(1, 1)[0], J1_PADS[3] + 1.0)]
+LEFT_KEYS = [(net, points[-1]) for net, _, points in PREROUTES[:len(LEFT_PADS)]]
+VIAS = [("/VBAT", SUPPLY_VIA), ("/VBAT", J1_SUPPLY_VIA), ("/VBAT", BATTERY_SUPPLY_VIA)] + LEFT_KEYS
+GROUND_VIAS = [
+    (j1_pad(1, 1)[0], J1_PADS[3] + 1.0), C2_GROUND_VIA,
+    u1(-5.5, 5.5), u1(5.5, 5.5), u1(-0.55, 2.2), u1(0.55, 2.2), u1(0, -2.2),
+    u1(-1.375, -2.2), u1(1.375, -2.2), u1(-5.7, -7.3), u1(5.7, -7.3), u1(-5.7, -5.9), u1(5.7, -5.9),
+    # Two more through the open row D, so the ground under the module has
+    # a via every 1.5 mm or so.
+    u1(-1.375, 2.2), u1(1.375, 2.2),
+]
 
 
 def mm(x, y):
@@ -287,27 +395,16 @@ def add_arc(board, centre, start_deg, end_deg):
     return at(start_deg), at(end_deg)
 
 
-def left_step_angle(r, y):
-    """Angle in radians where the top left corner's arc of radius r meets
-    the horizontal line at y, on the upper left quarter."""
-    dy = y - (TOP + CORNER_R)
-    return math.atan2(dy, -math.sqrt(r ** 2 - dy ** 2)) + 2 * math.pi
-
-
 def perimeter(inset):
     """The board outline as points, moved inset mm inwards."""
     r = CORNER_R - inset
     left_c = (LEFT + CORNER_R, TOP + CORNER_R)
     right_c = (RIGHT - CORNER_R, TOP + CORNER_R)
-    end = left_step_angle(r, MODULE_TOP + inset)
     pts = []
-    for k in range(13):
-        a = math.pi + (end - math.pi) * k / 12
-        pts.append((left_c[0] + r * math.cos(a), left_c[1] + r * math.sin(a)))
-    pts += [(STEP_X + inset, MODULE_TOP + inset), (STEP_X + inset, TOP + inset)]
-    for k in range(13):
-        a = math.radians(270 + 90 * k / 12)
-        pts.append((right_c[0] + r * math.cos(a), right_c[1] + r * math.sin(a)))
+    for centre, start in ((left_c, 180), (right_c, 270)):
+        for k in range(13):
+            a = math.radians(start + 90 * k / 12)
+            pts.append((centre[0] + r * math.cos(a), centre[1] + r * math.sin(a)))
     pts += [(RIGHT - inset, BOTTOM - inset), (LEFT + inset, BOTTOM - inset)]
     return pts
 
@@ -315,11 +412,8 @@ def perimeter(inset):
 def outline(board):
     left_c = (LEFT + CORNER_R, TOP + CORNER_R)
     right_c = (RIGHT - CORNER_R, TOP + CORNER_R)
-    step_deg = math.degrees(left_step_angle(CORNER_R, MODULE_TOP))
-    _, (sx, sy) = add_arc(board, left_c, 180, step_deg)
-    add_line(board, (sx, sy), (STEP_X, MODULE_TOP))
-    add_line(board, (STEP_X, MODULE_TOP), (STEP_X, TOP))
-    add_line(board, (STEP_X, TOP), (right_c[0], TOP))
+    add_arc(board, left_c, 180, 270)
+    add_line(board, (left_c[0], TOP), (right_c[0], TOP))
     add_arc(board, right_c, 270, 360)
     add_line(board, (RIGHT, right_c[1]), (RIGHT, BOTTOM))
     add_line(board, (RIGHT, BOTTOM), (LEFT, BOTTOM))
@@ -370,20 +464,12 @@ def ground_and_keepout(board):
         poly.Append(mm(*p), 0, 0)
     board.Add(ring)
 
-    rule_area(board, "antenna no-ground area", ANTENNA_KEEPOUT, fill=False, tracks=False, vias=False)
-    rule_area(board, "antenna band", corners(ANTENNA_BAND), tracks=False, vias=False)
-    # Vias stay allowed in the next three so ground vias can go in; the
-    # project's .kicad_dru keeps signal vias out, and with no tracks
-    # allowed the router has no way in.
+    rule_area(board, "antenna keep-out", ANTENNA_KEEPOUT, fill=False, tracks=False, vias=False)
+    # Vias stay allowed in the next two so ground vias can go in; the
+    # project's .kicad_dru keeps signal vias out.
     rule_area(board, "ground beside the antenna", corners(BESIDE_ANTENNA), tracks=False)
-    rule_area(board, "module body", corners(MODULE_BODY), tracks=False)
     rule_area(board, "under the module", corners(UNDER_MODULE), tracks=False, layers=[pcbnew.B_Cu])
     rule_area(board, "under the crystal", corners(CRYSTAL), tracks=False, layers=[pcbnew.B_Cu])
-    # Ground ends level with the antenna end, as in Raytac's drawing: no
-    # pour on the part right of the step.
-    rule_area(board, "no ground above the antenna end",
-              [(STEP_X - 0.5, TOP - 1.0), (RIGHT + 1.0, TOP - 1.0),
-               (RIGHT + 1.0, MODULE_TOP), (STEP_X - 0.5, MODULE_TOP)], fill=False)
     for n, (x, y) in enumerate(HOLES):
         ring = [(x + HOLE_CLEAR * math.cos(math.radians(a)), y + HOLE_CLEAR * math.sin(math.radians(a)))
                 for a in range(0, 360, 15)]
@@ -422,9 +508,10 @@ def inside(box, at, margin=0.0):
 
 
 def no_via(at, margin=0.4):
-    """Where no via may go: across the antenna end, by the crystal, between
-    the programming pads and where a screw boss lands."""
-    if any(inside(box, at, margin) for box in (ANTENNA_BAND, CRYSTAL, J1_PADS)):
+    """Where no via may go: under the antenna, by the crystal, between the
+    programming pads and where a screw boss lands."""
+    keepout = (U1_X - 4.1, TOP - 1.0, U1_X + 4.1, KEEPOUT_BOTTOM)
+    if any(inside(box, at, margin) for box in (keepout, CRYSTAL, J1_PADS)):
         return True
     reach = pcbnew.FromMM(HOLE_CLEAR + margin)
     return any((mm(*hole) - at).EuclideanNorm() < reach for hole in HOLES)
@@ -567,8 +654,7 @@ def ground_vias(board, drawn):
     """Give every ground pad a via of its own, on a short track, before
     routing. The router then routes around them, so no ground pad can end
     up boxed in on a sliver of pour, and each pad has a short path to the
-    bottom pour. Raytac's layout drawing puts ground vias beside the
-    module's pads the same way."""
+    bottom pour. The module's own ground pads are drawn in PREROUTES."""
     gnd = board.FindNet("/GND")
     edge = []
     for p in perimeter(1.0):
@@ -620,10 +706,8 @@ def ground_vias(board, drawn):
             continue
         own = pad.GetParentFootprint().GetReference()
         centre = pad.GetPosition()
-        if own in ("J1", "C2"):
+        if own in ("J1", "C2", "U1"):
             continue  # drawn above
-        if inside(ANTENNA_BAND, centre):
-            continue  # the module's top corner pads reach ground through the top pour
         spot = None
         for dist in (0.9, 1.2, 1.5, 1.8, 2.2, 2.6):
             for step in range(16):
@@ -641,26 +725,6 @@ def ground_vias(board, drawn):
         placed.append(spot)
         add_via(board, spot)
         add_track(board, gnd, centre, spot, 0.3)
-    module_vias(board, pads)
-
-
-def module_vias(board, pads):
-    """Ground vias on a 1.5 mm grid under the module, clear of the
-    unconnected inner pads."""
-    gnd = board.FindNet("/GND")
-    x0, y0, x1, y1 = MODULE_BODY
-    radius = pcbnew.FromMM(0.3)
-    y = y0 + 0.75
-    while y <= y1 - 0.5:
-        x = x0 + 0.5
-        while x <= x1 - 0.5:
-            at = mm(x, y)
-            x += 1.5
-            circle = pcbnew.SHAPE_CIRCLE(at, radius)
-            if any(pad.GetEffectiveShape(pcbnew.F_Cu).Collide(circle, pcbnew.FromMM(0.3)) for pad in pads):
-                continue
-            add_via(board, at)
-        y += 1.5
 
 
 def stable_uuids(board):
