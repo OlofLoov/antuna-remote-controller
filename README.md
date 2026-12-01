@@ -170,6 +170,19 @@ Main first, then each pull request; newest commit first.
 
 # pr-19
 
+## 2026-12-01-0837-d721163
+
+![board-bottom](pr-19/2026-12-01-0837-d721163/board-bottom.png)
+![board-iso](pr-19/2026-12-01-0837-d721163/board-iso.png)
+![board-top](pr-19/2026-12-01-0837-d721163/board-top.png)
+![enclosure-mockup-back](pr-19/2026-12-01-0837-d721163/enclosure-mockup-back.png)
+![enclosure-mockup-front](pr-19/2026-12-01-0837-d721163/enclosure-mockup-front.png)
+![enclosure-mockup-inside](pr-19/2026-12-01-0837-d721163/enclosure-mockup-inside.png)
+![enclosure-mockup-side](pr-19/2026-12-01-0837-d721163/enclosure-mockup-side.png)
+![layout-bottom](pr-19/2026-12-01-0837-d721163/layout-bottom.png)
+![layout-top](pr-19/2026-12-01-0837-d721163/layout-top.png)
+![schematic-antuna-remote](pr-19/2026-12-01-0837-d721163/schematic-antuna-remote.png)
+
 ## 2026-12-01-0821-8df5ee5
 
 ![board-bottom](pr-19/2026-12-01-0821-8df5ee5/board-bottom.png)
