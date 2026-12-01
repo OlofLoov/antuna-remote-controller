@@ -55,6 +55,6 @@ None.
   Bluetooth codes work. The owner waived
   that on 2026-11-26; the board is built by script, so a change from the
   bench rebuilds it. No order before the bench passes.
-- LCSC has no stock of the module (2026-11-26). It is ordered through
-  JLCPCB Global Sourcing or consigned from Digi-Key, which adds about two
-  weeks.
+- JLCPCB could not supply the first module, Raytac's AN54LQ-15
+  (2026-12-01). The board uses u-blox's NORA-B206, which costs more and
+  has 57 pieces in stock there.

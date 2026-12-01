@@ -40,9 +40,9 @@ thicker toward the hand, with no steps.
   1.2 mm front wall, 2.5 mm of room for the parts, 1.6 mm PCB with
   every part on the top side, 0.5 mm of ribs under it, then 3.2 mm of
   back, hollowed to a 2 mm wall. The room was 2.0 mm until the second
-  print (2026-11-30): the radio module is 1.8 mm tall in Raytac's data
-  sheet and 2.05 mm in Nordic's module list, and the printed front was
-  not flat. That depth lets the back's edges be
+  print (2026-11-30): the radio module then planned was up to 2.05 mm
+  tall, and the printed front was not flat. The module since chosen is
+  1.9 mm, give or take 0.1. That depth lets the back's edges be
   rounded 6 mm. The board is 1.6 mm because that is JLCPCB's default;
   the first plan had 1.0 mm.
 - The back swells from 9 mm at 64 mm from the top to 14 mm at 96 mm, in
@@ -176,7 +176,9 @@ parts, and `scripts/build-mockup.sh` writes them as STEP and STL:
   d-pad, five between the keys and one on the wall between the board
   and the battery bay. They stiffen the front wall and rest on the board's
   top face. An eighth runs lengthwise from the top wall to the first
-  rib, between the status light and Power, where no part stands. Each
+  rib, 11 mm from the left edge, where no part stands. It was right of
+  centre until the radio module moved to the centre of the top edge
+  (`design-pcb-rev-a` decision 6). Each
   rib stops 1.2 mm short of a key's opening.
 - The back half: the rest of the body, with a pocket the board drops
   into. Under the board it is hollow down to a 2 mm wall. The board

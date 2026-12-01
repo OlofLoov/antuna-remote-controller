@@ -1,8 +1,9 @@
 (version 1)
 
-# Raytac's layout drawing (AN54LQ datasheet v1.3, section 2.3) shows only
-# ground under the module and to its right. build_board.py's rule areas
-# keep tracks out; these keep every via but a ground via out.
+# u-blox asks for unbroken ground under the module and to either side of
+# its antenna (NORA-B2 system integration manual R03, section 3.2.4.1).
+# build_board.py's rule areas keep tracks out; these keep every via but a
+# ground via out.
 (rule "only ground vias under the radio module"
 	(condition "A.Type == 'Via' && A.NetName != '/GND' && A.intersectsArea('under the module')")
 	(constraint disallow via))
