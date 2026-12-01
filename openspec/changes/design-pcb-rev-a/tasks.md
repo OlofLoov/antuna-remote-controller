@@ -33,10 +33,11 @@
 - [ ] 5.3 Export the placement file and a STEP model for the enclosure change. `kicad-cli pcb export step` skips the VRML bodies, so first draw STEP bodies for the switches and U1. Add a table of what the placement file lacks: the switch stem's top, the screw holes and the outline
 - [x] 5.4 Add C3, the serial log pads, two spare-pin pads, SWO on J1, the debug light, a ground hole for a scope and the bottom silkscreen marks
 - [x] 5.5 Swap U1 for u-blox's NORA-B206: symbol and footprint from the data sheet, L1 and TP5 out, the module to the centre of the top edge, every pad under it brought out by `build_board.py`, the status light, crystal and debug parts moved, routed and DRC clean
+- [x] 5.6 Change U1's order number and part number to the NORA-B216 (same footprint and pins)
 
 ## 6. Order
 
-- [ ] 6.1 Recheck JLCPCB's stock of U1 (57 on 2026-12-01) just before ordering
+- [ ] 6.1 Pre-order five NORA-B216-00B (C48541627) into JLCPCB's parts library and wait until they show there
 - [x] 6.2a `scripts/build-fab.sh` writes the Gerber and drill zip and JLCPCB's BOM and placement files, and CI attaches them to each run
 - [ ] 6.2b Upload them to JLCPCB, check every part's rotation in the placement preview and add what is turned to `hardware/pcb/fab/rotations.tsv`, read the quote and the DFM remarks, and tag `pcb-rev-a`
 - [ ] 6.3 Order five boards with two assembled, and the battery contacts from Digi-Key

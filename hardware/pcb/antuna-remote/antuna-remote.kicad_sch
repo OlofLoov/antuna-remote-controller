@@ -3938,7 +3938,7 @@
 		)
 		(uuid "0f8be2f0-0a7a-4bd1-abd1-36aed8273bb7")
 	)
-	(text "U1 Raytac AN54LQ-15 (nRF54L15)"
+	(text "U1 u-blox NORA-B216 (nRF54L10)"
 		(exclude_from_sim no)
 		(at 150 20 0)
 		(effects
@@ -8006,7 +8006,7 @@
 				)
 			)
 		)
-		(property "Value" "NORA-B206"
+		(property "Value" "NORA-B216"
 			(at 203.2 118.11 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8049,7 +8049,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C42859754"
+		(property "LCSC" "C48541627"
 			(at 200.66 78.74 0)
 			(hide yes)
 			(show_name no)
@@ -8060,7 +8060,7 @@
 				)
 			)
 		)
-		(property "MPN" "u-blox NORA-B206-00B"
+		(property "MPN" "u-blox NORA-B216-00B"
 			(at 200.66 78.74 0)
 			(hide yes)
 			(show_name no)
