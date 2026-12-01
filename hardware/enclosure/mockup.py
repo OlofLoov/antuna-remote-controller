@@ -7,14 +7,13 @@ together around the board, to judge the grip, the joint and the battery door.
   an opening over each key's switches. There are no caps yet: a finger
   or a pen presses the switches through the openings.
 - back: the rest of the body, with a pocket for the board, a bay for two
-  AAA cells and six counterbored holes for M2 x 6 self-tapping screws.
+  AAA cells with a slot for each battery contact, and six counterbored
+  holes for M2 x 6 self-tapping screws.
 - door: the battery door. Two tabs hook in at the bottom end and a sprung
   bar snaps in at the other.
 
 The front prints with its face on the bed, the back and the door with
-their outsides up, all without supports. The
-bay is 45 mm long so bare cells sit still; the real bay is longer and has
-spring contacts.
+their outsides up, all without supports.
 
 Shape and sizes are openspec/changes/define-keys-and-layout/design.md,
 decisions 1, 2, 3, 10, 11 and 12. Key and screw positions come from the
@@ -62,7 +61,7 @@ SKIN = 0.2             # one layer left over each post's screw hole
 # and the d-pad, the last stands on the wall between the board and the
 # battery bay.
 TOP_RIB_X = 11.0
-FRONT_RIBS_Y = (21.2, 30.0, 42.0, 54.0, 66.0, 78.0, BOARD_END + 0.75)
+FRONT_RIBS_Y = (21.2, 30.0, 42.0, 54.0, 66.0, 78.0, BOARD_END + 0.55)
 
 # M2 x 6 self-tapping screws from the back: 2.0 mm under the head, through
 # the board, 2.4 mm into a boss in the front half. The pilot is 0.5 mm
@@ -75,13 +74,40 @@ END_SCREWS = [(4.6, 143.0), (35.4, 143.0)]
 
 
 CELL_D, CELL_L = 10.5, 44.5
-CELL_PITCH = 11.5
-BAY_Y = (101.5, 146.5)
+CELL_PITCH = 11.5      # between the contacts, and between the board's two wire holes
 BAY_W = 2 * CELL_D + 0.4
 DOOR = 1.6             # door thickness, flush with the back
 DOOR_X = (7.6, 32.4)
-DOOR_Y = (100.0, 147.5)
+DOOR_Y = (100.0, 149.2)
 FIT = 0.2              # gap around the door
+TAB = 0.5              # thickness of the door's two tabs
+TAB_OUT = 1.0          # how far they reach past the door's end
+
+# Battery contacts, Keystone catalog M75 pages 17 and 42. A spring
+# (5204) and a button (5226) stand at the board's end, each a plate 9.2
+# by 10.4 mm with a tab; here they lie on their sides, tabs pointing
+# out to the side walls. The bridge (5213) stands at the bottom end:
+# 21.0 by 9.5 mm once its two 1.5 mm legs are cut off, which a 14 mm
+# body has no room for. All are 0.5 mm steel. Keystone gives 49.5 mm
+# between the plates' faces for AAA cells.
+PLATE = 0.5
+SLOT = 1.0             # a plate's slot: the plate, its barbs and the print's tolerance
+BETWEEN_PLATES = 49.5
+CONTACT_WALL = 0.9     # between the board's pocket and the contacts, takes the springs' push
+CONTACT_BACK = BOARD_END + BOARD_GAP + CONTACT_WALL
+BRIDGE_BACK = CONTACT_BACK + PLATE + BETWEEN_PLATES + PLATE
+CELL_Z = -BATTERY + DOOR + CELL_D / 2     # a cell lying on the door
+CONTACT_X = (5.5, 4.9)     # from the contact's centre to the plate's tab edge and to its far edge
+CONTACT_Z = 9.2
+CONTACT_TAB = (6.6, 3.0)   # the tab's length and width
+BRIDGE_X = 21.0
+# The bridge's contacts are 3.5 mm from its edge towards the back and
+# 6.0 mm from where the legs were. It sits 0.3 mm towards the back, to
+# clear the front wall.
+BRIDGE_Z = (CELL_Z - 0.3 - 3.5, CELL_Z - 0.3 + 6.0)
+SLACK = 0.15           # around a plate's edges in its slot
+LIP = (1.0, 0.6)       # each side of the bay in front of the bridge: width and thickness
+WIRE_X = (4.5, 6.5)    # a gap in the wall for each battery wire, and its mirror image
 SPRING = 0.9           # the sprung bar at the door's top edge
 NOSE = 0.4             # radius of the bar's snap
 NOSE_OUT = 0.6         # how far the snap stands out of the door's edge, more than the door's play
@@ -237,13 +263,39 @@ def back_part(shell):
     for x, y in BOARD_SCREWS + END_SCREWS:
         back -= rod(x, y, -BATTERY - 1, SCREW_SEAT, SCREW_HEAD)
 
-    # Battery bay, open to the front half and to the door.
+    # Battery bay, open to the front half and to the door. It runs from
+    # the contacts' slot to the bridge's, under the back wall past the
+    # door's end. The door's opening stops 0.3 mm short of the door's
+    # end; a cell's positive end has to drop in there, in front of the
+    # bridge's button.
     ledge = -BATTERY + DOOR
     mid = WIDTH / 2
-    back -= box((mid - BAY_W / 2, mid + BAY_W / 2), BAY_Y, (ledge - 1, SPLIT + 1))
+    bay_x = (mid - BAY_W / 2, mid + BAY_W / 2)
+    bay_y = (CONTACT_BACK + SLOT, BRIDGE_BACK - SLOT)
+    back -= box(bay_x, (bay_y[0], DOOR_Y[1] - 0.3), (ledge - 1, SPLIT + 1))
+    back -= box(bay_x, (bay_y[0], bay_y[1] - LIP[1]), (ledge, SPLIT + 1))
+    # Two lips keep the bridge in its slot when the cells are out.
+    back -= box((bay_x[0] + LIP[0], bay_x[1] - LIP[0]), (bay_y[1] - LIP[1] - 0.01, bay_y[1]), (ledge, SPLIT + 1))
     back -= box(DOOR_X, DOOR_Y, (-BATTERY - 1, ledge))
     for x0, x1 in door_tabs():
-        back -= box((x0 - FIT, x1 + FIT), (DOOR_Y[1] - 1, DOOR_Y[1] + 1.5), (ledge - 1.0, ledge))
+        back -= box((x0 - FIT, x1 + FIT), (DOOR_Y[1] - 1, DOOR_Y[1] + TAB_OUT + 0.2), (ledge - TAB - 0.1, ledge))
+    # The plates slide into their slots from the split. Each contact's
+    # outer edge sits behind the bay's side wall, and its tab lies in a
+    # channel that runs on to the side wall. A rib is left between the two
+    # contacts.
+    back -= box((mid - BRIDGE_X / 2 - 0.2, mid + BRIDGE_X / 2 + 0.2), (bay_y[1], BRIDGE_BACK),
+                (BRIDGE_Z[0] - SLACK, SPLIT + 1))
+    slot_y = (CONTACT_BACK, bay_y[0])
+    for side in (-1, 1):
+        x = mid + side * CELL_PITCH / 2
+        edges = sorted((x + side * CONTACT_X[0], x - side * CONTACT_X[1]))
+        back -= box((edges[0] - 0.1, edges[1] + 0.1), slot_y, (CELL_Z - CONTACT_Z / 2 - SLACK, SPLIT + 1))
+        tab = sorted((x + side * CONTACT_X[0], x + side * (CONTACT_X[0] + CONTACT_TAB[0] + 0.25)))
+        back -= box(tab, slot_y, (CELL_Z - CONTACT_TAB[1] / 2 - 0.25, SPLIT + 1))
+        # The wire leaves the tab through a gap in the wall and runs
+        # under the board's end to its hole.
+        wire = WIRE_X if side < 0 else (WIDTH - WIRE_X[1], WIDTH - WIRE_X[0])
+        back -= box(wire, (BOARD_END - 0.6, CONTACT_BACK + 0.01), (floor - 1.5, SPLIT + 1))
     # The groove the door's snap sits in, and two slots for a fingernail
     # to get under the door's edge beside it.
     back -= at(mid - 4.5, DOOR_Y[0], ledge - NOSE) * Rot(0, 90, 0) * Cylinder(
@@ -266,7 +318,7 @@ def door_part():
     # its groove.
     door = box((DOOR_X[0] + FIT, DOOR_X[1] - FIT), (top, DOOR_Y[1] - 0.1), (-BATTERY, ledge))
     for x0, x1 in door_tabs():
-        door += box((x0, x1), (DOOR_Y[1] - 0.2, DOOR_Y[1] + 1.2), (ledge - 0.8, ledge))
+        door += box((x0, x1), (DOOR_Y[1] - 0.2, DOOR_Y[1] + TAB_OUT), (ledge - TAB, ledge))
     # A slot leaves a bar along the top edge that bends back as the snap
     # passes the shell's edge.
     door -= box((mid - 11.0, mid + 11.0), (top + SPRING, top + SPRING + 1.0), (-BATTERY - 1, ledge + 1))

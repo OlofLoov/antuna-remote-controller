@@ -15,7 +15,8 @@
 - [x] 2.8 Rebuild the shell with a flat front, now that no part needs the head, and for a 1.6 mm board (JLCPCB's default thickness)
 - [x] 2.9 Print the flat-front shell and try it (the owner, 2026-11-30: the grip is good; the door needed work to fit, the insides were stringy, the front was not flat, and there was no visible room for a board with parts)
 - [x] 2.10 Rebuild the shell to take a real board: an opening over each key's switches in place of the bumps, 2.5 mm of room over the board, the front printed face down, and a build check that every switch can be reached
-- [ ] 2.11 Print it again, and when the boards arrive, screw one in and press every switch through its opening
+- [x] 2.11 Give the bay its real length and a slot for each battery contact, a way for the two wires under the board's end, and a build check that the contacts and two cells fit
+- [ ] 2.12 Print it again, fit the contacts (the bridge with its legs cut off) and two cells, and check that the cells go in and out and that the door shuts. When the boards arrive, screw one in and press every switch through its opening
 
 ## 3. Built in rev A
 

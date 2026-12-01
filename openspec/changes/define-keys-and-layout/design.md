@@ -79,18 +79,48 @@ the end of the PCB, on 11.5 mm centers.
 
 Length, from Keystone's catalog page 42: contacts 5204 and 5226 at one end
 and the bridge 5213 at the other need 49.5 mm between their plates for an
-AAA cell. With the plates' 0.5 mm each, a 1 mm rib behind the contacts and
-a 2.5 mm end wall, the bay takes 53 mm, from 101 mm to the end at 154 mm.
-The first draft had 46 mm in a 150 mm shell, shorter than the cells need.
-The bottom end's corners are 3 mm in the side view, not the 8 mm first
-drawn, so the bridge plate and the cells fit to the end.
+AAA cell. From the board's end at 100 mm: 0.3 mm of play, a 0.9 mm wall
+behind the contacts, the plates' 0.5 mm each and the 49.5 mm between
+them, which leaves a 2.3 mm end wall in the 154 mm shell. The first draft
+had 46 mm in a 150 mm shell, shorter than the cells need.
 
 The contact plates stand across the cells, at right angles to the PCB, so
-they cannot lie on pads. Each plate slides into a slot in the shell, which
-takes the springs' push and a drop's knock. A short wire from each plate's
-tab goes to a plated hole in the PCB. The bridge sits in a slot in the end
-wall. The battery door is a sliding cover on the back and carries no
-contact, so a drop on the end does not load it.
+they cannot lie on pads. Each plate slides into a slot in the back half
+from the split, before the front goes on, and the slot takes the springs'
+push and a drop's knock. The slots are 1.0 mm wide for 0.5 mm plates:
+the plates have barbs, and a printed slot comes out narrow. The battery
+door carries no contact, so a drop on the end does not load it.
+
+Read against the drawings on catalog page 17, neither kind of plate fits
+a 14 mm body the way it is drawn:
+
+- The spring (5204) and the button (5226) are 17 mm from the plate's top
+  to the tab's end, and the cells leave 11.2 mm between the door and the
+  front wall. They lie on their sides, tabs pointing out to the side
+  walls, each tab in a channel. The button is on the left, where the
+  board has BAT+, and the spring on the right.
+- The bridge is 11 mm tall with its contacts 3.5 mm from one edge, so
+  centred on the cells it reaches through the front wall or the back.
+  Its two 1.5 mm legs are cut off, which leaves 9.5 mm, and it stands
+  with that edge to the front, 0.3 mm towards the back. With the 5213 in
+  that position its spring is on the left and its button on the right,
+  which is what the contacts at the other end need. Turned the other
+  way it would stand outside the rounded bottom end, and the 5214 is
+  its mirror image, so with it the two wires would have to cross. Two lips, 1.0 by
+  0.6 mm, keep it in its slot when the cells are out.
+
+A wire from each tab passes a 2 mm gap in the wall behind the contacts,
+runs under the board's end and comes up through its hole in the PCB,
+14.25 and 25.75 mm from the left edge.
+
+A cell goes in negative end first, against its spring, and its positive
+end then drops in front of the button. So the door's opening has to
+reach the positive end at both ends of the bay. At the bottom end that
+is 2.3 mm short of the bridge, and the door now ends at 149.2 mm, where
+the back has only begun to curve (0.12 mm). The spring ends can sit
+under the back wall. Whether a cell goes in without a fight is for the
+print to show: the springs have under 1 mm of travel left when a cell
+is in, by the drawings.
 
 Options considered: cells under the PCB (about 18 to 20 mm, the first
 draft), cells end to end along the back (a narrower body, about 32 mm, but
@@ -174,7 +204,7 @@ parts, and `scripts/build-mockup.sh` writes them as STEP and STL:
   are 2.0 mm under the face. The first two prints had the keys as
   bumps on a closed wall. Moving caps come with the enclosure change. Seven ribs cross it: one between Power and the
   d-pad, five between the keys and one on the wall between the board
-  and the battery bay. They stiffen the front wall and rest on the board's
+  and the battery contacts. They stiffen the front wall and rest on the board's
   top face. An eighth runs lengthwise from the top wall to the first
   rib, 11 mm from the left edge, where no part stands. It was right of
   centre until the radio module moved to the centre of the top edge
@@ -194,8 +224,10 @@ parts, and `scripts/build-mockup.sh` writes them as STEP and STL:
   ends 3.5 mm short of the board's end, so the door's groove and the
   fingernail slots are cut in solid. The battery end is solid around
   the bay.
-- The battery door: a flat plate, flush with the back. Two tabs hook
-  under the shell at the bottom end. At the other end a slot leaves a bar
+- The battery door: a flat plate, flush with the back. Two tabs, 0.5 mm
+  thick and 1.0 mm long, hook under the shell at the bottom end; they
+  were 0.8 by 1.2 mm until the door grew 1.7 mm towards the rounded end
+  (decision 3), where less of the back is left over them. At the other end a slot leaves a bar
   0.9 mm thick that bends back as its snap passes the shell's edge. The
   snap stands 0.6 mm out of the door's edge and the door has 0.3 mm of
   play along its length, so the snap always holds. Two
@@ -221,9 +253,10 @@ span of the places where it is held. Bridges and closed ceilings pass.
 The limit comes from one case: Bambu Studio flagged an earlier front
 half, where a floor under Power stuck out 4.1 mm. It is this repo's rule,
 not the slicer's, so a slicer can still object to a part that passes.
-The bay is 45 mm long so bare cells do not
-slide; the real bay is 50 mm, runs under the end wall and has spring
-contacts (decision 3).
+The bay was 45 mm long in the first three prints, so bare cells did not
+slide. It now has the contacts' slots and its real length (decision 3),
+and `fit.py` also fails the build when a contact plate or a cell shares
+space with a half or the door.
 
 The first mock-up was a solid shape in two parts, pinned with filament
 and glued. Printed, it could not be opened or closed, and said nothing
