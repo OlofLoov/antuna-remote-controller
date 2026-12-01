@@ -1,6 +1,7 @@
 """Check that the board fits the shell: no part of it may share space
 with the front or the back half, and every switch must be reachable
-through the front.
+through the front. The battery contacts and two AAA cells are checked the
+same way, against both halves and the door.
 
     scripts/build-mockup.sh            # runs this after building
 
@@ -14,7 +15,7 @@ tolerance in its data sheet.
 import sys
 from pathlib import Path
 
-from build123d import Align, Box, Compound, Pos, import_step
+from build123d import Align, Box, Compound, Cylinder, Pos, Rot, import_step
 
 import mockup
 
@@ -44,9 +45,33 @@ def board(step, placement):
     return Compound(children=parts), box
 
 
+def battery():
+    """The three contact plates, as mockup.py places them, and two cells
+    lying on the door between them."""
+    m = mockup
+    mid = m.WIDTH / 2
+    items = {}
+    face = (m.CONTACT_BACK + m.PLATE, m.BRIDGE_BACK - m.PLATE)
+    for name, side in (("left contact", -1), ("right contact", 1)):
+        x = mid + side * m.CELL_PITCH / 2
+        plate = sorted((x + side * m.CONTACT_X[0], x - side * m.CONTACT_X[1]))
+        tab = sorted((x + side * m.CONTACT_X[0], x + side * (m.CONTACT_X[0] + m.CONTACT_TAB[0])))
+        y = (m.CONTACT_BACK, face[0])
+        items[name] = (m.box(plate, y, (m.CELL_Z - m.CONTACT_Z / 2, m.CELL_Z + m.CONTACT_Z / 2))
+                       + m.box(tab, y, (m.CELL_Z - m.CONTACT_TAB[1] / 2, m.CELL_Z + m.CONTACT_TAB[1] / 2)))
+    items["bridge"] = m.box((mid - m.BRIDGE_X / 2, mid + m.BRIDGE_X / 2), (face[1], m.BRIDGE_BACK), m.BRIDGE_Z)
+    # The cells lie against each other, in the middle of the bay's length.
+    start = (face[0] + face[1] - m.CELL_L) / 2
+    for name, side in (("left cell", -1), ("right cell", 1)):
+        x = mid + side * (m.CELL_D / 2 + 0.05)
+        items[name] = m.at(x, start, m.CELL_Z + 0.05) * Rot(90, 0, 0) * Cylinder(
+            m.CELL_D / 2, m.CELL_L, align=(Align.CENTER, Align.CENTER, Align.MIN))
+    return items
+
+
 def main():
     step, placement = Path(sys.argv[1]), Path(sys.argv[2])
-    front, back, _ = mockup.build(placement)
+    front, back, door = mockup.build(placement)
     pcb, box = board(step, placement)
     print(f"board: x {box.min.X:.1f} to {box.max.X:.1f}, y {-box.max.Y:.1f} to {-box.min.Y:.1f} mm")
     bad = False
@@ -63,6 +88,19 @@ def main():
     if bad:
         sys.exit("the board does not fit the shell")
     print("the board fits: no part of it touches the front or the back half")
+    for name, item in battery().items():
+        for part, half in (("front half", front), ("back half", back), ("door", door)):
+            shared = half & item
+            volume = shared.volume if shared else 0.0
+            if volume > 0.05:
+                at = shared.bounding_box()
+                print(f"the {name} and the {part} share {volume:.2f} mm3 around "
+                      f"x {at.min.X:.1f} to {at.max.X:.1f}, y {-at.max.Y:.1f} to {-at.min.Y:.1f}, "
+                      f"z {at.min.Z:.1f} to {at.max.Z:.1f}")
+                bad = True
+    if bad:
+        sys.exit("the battery contacts or the cells do not fit the shell")
+    print("the battery contacts and two AAA cells fit the bay with the door on")
     # Each switch's stem must be open to the front, so it can be pressed.
     shut = []
     for row in mockup.rows(placement):
