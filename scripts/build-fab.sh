@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Build what a board fab takes, in hardware/pcb/out/: a zip of Gerbers and
-# drill files, and the BOM and placement files for JLCPCB's assembly.
+# drill files, the BOM and placement files for JLCPCB's assembly, and
+# sourcing.md, which lists every part of a remote by where it is bought.
 # Stops if DRC fails. Nothing here is committed.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -34,6 +35,7 @@ quiet "$kicad" sch export bom --fields 'Reference,Value,Footprint,LCSC,MPN' \
 quiet "$kicad" pcb export pos --format csv --units mm --side both --use-drill-file-origin \
   -o "$work/pos.csv" "$project.kicad_pcb" >/dev/null
 python3 hardware/pcb/fab/jlcpcb.py "$work/bom.csv" "$work/pos.csv" hardware/pcb/fab/rotations.tsv "$out"
+python3 hardware/pcb/fab/sourcing.py "$work/bom.csv" hardware/pcb/fab/sourcing.tsv "$out"
 
-echo "wrote $out/$name-gerbers.zip, bom-jlcpcb.csv and placement-jlcpcb.csv"
+echo "wrote $out/$name-gerbers.zip, bom-jlcpcb.csv, placement-jlcpcb.csv and sourcing.md"
 python3 -m zipfile -l "$out/$name-gerbers.zip" | awk 'NR > 1 { print "  " $1 }'

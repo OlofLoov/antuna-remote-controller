@@ -1,0 +1,15 @@
+# Where each part comes from, for hardware/pcb/fab/sourcing.py. Tab separated.
+# board rows move a part on the board away from JLCPCB's own parts library:
+#   board	LCSC number	supplier	note
+# extra rows are things the board's BOM does not list:
+#   extra	supplier	part number	what it is	quantity	note
+# Quantity is per remote, or "once" for a tool.
+board	C49419243	JLCPCB Global Sourcing	Not in JLCPCB's library on 2026-12-01. They buy it from Digi-Key (3271-AN54LQ-15-ND) or Mouser; ask for build code C00
+extra	Digi-Key	Keystone 5204	Battery contact, negative, with spring	1	Fitted in the shell, wired to the board
+extra	Digi-Key	Keystone 5226	Battery contact, positive	1	Fitted in the shell, wired to the board
+extra	Digi-Key	Keystone 5213	Battery contact, bridge between the cells	1	Fitted in the shell; 5214 is the alternate
+extra	Digi-Key	Tag-Connect TC2030-CTX-NL	Programming cable, DK to the board's pads	once	
+extra	Digi-Key	Nordic nRF54L15-DK	Development kit, used as the programmer	once	
+extra	Hardware shop	M2 x 6 mm self-tapping screw	Shell screw	6	
+extra	Hardware shop	Hook-up wire, about 26 AWG	Battery leads	2	Two short pieces
+extra	Hardware shop	AAA cell, alkaline or NiMH	Battery	2	Not lithium: 3.6 V is the module's limit

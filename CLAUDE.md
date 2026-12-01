@@ -23,7 +23,7 @@ kicad-cli sch export netlist -o /tmp/antuna.net hardware/pcb/antuna-remote/antun
 scripts/build-board.sh                     # rebuild the board from the schematic and hardware/pcb/layout/build_board.py (drops tracks)
 scripts/route-board.sh                     # autoroute with Freerouting 2.5.0 (Java 21+, `brew install openjdk`), refill pours
 kicad-cli pcb drc --schematic-parity --severity-error --exit-code-violations hardware/pcb/antuna-remote/antuna-remote.kicad_pcb   # CI and pre-push run it
-scripts/build-fab.sh                       # Gerber and drill zip, JLCPCB BOM and placement in hardware/pcb/out; CI attaches them to each run as fab-outputs
+scripts/build-fab.sh                       # Gerber and drill zip, JLCPCB BOM and placement, and sourcing.md (every part by supplier, from hardware/pcb/fab/sourcing.tsv) in hardware/pcb/out; CI attaches them to each run as fab-outputs
 scripts/fetch-kicad-models.sh              # copy a new footprint's KiCad 3D model into hardware/pcb/lib/models/kicad (committed)
 python3 hardware/pcb/lib/models/make_models.py   # bodies drawn from datasheets for parts without a usable model
 scripts/fetch-datasheets.sh                # vendor PDFs from docs/datasheets/manifest.tsv, kept out of git
