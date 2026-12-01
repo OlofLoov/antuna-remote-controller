@@ -619,7 +619,7 @@
 				)
 			)
 		)
-		(property "Value" "NORA-B206"
+		(property "Value" "NORA-B216"
 			(at 0 7.4 0)
 			(layer "F.Fab")
 			(uuid "141b9a0b-2f89-5383-91df-3fc4c3a62e79")
@@ -654,7 +654,7 @@
 				)
 			)
 		)
-		(property "LCSC" "C42859754"
+		(property "LCSC" "C48541627"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)
@@ -666,7 +666,7 @@
 				)
 			)
 		)
-		(property "MPN" "u-blox NORA-B206-00B"
+		(property "MPN" "u-blox NORA-B216-00B"
 			(at 0 0 0)
 			(layer "F.SilkS")
 			(hide yes)

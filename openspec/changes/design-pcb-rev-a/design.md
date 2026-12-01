@@ -16,7 +16,7 @@ at 2.0 V.
 ```
  2 x AAA ──── Q2 P-FET (reverse polarity) ──── VBAT
                                                 │
-                                      U1 NORA-B206 (nRF54L15)
+                                      U1 NORA-B216 (nRF54L10)
                                        VCC ── C2 4.7 µF
                                        XL1/XL2 ── Y1 32.768 kHz
                                        12 keys: P0/P1 ── SW1..SW12 ── GND (internal pull-ups)
@@ -38,7 +38,7 @@ end's height, and the receiver sat in ground the module wants to itself.
 
 | Ref | Part | Datasheet values that decide it | LCSC | Alternate |
 |-----|------|---------------------------------|------|-----------|
-| U1 | u-blox NORA-B206-00B, nRF54L15 module, PCB trace antenna | VCC 1.7 to 3.5 V (3.8 V absolute maximum), reset needs at least 1.75 V; 14.3 x 10.4 x 1.9 mm; 31 GPIO; approved for Europe, UK, USA, Canada and five more; the DC/DC inductor and the 32 MHz crystal are inside; comes without firmware. Data sheet UBXDOC-1023859458-38975 R04, system integration manual UBXDOC-465451970-3345 R03 | C42859754, extended, 57 at JLCPCB on 2026-12-01, $9.04 | Raytac AN54LQ-15, the first choice until 2026-12-01 (decision 7), C49419243. It needs its own footprint, an inductor and the top end laid out again |
+| U1 | u-blox NORA-B216-00B, nRF54L10 module (1.0 MB flash, 192 kB RAM), PCB trace antenna | VCC 1.7 to 3.5 V (3.8 V absolute maximum), reset needs at least 1.75 V; 14.3 x 10.4 x 1.9 mm; 31 GPIO; approved for Europe, UK, USA, Canada and five more; the DC/DC inductor and the 32 MHz crystal are inside; comes without firmware. Data sheet UBXDOC-1023859458-38975 R04, system integration manual UBXDOC-465451970-3345 R03 | C48541627, extended, $8.93; 26 at LCSC on 2026-12-01, none in JLCPCB's assembly stock (decision 7) | u-blox NORA-B206-00B, the same module with the nRF54L15 (1.5 MB, 256 kB), C42859754: same pads and pins, no board change. Out of stock at LCSC and JLCPCB on 2026-12-01 |
 | C2 | Samsung CL05A475MP5NRNC, 4.7 µF 10 V X5R, 0402, on VCC beside pads A7 and A8 | u-blox asks for bypass capacitors close to the module where the supply needs them, the smallest nearest (manual section 3.3.2). The supply comes the length of the board from the cells, so it has one, and the track runs through it to the pads | C23733, basic | |
 | C3 | Samsung CL10A106KP8NNNC, 10 µF 10 V X5R, 0603, on VBAT beside the battery wires | Holds the supply while a knock bounces a cell off its contact. The 100 µF that went with the IR LED had done that by the way | C19702, basic, 11.8 million at JLCPCB on 2026-12-01 | |
 | Y1 | ECS ECS-.327-7-34B-C-TR, 32.768 kHz, 3.2 x 1.5 mm, on XL1/XL2 (pads B6, C6), no load capacitors | The module has no 32.768 kHz crystal and u-blox calls an outside one the way to the lowest sleep current (manual section 2.2.3). 7 pF load and 70 kOhm series resistance, 1.05 pF shunt and up to 1.0 µW drive, inside what the nRF54L15's oscillator takes: 6 to 9 pF load, at most 100 kOhm, at most 2.0 pF shunt, and it drives at most 0.5 µW (Nordic's datasheet, table "32.768 kHz crystal oscillator (LFXO)", read 2026-11-27). The chip sets the load with its internal capacitors, so the board has no footprints for load capacitors and the crystal's tracks have no stubs. The internal capacitors go from 3 to 18 pF in 0.65 pF steps; firmware asks for 7 pF less about 1 pF of pad and track. The cheapest 3215 crystal at LCSC, Epson's C32346, is 12.5 pF and out of range | C2450085, extended | HCI FC31M2-32.768-N07LLDTL, 7 pF, C5120558 |
@@ -52,7 +52,7 @@ end's height, and the receiver sat in ground the module wants to itself.
 
 ### 3. Pin plan
 
-Rules from the nRF54L15: only P0 and P1 can wake the chip or raise a pin
+Rules from the chip (the nRF54L10 is the nRF54L15 with less memory, one datasheet for both): only P0 and P1 can wake the chip or raise a pin
 event (P2 cannot), and the 32.768 kHz crystal takes P1.00 and P1.01.
 
 The module's 82 pads are a grid under it, 0.6 mm pads 1.1 mm apart, so
@@ -100,6 +100,9 @@ schematic and this table change together.
 
 What the firmware must do because of this board:
 
+- Build for the nRF54L10: 1.0 MB of flash and 192 kB of RAM, against
+  1.5 MB and 256 kB on the DK's nRF54L15, so the bench build is checked
+  against the smaller memory map.
 - Start from u-blox's Zephyr board for the module, `ubx_evknorab2` in
   github.com/u-blox/u-blox-sho-OpenCPU. It sets the 32 MHz crystal's load
   to the chip's internal capacitors at 14.25 pF, a value u-blox found for
@@ -250,16 +253,29 @@ first. JLCPCB had none. The owner ordered five through JLCPCB Global
 Sourcing on 2026-12-01, and JLCPCB cancelled the order the same day:
 "unable to be assembled", their stock answer, which does not say whether
 they could not buy it or would not place it. The owner chose u-blox's
-NORA-B206 that day: the same nRF54L15, and in JLCPCB's own stock.
-Sending Raytac modules in as consigned parts was the other way and would
-have kept the layout; it was not tried.
+NORA-B206 that day: the same nRF54L15, and JLCPCB's parts search showed
+57 in stock. Sending Raytac modules in as consigned parts was the other
+way and would have kept the layout; it was not tried.
 
-JLCPCB stock on 2026-12-01, from their parts search. A board takes one
-of each, twelve switches:
+The 57 was wrong. The search still gave it after the order page showed
+none, and LCSC, where JLCPCB's parts come from, had none either. The
+NORA-B2 family shares one footprint and pinout (data sheet figure 5 and
+table 6), so the owner chose the NORA-B216 on 2026-12-01: the
+nRF54L10, 1.0 MB of flash and 192 kB of RAM, enough for a Bluetooth HID
+remote. LCSC had 26 that day. JLCPCB's assembly stock had none, so the
+modules are bought into JLCPCB's parts library from LCSC before the
+board order, the route that failed for the Raytac module. If JLCPCB
+cancels again, what is left is consigned modules or soldering them at
+home.
+
+Stock on 2026-12-01. A board takes one of each, twelve switches. The
+module's number is LCSC's own; the rest are from JLCPCB's parts search,
+which was wrong about the NORA-B206, so read them again on the order
+page:
 
 | Ref | Part | LCSC | In stock | Enough for 5 boards |
 |-----|------|------|----------|---------------------|
-| U1 | NORA-B206-00B | C42859754 | 57 | Yes |
+| U1 | NORA-B216-00B | C48541627 | 26 at LCSC, 0 at JLCPCB | After the pre-order |
 | SW1 to SW12 | TS-1187A-C-C-B | C318889 | 121,000 | Yes |
 | Q2 | DMP2035U-7 | C110499 | 209,000 | Yes |
 | D2 | APTD1608LSECK/J4-PF | C5879215 | 655 | Yes |
@@ -270,7 +286,7 @@ resistors and D3 are basic parts with millions in stock. Alternates, on
 LCSC on 2026-11-26: TS-1187A-B-A-B (C318884) 338,960, AO3401A (C15127)
 531,690, APTD1608LCGCK (C5342733) 1,395.
 
-57 modules is a small stock. Recheck it just before ordering.
+26 modules is a small stock. Pre-order them first.
 
 ### 8. Layout as code
 
@@ -384,8 +400,9 @@ not diff in git.
   beyond the module's own rating. The keys sit under plastic caps.
 - XKB's specification gives 260 gf with no tolerance, so the margin to
   the 3.0 N limit is unknown until the bench measures it.
-- JLCPCB has 57 modules (2026-12-01) and the first choice could not be
-  bought there at all (decision 7).
+- JLCPCB has had none of three modules in its assembly stock, and
+  cancelled the one pre-order tried (decision 7). The board order waits
+  for the modules to arrive in its parts library.
 - The module is rated for 1 kV of static on its pins (data sheet section
   4.1.1), below the 3 kV first read for the chip alone.
 - Programming from the DK's debug-out header is the bring-up step

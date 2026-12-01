@@ -64,14 +64,16 @@ Bluetooth. The bench shows whether any key is in that position.
 
 ### 2. Bench hardware: Nordic nRF54L15 DK
 
-The PCB uses u-blox's NORA-B206 module (nRF54L15; `design-pcb-rev-a`
-decision 7), so the bench runs the same chip. The DK has an on-board debugger. One pin rule from
+The PCB uses u-blox's NORA-B216 module (nRF54L10, the nRF54L15 with
+1.0 MB of flash and 192 kB of RAM; `design-pcb-rev-a` decision 7). The
+DK carries the nRF54L15 and builds for the nRF54L10 too, so the bench
+runs the same chip family. The DK has an on-board debugger. One pin rule from
 the nRF54L15 carries over to the PCB: only P0 and P1 pins can wake the
 chip.
 
 - Board: Nordic nRF54L15 DK,
   https://www.nordicsemi.com/Products/Development-hardware/nRF54L15-DK.
-  Optional: u-blox EVK-NORA-B206 (the module itself on a board, Zephyr
+  Optional: u-blox EVK-NORA-B206 (the same module with the nRF54L15, Zephyr
   target `ubx_evknorab2`), to check the module's antenna and current.
   Source: Mouser or Digi-Key.
 

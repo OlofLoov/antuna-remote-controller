@@ -6,9 +6,9 @@ cc57123638b77d084ce54ab92546f926cd23826e  hardware/enclosure/pyproject.toml
 0e3445816ae4b2d23df25f35f582d4be21e85faa  hardware/enclosure/render.py
 0bcdc92a34b6c984d02fdad5d7776a80a0f8b713  hardware/enclosure/uv.lock
 9d4536c61f23a8b2d90c89ea3a023061ee688bf2  hardware/pcb/antuna-remote/antuna-remote.kicad_dru
-5e1ee2a29959f62bff09e1484edf1c5c4ca37543  hardware/pcb/antuna-remote/antuna-remote.kicad_pcb
+b304c735c7d29ba0a27197c40a662823404ed950  hardware/pcb/antuna-remote/antuna-remote.kicad_pcb
 faa127b9a36435ad8d21f86d63e711bfbade26f7  hardware/pcb/antuna-remote/antuna-remote.kicad_pro
-4618d42986bdfb3fc3bc6fb34c0b93d175406d52  hardware/pcb/antuna-remote/antuna-remote.kicad_sch
+e3f62b8f22e732c6e2b328d2a367e39bace2c2ad  hardware/pcb/antuna-remote/antuna-remote.kicad_sch
 36bf6eebdd02ac35ad4c1ccafed54ca3a502a865  hardware/pcb/antuna-remote/fp-lib-table
 ba884cca8437136c365f140ce424ab598bbf0fbf  hardware/pcb/antuna-remote/sym-lib-table
 5f60160bd2d3508522b5f1dfb5a727123260e5cc  hardware/pcb/lib/antuna.kicad_sym

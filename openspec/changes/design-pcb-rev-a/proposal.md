@@ -56,5 +56,6 @@ None.
   that on 2026-11-26; the board is built by script, so a change from the
   bench rebuilds it. No order before the bench passes.
 - JLCPCB could not supply the first module, Raytac's AN54LQ-15
-  (2026-12-01). The board uses u-blox's NORA-B206, which costs more and
-  has 57 pieces in stock there.
+  (2026-12-01). The board was laid out again for u-blox's NORA-B206,
+  which JLCPCB did not have either, and uses the NORA-B216 on the same
+  pads: the nRF54L10, with less memory.
