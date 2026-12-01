@@ -42,7 +42,7 @@
 - [ ] 6.2b Upload them to JLCPCB, check every part's rotation in the placement preview and add what is turned to `hardware/pcb/fab/rotations.tsv`, read the quote and the DFM remarks, and tag `pcb-rev-a`
 - [x] 6.3a Order five boards with two assembled (2026-12-01, U1 as C48541627 in the order's BOM)
 - [x] 6.3b Order the battery contacts from Digi-Key (2026-12-01, with the nRF54L15-DK and a Nordic PPK2 as the bench supply)
-- [ ] 6.3c Order the TC2030-CTX-NL cable from a Tag-Connect dealer
+- [x] 6.3c Order the TC2030-CTX-NL cable (2026-12-01, from Tag-Connect, normal orientation)
 
 ## 7. Bring-up
 
