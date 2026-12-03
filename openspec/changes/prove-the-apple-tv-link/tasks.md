@@ -12,6 +12,8 @@
 
 ## 3. Bench session
 
+A first pass on the dev kit is in `docs/bench/2026-12-03-dev-kit-first-pass.md`. The tasks below run on the rev A board.
+
 - [ ] 3.1 Run the pairing, code and held-key tests (decision 5, items 1 and 2) and log them in `docs/bench/`
 - [ ] 3.2 Run the sleep, wake and power-cycle tests (items 3 and 4) and measure current (item 5)
 - [ ] 3.3 Run Home, Power, volume and mute (item 6), and record whether volume reaches the TV
