@@ -29,6 +29,13 @@ commit as any change to what they show.
 5. Enclosure rev A: printed shell around rev A, fit checks as tests.
 6. Firmware for rev A: key scan, sleep, pairing button, battery report.
 
+## Agent skills
+
+`.claude/skills/` holds three skills from other MIT-licensed repositories.
+`kicad` and `jlcpcb` come from aklofas/kicad-happy, and
+`engineering-drawing` comes from earthtojake/text-to-cad. `skills-lock.json`
+records the commit of each, and `npx skills update` refreshes them.
+
 ## Licence
 
 Hardware under CERN-OHL-P-2.0, software under MIT, documents under

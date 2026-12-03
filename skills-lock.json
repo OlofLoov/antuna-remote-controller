@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "engineering-drawing": {
+      "commit": "bc9d27d8b271c797c9d3d3ede56ddbca1eb0cd24",
+      "computedHash": "a3a2ec3a0418a40a3cb1e55c40627e8bd4b1826a5e5275da86420b3627fc4de6",
+      "skillPath": "skills/engineering-drawing/SKILL.md",
+      "source": "earthtojake/text-to-cad",
+      "sourceType": "github"
+    },
+    "jlcpcb": {
+      "commit": "6b9767e19979cdef91631573753b1547efdbeab9",
+      "computedHash": "a03f514c00b6b40d288ad62e7c73e69b40664df0c94398ab1d7816f9af341981",
+      "skillPath": "skills/jlcpcb/SKILL.md",
+      "source": "aklofas/kicad-happy",
+      "sourceType": "github"
+    },
+    "kicad": {
+      "commit": "6b9767e19979cdef91631573753b1547efdbeab9",
+      "computedHash": "aacfb82f4d83f1a48f6ed2671aae0ca66ec46b1c0c7537b27e06cbe507f4b6f9",
+      "skillPath": "skills/kicad/SKILL.md",
+      "source": "aklofas/kicad-happy",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
