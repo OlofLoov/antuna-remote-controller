@@ -5,10 +5,10 @@
 
 ## 2. Bench firmware
 
-- [ ] 2.1 Pin the nRF Connect SDK in `firmware/west.yml` and add the build and flash commands to CLAUDE.md
-- [ ] 2.2 BLE HID: keyboard and 16-bit consumer control reports, bonding stored in flash
+- [x] 2.1 Pin the nRF Connect SDK in `firmware/west.yml` and add the build and flash commands to CLAUDE.md
+- [x] 2.2 BLE HID: keyboard and 16-bit consumer control reports, bonding stored in flash
 - [ ] 2.3 USB serial shell from design.md decision 3, and a script that runs the test list in decision 5
-- [ ] 2.4 The rule from decision 4 for a press made while reconnecting
+- [x] 2.4 The rule from decision 4 for a press made while reconnecting
 
 ## 3. Bench session
 
