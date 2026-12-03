@@ -5,6 +5,19 @@ Main first, then each pull request; newest commit first.
 
 # main
 
+## 2026-12-03-1824-0ccc69a
+
+![board-bottom](main/2026-12-03-1824-0ccc69a/board-bottom.png)
+![board-iso](main/2026-12-03-1824-0ccc69a/board-iso.png)
+![board-top](main/2026-12-03-1824-0ccc69a/board-top.png)
+![enclosure-mockup-back](main/2026-12-03-1824-0ccc69a/enclosure-mockup-back.png)
+![enclosure-mockup-front](main/2026-12-03-1824-0ccc69a/enclosure-mockup-front.png)
+![enclosure-mockup-inside](main/2026-12-03-1824-0ccc69a/enclosure-mockup-inside.png)
+![enclosure-mockup-side](main/2026-12-03-1824-0ccc69a/enclosure-mockup-side.png)
+![layout-bottom](main/2026-12-03-1824-0ccc69a/layout-bottom.png)
+![layout-top](main/2026-12-03-1824-0ccc69a/layout-top.png)
+![schematic-antuna-remote](main/2026-12-03-1824-0ccc69a/schematic-antuna-remote.png)
+
 ## 2026-12-03-1823-b218627
 
 ![board-bottom](main/2026-12-03-1823-b218627/board-bottom.png)
