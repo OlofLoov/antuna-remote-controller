@@ -79,15 +79,27 @@ chip.
 
 ### 3. Bench firmware: Zephyr through the nRF Connect SDK
 
-Starting point: nRF Desktop in the nRF Connect SDK (v3.4.0 LTS, July
-2026), which has nRF54L15 DK keyboard builds with consumer control.
+`firmware/bench` is a small application on the nRF Connect SDK (v3.4.3)
+and its HID service. Nordic's `peripheral_hids_keyboard` sample showed
+the Apple TV lists and pairs a third-party Bluetooth keyboard, and also
+what to avoid: the sample shows a passkey on its log and waits for a
+button press to confirm it. Left alone, pairing timed out after 30
+seconds and the Apple TV dropped the link.
 
-- BLE: one HID report map with a boot keyboard report and a consumer
-  control report with a 16-bit usage field, so usages above 0xFF are not
-  cropped. LE Secure Connections with Just Works bonding, bond keys in
+- BLE: one HID report map with three input reports. Report 1 is a
+  keyboard report, report 2 is consumer control with a 16-bit usage
+  field, so usages above 0xFF are not cropped, and report 3 is system
+  control for System Sleep. No boot protocol. LE Secure Connections with
+  Just Works bonding, because the remote has no display, bond keys in
   flash, a short ASCII device name.
 - Shell: `hid key <usage> [hold-ms]`, `hid consumer <usage> [hold-ms]`,
-  plus a script that runs the test list from the Mac.
+  `hid system <usage> [hold-ms]`, plus `hid disconnect`, `hid unpair`
+  and `hid maxwait <ms>` for the sleep and wake tests. The kit's four
+  buttons send up, down, select and back for as long as they are held.
+  A script that runs the test list from the Mac is still to write.
+- After a disconnect the kit stays silent, as a sleeping remote would,
+  and the next press starts advertising. With no bond stored it keeps
+  advertising so the Apple TV can pair.
 - The SDK version is pinned in `firmware/west.yml`.
 
 Starting codes per button:

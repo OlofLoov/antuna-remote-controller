@@ -33,7 +33,20 @@ scripts/update-renders.sh                  # redraw docs/renders; commit it with
 ```
 
 On macOS `kicad-cli` is `/Applications/KiCad/KiCad.app/Contents/MacOS/kicad-cli`.
-The firmware commands land with the change that creates that folder.
+Firmware builds with the nRF Connect SDK that `firmware/west.yml` pins
+(v3.4.3). Install it once with Nordic's CLI, then build and flash from the
+SDK folder:
+
+```sh
+brew install --cask nrfutil && nrfutil install sdk-manager device
+nrfutil sdk-manager install v3.4.3         # SDK and toolchain in /opt/nordic/ncs
+cd /opt/nordic/ncs/v3.4.3
+nrfutil sdk-manager toolchain launch --ncs-version v3.4.3 -- west build -b nrf54l15dk/nrf54l15/cpuapp <repo>/firmware/bench -d ~/build-antuna-bench
+nrfutil sdk-manager toolchain launch --ncs-version v3.4.3 -- west flash -d ~/build-antuna-bench   # add --erase to drop stored bonds
+```
+
+The kit's log and the `hid` shell are on its second serial port at
+115200 baud. `hid` alone lists the commands.
 
 Run `scripts/setup.sh` once per clone. It points git at `scripts/githooks`
 (commit lint, no commits on main, fast checks before each push).

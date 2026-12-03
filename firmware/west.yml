@@ -1,0 +1,11 @@
+# Pins the nRF Connect SDK the firmware builds against.
+manifest:
+  remotes:
+    - name: ncs
+      url-base: https://github.com/nrfconnect
+  projects:
+    - name: sdk-nrf
+      remote: ncs
+      path: nrf
+      revision: v3.4.3
+      import: true
