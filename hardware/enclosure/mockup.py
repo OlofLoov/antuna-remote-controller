@@ -106,7 +106,7 @@ BRIDGE_X = 21.0
 # clear the front wall.
 BRIDGE_Z = (CELL_Z - 0.3 - 3.5, CELL_Z - 0.3 + 6.0)
 SLACK = 0.15           # around a plate's edges in its slot
-LIP = (1.0, 0.6)       # each side of the bay in front of the bridge: width and thickness
+LIP = (1.0, 0.6)       # in front of each upright edge of a plate: width and thickness
 WIRE_X = (4.5, 6.5)    # a gap in the wall for each battery wire, and its mirror image
 SPRING = 0.9           # the sprung bar at the door's top edge
 NOSE = 0.4             # radius of the bar's snap
@@ -272,8 +272,8 @@ def back_part(shell):
     mid = WIDTH / 2
     bay_x = (mid - BAY_W / 2, mid + BAY_W / 2)
     bay_y = (CONTACT_BACK + SLOT, BRIDGE_BACK - SLOT)
-    back -= box(bay_x, (bay_y[0], DOOR_Y[1] - 0.3), (ledge - 1, SPLIT + 1))
-    back -= box(bay_x, (bay_y[0], bay_y[1] - LIP[1]), (ledge, SPLIT + 1))
+    back -= box(bay_x, (bay_y[0] + LIP[1], DOOR_Y[1] - 0.3), (ledge - 1, SPLIT + 1))
+    back -= box(bay_x, (bay_y[0] + LIP[1], bay_y[1] - LIP[1]), (ledge, SPLIT + 1))
     # Two lips keep the bridge in its slot when the cells are out.
     back -= box((bay_x[0] + LIP[0], bay_x[1] - LIP[0]), (bay_y[1] - LIP[1] - 0.01, bay_y[1]), (ledge, SPLIT + 1))
     back -= box(DOOR_X, DOOR_Y, (-BATTERY - 1, ledge))
@@ -290,6 +290,11 @@ def back_part(shell):
         x = mid + side * CELL_PITCH / 2
         edges = sorted((x + side * CONTACT_X[0], x - side * CONTACT_X[1]))
         back -= box((edges[0] - 0.1, edges[1] + 0.1), slot_y, (CELL_Z - CONTACT_Z / 2 - SLACK, SPLIT + 1))
+        # A lip in front of each of the plate's two upright edges, as at
+        # the bridge. The spring or the button stands in the window
+        # between them.
+        back -= box((edges[0] + LIP[0], edges[1] - LIP[0]), (bay_y[0] - 0.01, bay_y[0] + LIP[1] + 0.01),
+                    (ledge, SPLIT + 1))
         tab = sorted((x + side * CONTACT_X[0], x + side * (CONTACT_X[0] + CONTACT_TAB[0] + 0.25)))
         back -= box(tab, slot_y, (CELL_Z - CONTACT_TAB[1] / 2 - 0.25, SPLIT + 1))
         # The wire leaves the tab through a gap in the wall and runs
@@ -352,6 +357,13 @@ def main():
         print(f"{name}: {size.size.X:.1f} x {size.size.Y:.1f} x {size.size.Z:.1f} mm, "
               f"{part.volume / 1000:.1f} cm3, {len(part.solids())} solid, bed face at z = {size.min.Z:.2f}")
     print(f"wrote {out}/mockup-front, -back and -door, as .step and .stl")
+    # The back half's contact end alone, to try the plates in their
+    # slots without printing the whole back.
+    _, back, _ = build(placement)
+    end = back & box((-5, WIDTH + 5), (BOARD_END - 4.0, CONTACT_BACK + SLOT + 8.0), (-50, 50))
+    export_stl(Pos(0, 0, SPLIT) * Rot(0, 180, 0) * end, str(out / "contact-test.stl"),
+               tolerance=0.02, angular_tolerance=0.1)
+    print(f"wrote {out}/contact-test.stl, {end.bounding_box().size.Y:.1f} mm of the back half around the contacts")
 
 
 if __name__ == "__main__":

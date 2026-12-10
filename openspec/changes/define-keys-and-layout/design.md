@@ -91,6 +91,17 @@ push and a drop's knock. The slots are 1.0 mm wide for 0.5 mm plates:
 the plates have barbs, and a printed slot comes out narrow. The battery
 door carries no contact, so a drop on the end does not load it.
 
+Each plate has a lip, 1.0 by 0.6 mm, in front of both its upright edges,
+and its spring or button stands in the window between them. The first
+print with slots had lips only at the bridge. The owner fitted the
+contacts on 2026-12-10: the bridge stayed in its slot, the spring and the
+button did not. Each of those two was held by 0.55 mm of the bay's side
+wall along its outer edge and by nothing along its inner edge. The two
+inner lips are one post, 3.7 mm wide, between the cells' ends.
+`build-mockup.sh` also writes `contact-test.stl`, 14 mm of the back half
+around these slots, to try a change there without printing the whole
+back.
+
 Read against the drawings on catalog page 17, neither kind of plate fits
 a 14 mm body the way it is drawn:
 
