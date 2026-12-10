@@ -43,7 +43,15 @@ nrfutil sdk-manager install v3.4.3         # SDK and toolchain in /opt/nordic/nc
 cd /opt/nordic/ncs/v3.4.3
 nrfutil sdk-manager toolchain launch --ncs-version v3.4.3 -- west build -b nrf54l15dk/nrf54l15/cpuapp <repo>/firmware/bench -d ~/build-antuna-bench
 nrfutil sdk-manager toolchain launch --ncs-version v3.4.3 -- west flash -d ~/build-antuna-bench   # add --erase to drop stored bonds
+# the rev A board, over the Tag-Connect cable from the kit's debug-out header, with cells in the remote:
+nrfutil sdk-manager toolchain launch --ncs-version v3.4.3 -- west build -b antuna_remote/nrf54l10/cpuapp <repo>/firmware/bringup -d ~/build-antuna-bringup -- -DBOARD_ROOT=<repo>/firmware
+nrfutil sdk-manager toolchain launch --ncs-version v3.4.3 -- west flash -d ~/build-antuna-bringup
 ```
+
+`firmware/bringup` is the first program for a new board: the debug light
+blinks once a second, the status light is on while a key is held, and
+each key is logged by name on TP3 and over the cable (RTT). Add
+`-DEXTRA_CONF_FILE=crystal.conf` to run from the 32.768 kHz crystal.
 
 The kit's log and the `hid` shell are on its second serial port at
 115200 baud. `hid` alone lists the commands.

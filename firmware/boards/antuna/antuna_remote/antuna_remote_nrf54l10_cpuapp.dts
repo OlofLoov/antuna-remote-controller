@@ -1,0 +1,220 @@
+/*
+ * SPDX-License-Identifier: MIT
+ *
+ * Antuna Remote rev A: u-blox NORA-B216 (nRF54L10). Pins follow the pin
+ * plan in openspec/changes/design-pcb-rev-a/design.md, decision 3, and
+ * the schematic's nets.
+ */
+
+/dts-v1/;
+
+#include <nordic/nrf54l10_cpuapp.dtsi>
+#include <zephyr/dt-bindings/gpio/nordic-nrf-gpio.h>
+#include <zephyr/dt-bindings/input/input-event-codes.h>
+
+/ {
+	model = "Antuna Remote rev A";
+	compatible = "antuna,antuna-remote";
+
+	chosen {
+		zephyr,code-partition = &slot0_partition;
+		zephyr,sram = &cpuapp_sram;
+		zephyr,console = &uart20;
+		zephyr,flash-controller = &rram_controller;
+		zephyr,flash = &cpuapp_rram;
+	};
+
+	aliases {
+		led-status = &led_status;
+		led-debug = &led_debug;
+	};
+
+	/* Each light is on a P2 pin through 330 ohm to ground. P2 pins at
+	 * standard drive only promise 0.5 mA, so both use high drive.
+	 */
+	leds {
+		compatible = "gpio-leds";
+
+		led_status: led_status {
+			gpios = <&gpio2 9 (GPIO_ACTIVE_HIGH | NRF_GPIO_DRIVE_H0H1)>;
+			label = "D2 status";
+		};
+
+		led_debug: led_debug {
+			gpios = <&gpio2 5 (GPIO_ACTIVE_HIGH | NRF_GPIO_DRIVE_H0H1)>;
+			label = "D3 debug";
+		};
+	};
+
+	/* Each key shorts its pin to ground. No pull-up on the board. */
+	keys: keys {
+		compatible = "gpio-keys";
+
+		key_power: key_power {
+			gpios = <&gpio0 2 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "POWER";
+			zephyr,code = <INPUT_KEY_POWER>;
+		};
+
+		key_up: key_up {
+			gpios = <&gpio1 9 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "UP";
+			zephyr,code = <INPUT_KEY_UP>;
+		};
+
+		key_down: key_down {
+			gpios = <&gpio1 7 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "DOWN";
+			zephyr,code = <INPUT_KEY_DOWN>;
+		};
+
+		key_left: key_left {
+			gpios = <&gpio1 8 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "LEFT";
+			zephyr,code = <INPUT_KEY_LEFT>;
+		};
+
+		key_right: key_right {
+			gpios = <&gpio1 6 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "RIGHT";
+			zephyr,code = <INPUT_KEY_RIGHT>;
+		};
+
+		key_select: key_select {
+			gpios = <&gpio1 14 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "SELECT";
+			zephyr,code = <INPUT_KEY_ENTER>;
+		};
+
+		key_back: key_back {
+			gpios = <&gpio1 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "BACK";
+			zephyr,code = <INPUT_KEY_BACK>;
+		};
+
+		key_home: key_home {
+			gpios = <&gpio1 5 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "HOME";
+			zephyr,code = <INPUT_KEY_HOME>;
+		};
+
+		key_play: key_play {
+			gpios = <&gpio0 4 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "PLAY";
+			zephyr,code = <INPUT_KEY_PLAYPAUSE>;
+		};
+
+		key_mute: key_mute {
+			gpios = <&gpio1 13 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "MUTE";
+			zephyr,code = <INPUT_KEY_MUTE>;
+		};
+
+		key_volup: key_volup {
+			gpios = <&gpio1 10 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "VOLUP";
+			zephyr,code = <INPUT_KEY_VOLUMEUP>;
+		};
+
+		key_voldn: key_voldn {
+			gpios = <&gpio0 3 (GPIO_ACTIVE_LOW | GPIO_PULL_UP)>;
+			label = "VOLDN";
+			zephyr,code = <INPUT_KEY_VOLUMEDOWN>;
+		};
+	};
+};
+
+&pinctrl {
+	/* LOG_TX on test pad TP3, LOG_RX on TP4. */
+	uart20_default: uart20_default {
+		group1 {
+			psels = <NRF_PSEL(UART_TX, 1, 12)>;
+		};
+
+		group2 {
+			psels = <NRF_PSEL(UART_RX, 1, 11)>;
+			bias-pull-up;
+		};
+	};
+
+	uart20_sleep: uart20_sleep {
+		group1 {
+			psels = <NRF_PSEL(UART_TX, 1, 12)>,
+				<NRF_PSEL(UART_RX, 1, 11)>;
+			low-power-enable;
+		};
+	};
+};
+
+&cpuapp_sram {
+	status = "okay";
+};
+
+/* Y1 asks for 7 pF; the pads and tracks give about 1 pF of it. */
+&lfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <6000>;
+};
+
+/* The value u-blox found for the crystal inside this module. */
+&hfxo {
+	load-capacitors = "internal";
+	load-capacitance-femtofarad = <14250>;
+};
+
+&regulators {
+	status = "okay";
+};
+
+&vregmain {
+	status = "okay";
+	regulator-initial-mode = <NRF5X_REG_MODE_DCDC>;
+};
+
+&grtc {
+	owned-channels = <0 1 2 3 4 5 6 7 8 9 10 11>;
+	child-owned-channels = <3 4 7 8 9 10 11>;
+	status = "okay";
+};
+
+&uart20 {
+	status = "okay";
+	current-speed = <115200>;
+	pinctrl-0 = <&uart20_default>;
+	pinctrl-1 = <&uart20_sleep>;
+	pinctrl-names = "default", "sleep";
+};
+
+&gpio0 {
+	status = "okay";
+};
+
+&gpio1 {
+	status = "okay";
+};
+
+&gpio2 {
+	status = "okay";
+};
+
+&gpiote20 {
+	status = "okay";
+};
+
+&gpiote30 {
+	status = "okay";
+};
+
+&radio {
+	status = "okay";
+};
+
+&temp {
+	status = "okay";
+};
+
+&clock {
+	status = "okay";
+};
+
+#include <vendor/nordic/nrf54l10_cpuapp_partition.dtsi>

@@ -22,7 +22,7 @@ at 2.0 V.
                                        12 keys: P0/P1 ── SW1..SW12 ── GND (internal pull-ups)
                                        P2 out ── R3 ── D2 status LED ── GND
                                        SWDIO, SWDCLK, SWO, RESET, VDD, GND ── J1 Tag-Connect pads
-                                       P1.09, P1.10 ── serial log pads
+                                       P1.12, P1.11 ── serial log pads
                                        P2 out ── R4 ── D3 debug LED ── GND
 ```
 
@@ -104,7 +104,8 @@ What the firmware must do because of this board:
   1.5 MB and 256 kB on the DK's nRF54L15, so the bench build is checked
   against the smaller memory map.
 - Start from u-blox's Zephyr board for the module, `ubx_evknorab2` in
-  github.com/u-blox/u-blox-sho-OpenCPU. It sets the 32 MHz crystal's load
+  github.com/u-blox/u-blox-sho-OpenCPU (also in Zephyr as of SDK
+  v3.4.3). The remote's own board is `firmware/boards/antuna/antuna_remote`. It sets the 32 MHz crystal's load
   to the chip's internal capacitors at 14.25 pF, a value u-blox found for
   this module (manual section 4.2); another board's value detunes the
   radio. Set the regulator to DC/DC, and the 32.768 kHz crystal to

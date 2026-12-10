@@ -1,0 +1,6 @@
+board:
+  name: antuna_remote
+  full_name: Antuna Remote rev A
+  vendor: antuna
+  socs:
+    - name: nrf54l10
