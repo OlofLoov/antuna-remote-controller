@@ -47,6 +47,7 @@
 ## 7. Bring-up
 
 - [ ] 7.0 Before the first flash: check with a meter that the Tag-Connect cable grounds the DK debug-out header's select pin, and set the DK's supply to the cells' voltage
+- [x] 7.0b A Zephyr board for rev A (`firmware/boards`) and a bring-up program (`firmware/bringup`): a heartbeat on D3, D2 on while a key is held, each key logged by name on TP3 and over the cable, and the radio advertising. Built for the nRF54L10, not yet run on a board
 - [ ] 7.1 Program over the Tag-Connect cable, check each key alone and in pairs, and log it in `docs/bench/`
 - [ ] 7.2 Measure idle current and the supply during presses on low cells on a scope, knock the remote to bounce a cell off its contact, and log them
 - [ ] 7.3 Check that the crystal starts and holds 32.768 kHz with the DC/DC and radio running, and each key's force with a gauge
