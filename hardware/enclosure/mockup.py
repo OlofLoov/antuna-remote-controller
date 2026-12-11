@@ -107,7 +107,11 @@ BRIDGE_X = 21.0
 BRIDGE_Z = (CELL_Z - 0.3 - 3.5, CELL_Z - 0.3 + 6.0)
 SLACK = 0.15           # around a plate's edges in its slot
 LIP = (1.0, 0.6)       # in front of each upright edge of a plate: width and thickness
-GRIP = 0.65            # the slot behind a pole plate's lips, for a 0.5 mm plate
+# A pole plate's lips, over its tab edge and over its far edge. The
+# spring is 5.2 mm across on the catalog's drawing, 5.5 and 4.9 mm from
+# those edges, so each lip stops 0.7 mm short of it.
+POLE_LIP = (2.2, 1.6)
+GRIP = 0.8             # the slot behind a pole plate's lips, for a 0.5 mm plate
 GRIP_LEAD = 1.0        # at the split the slot is SLOT wide for this far
 WIRE_X = (4.5, 6.5)    # a gap in the wall for each battery wire, and its mirror image
 SPRING = 0.9           # the sprung bar at the door's top edge
@@ -291,17 +295,17 @@ def back_part(shell):
     for side in (-1, 1):
         x = mid + side * CELL_PITCH / 2
         edges = sorted((x + side * CONTACT_X[0], x - side * CONTACT_X[1]))
-        # A lip in front of each of the plate's two upright edges, as at
-        # the bridge. The spring or the button stands in the window
-        # between them. Behind the lips the slot is only GRIP wide, so
-        # the plate's edges are pinched; it opens to SLOT for the first
-        # GRIP_LEAD from the split, to start the plate.
+        # A lip in front of each of the plate's two upright edges, wider
+        # than the bridge's. The spring or the button stands in the
+        # window between them. Behind the lips the slot is only GRIP
+        # wide; it opens to SLOT for the first GRIP_LEAD from the split,
+        # to start the plate.
         seat = CELL_Z - CONTACT_Z / 2 - SLACK
         back -= box((edges[0] - 0.1, edges[1] + 0.1), (CONTACT_BACK, CONTACT_BACK + GRIP), (seat, SPLIT + 1))
         back -= box((edges[0] - 0.1, edges[1] + 0.1), slot_y, (SPLIT - GRIP_LEAD, SPLIT + 1))
-        back -= box((edges[0] + LIP[0], edges[1] - LIP[0]), slot_y, (seat, SPLIT + 1))
-        back -= box((edges[0] + LIP[0], edges[1] - LIP[0]), (bay_y[0] - 0.01, bay_y[0] + LIP[1] + 0.01),
-                    (ledge, SPLIT + 1))
+        window = sorted((x + side * (CONTACT_X[0] - POLE_LIP[0]), x - side * (CONTACT_X[1] - POLE_LIP[1])))
+        back -= box(window, slot_y, (seat, SPLIT + 1))
+        back -= box(window, (bay_y[0] - 0.01, bay_y[0] + LIP[1] + 0.01), (ledge, SPLIT + 1))
         tab = sorted((x + side * CONTACT_X[0], x + side * (CONTACT_X[0] + CONTACT_TAB[0] + 0.25)))
         back -= box(tab, slot_y, (CELL_Z - CONTACT_TAB[1] / 2 - 0.25, SPLIT + 1))
         # The wire leaves the tab through a gap in the wall and runs
