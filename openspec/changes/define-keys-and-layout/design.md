@@ -98,6 +98,11 @@ contacts on 2026-12-10: the bridge stayed in its slot, the spring and the
 button did not. Each of those two was held by 0.55 mm of the bay's side
 wall along its outer edge and by nothing along its inner edge. The two
 inner lips are one post, 3.7 mm wide, between the cells' ends.
+With the lips the two pole plates stayed in but still moved (the owner,
+2026-12-11): a 0.5 mm plate had 0.5 mm of play in a 1.0 mm slot, and the
+plate's bent ears stand in the window, where they touch nothing. Behind
+the lips the slot is now 0.65 mm, and 1.0 mm for the first millimetre
+from the split to start the plate. The bridge's slot is unchanged.
 `build-mockup.sh` also writes `contact-test.stl`, 14 mm of the back half
 around these slots, to try a change there without printing the whole
 back.
