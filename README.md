@@ -298,6 +298,21 @@ Main first, then each pull request; newest commit first.
 
 ![schematic-antuna-remote](main/2026-11-26-1312-f647dff/schematic-antuna-remote.png)
 
+# pr-30
+
+## 2026-12-11-1542-c02f232
+
+![board-bottom](pr-30/2026-12-11-1542-c02f232/board-bottom.png)
+![board-iso](pr-30/2026-12-11-1542-c02f232/board-iso.png)
+![board-top](pr-30/2026-12-11-1542-c02f232/board-top.png)
+![enclosure-mockup-back](pr-30/2026-12-11-1542-c02f232/enclosure-mockup-back.png)
+![enclosure-mockup-front](pr-30/2026-12-11-1542-c02f232/enclosure-mockup-front.png)
+![enclosure-mockup-inside](pr-30/2026-12-11-1542-c02f232/enclosure-mockup-inside.png)
+![enclosure-mockup-side](pr-30/2026-12-11-1542-c02f232/enclosure-mockup-side.png)
+![layout-bottom](pr-30/2026-12-11-1542-c02f232/layout-bottom.png)
+![layout-top](pr-30/2026-12-11-1542-c02f232/layout-top.png)
+![schematic-antuna-remote](pr-30/2026-12-11-1542-c02f232/schematic-antuna-remote.png)
+
 # pr-29
 
 ## 2026-12-10-2047-7215118
