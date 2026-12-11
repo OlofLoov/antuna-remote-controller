@@ -19,8 +19,8 @@
 - [ ] 2.12 Print it again, fit the contacts (the bridge with its legs cut off) and two cells, and check that the cells go in and out and that the door shuts. When the boards arrive, screw one in and press every switch through its opening
 - [x] 2.13 Hold the spring and the button plates the way the bridge is held, with a lip in front of both upright edges, and write a small test piece of the contact end (the owner, 2026-12-10: the bridge stays in its slot, the two pole plates do not)
 - [x] 2.14 Print `contact-test.stl` and check that the spring and the button plates stay in their slots with the cells out (the owner, 2026-12-11: they stay in, but sit loose)
-- [x] 2.15 Pinch the pole plates' edges: the slot behind the lips 0.65 mm wide, 1.0 mm at the split
-- [ ] 2.16 Print `contact-test.stl` again and check that the pole plates push in by hand and do not move once seated
+- [x] 2.15 Wider lips for the pole plates, 2.2 and 1.6 mm, and the slot behind them 0.8 mm wide, 1.0 mm at the split
+- [ ] 2.16 Print `contact-test.stl` again and check that the pole plates push in by hand, that the lips clear the spring and the button, and that the plates do not move once seated
 
 ## 3. Built in rev A
 

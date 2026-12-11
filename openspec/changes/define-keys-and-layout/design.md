@@ -99,10 +99,13 @@ button did not. Each of those two was held by 0.55 mm of the bay's side
 wall along its outer edge and by nothing along its inner edge. The two
 inner lips are one post, 3.7 mm wide, between the cells' ends.
 With the lips the two pole plates stayed in but still moved (the owner,
-2026-12-11): a 0.5 mm plate had 0.5 mm of play in a 1.0 mm slot, and the
-plate's bent ears stand in the window, where they touch nothing. Behind
-the lips the slot is now 0.65 mm, and 1.0 mm for the first millimetre
-from the split to start the plate. The bridge's slot is unchanged.
+2026-12-11), and the owner asked for wider lips. A 1.0 mm lip holds
+only the plate's very edge. The pole plates' lips are now 2.2 mm over
+the tab edge and 1.6 mm over the far edge, which stops each 0.7 mm
+short of the spring: 5.2 mm across, scaled from the catalog's drawing.
+The two inner lips make one post 4.9 mm wide. Behind the lips the slot
+is 0.8 mm, and 1.0 mm for the first millimetre from the split to start
+the plate. The bridge's slot and lips are unchanged.
 `build-mockup.sh` also writes `contact-test.stl`, 14 mm of the back half
 around these slots, to try a change there without printing the whole
 back.
