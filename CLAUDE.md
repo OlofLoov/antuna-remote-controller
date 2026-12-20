@@ -45,7 +45,7 @@ nrfutil sdk-manager toolchain launch --ncs-version v3.4.3 -- west build -b nrf54
 nrfutil sdk-manager toolchain launch --ncs-version v3.4.3 -- west flash -d ~/build-antuna-bench   # add --erase to drop stored bonds
 # the rev A board, over the Tag-Connect cable from the kit's debug-out header, with cells in the remote:
 nrfutil sdk-manager toolchain launch --ncs-version v3.4.3 -- west build -b antuna_remote/nrf54l10/cpuapp <repo>/firmware/bringup -d ~/build-antuna-bringup -- -DBOARD_ROOT=<repo>/firmware
-nrfutil sdk-manager toolchain launch --ncs-version v3.4.3 -- west flash -d ~/build-antuna-bringup
+nrfutil sdk-manager toolchain launch --ncs-version v3.4.3 -- west flash -d ~/build-antuna-bringup   # add --recover for a new module: it ships locked
 ```
 
 `firmware/bringup` is the first program for a new board: the debug light
