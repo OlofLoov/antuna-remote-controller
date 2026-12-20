@@ -1,6 +1,6 @@
 # Wrap-up
 
-![Kapslingens bakstycke med knapparna, kretskortet och framstycket](wrap-up.jpg)
+![Kretskortet bredvid den hopsatta fjärrkontrollen](wrap-up.jpg)
 
 Runt 20 dagar från idé till fungerande produkt i handen.
 
