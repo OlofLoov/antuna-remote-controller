@@ -1,32 +1,32 @@
-# Sammanfattning
+# Wrap-up
 
-Jag ville se vad som går att göra med dagens AI-verktyg, och valde ett
-enkelt projekt att testa på: en fjärrkontroll med riktiga knappar till
-min Apple TV. Tjugofem dagar efter första commit parade mitt eget
-kretskort med Apple TV:n och fungerade på första försöket.
+I wanted to see what today's AI tools can do, so I picked a simple
+project to test them on: a remote with real buttons for my Apple TV.
+Twenty-five days after the first commit, my own circuit board paired
+with the Apple TV and worked on the first try.
 
-Själva prylen är inte poängen. Poängen är hur lite jag gjorde själv.
+The gadget is not the point. The point is how little of it I did.
 
-Jag har inte ritat ett schema, dragit en ledare, modellerat ett skal
-eller skrivit en rad firmware. Jag skrev prompter till Claude Code, tog
-besluten, skrev ut delarna och höll programmeringskabeln mot kortet.
-Det jag bidrog med var vanliga arbetssätt från branschen:
+I did not draw a schematic, route a trace, model a shell or write a
+line of firmware. I prompted Claude Code, made the decisions, printed
+the parts and held the programming cable against the board. What I
+brought was ordinary engineering practice:
 
-- **Krav först.** Varje del börjar som en specifikation med beslut och
-  en uppgiftslista (OpenSpec).
-- **Bevisa innan du bygger.** Bluetooth-länken provades på ett
-  utvecklingskort innan kretskortet beställdes.
-- **Allt som kod.** Kretskortet (KiCad via skript, Freerouting), skalet
-  (build123d) och firmwaren (Zephyr på en nRF54L10) ligger i samma
-  repo.
-- **Automatiska kontroller.** Elregler, designregler och passform körs
-  vid varje push. Bygget stoppar om kortet inte får plats i skalet.
-- **Iterera på prototyper.** Skalet skrevs ut, provades och ändrades
-  flera gånger.
+- **Specs first.** Every piece of work starts as a spec with its
+  decisions and a task list (OpenSpec).
+- **Prove the risky part early.** The Bluetooth link was tried on a
+  dev kit while the board was being made.
+- **Everything as code.** The board (KiCad from scripts, Freerouting),
+  the shell (build123d) and the firmware (Zephyr on an nRF54L10) live
+  in one repo.
+- **Automated checks.** Electrical rules, design rules and fit run on
+  every push. The build stops if the board does not fit the shell.
+- **Iterate on prototypes.** The shell was printed, tried and changed
+  several times.
 
-Kortet tillverkades och monterades av JLCPCB. Skalet skrevs ut hemma.
+JLCPCB made and assembled the board. The shell was printed at home.
 
-Kvar att göra: viloläge, så att två AAA-batterier räcker i månader och
-inte dagar, och knapparna.
+Still to do: sleep, so two AAA cells last months and not days, and the
+key caps.
 
 github.com/OlofLoov/antuna-remote-controller
