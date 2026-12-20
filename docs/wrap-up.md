@@ -1,30 +1,32 @@
-# Wrap-up
+# Sammanfattning
 
-I wanted a TV remote with real buttons for my Apple TV, so I built one.
-Twenty-five days after the first commit, my own board paired with the
-Apple TV and worked on the first try.
+Jag ville se vad som går att göra med dagens AI-verktyg, och valde ett
+enkelt projekt att testa på: en fjärrkontroll med riktiga knappar till
+min Apple TV. Tjugofem dagar efter första commit parade mitt eget
+kretskort med Apple TV:n och fungerade på första försöket.
 
-Nothing was drawn by hand. The whole remote is code in one repo:
+Själva prylen är inte poängen. Poängen är hur lite jag gjorde själv.
 
-- **Specs first.** Every piece of work starts as an OpenSpec change:
-  what the remote should do, the decisions and a task list.
-- **PCB.** KiCad, driven from scripts. A Python file places the parts,
-  Freerouting routes the board, and one command writes the files
-  JLCPCB needs to build and assemble it.
-- **Enclosure.** build123d, also Python. The shell reads the key
-  positions from the board, and the build fails if the board does not
-  fit or a part cannot be printed without supports.
-- **Firmware.** Zephyr on a Nordic nRF54L10. The remote is a plain
-  Bluetooth keyboard-type device, so the Apple TV needs no app and no
-  dongle.
-- **Checks.** Electrical rules, design rules and fit checks run on
-  every push.
+Jag har inte ritat ett schema, dragit en ledare, modellerat ett skal
+eller skrivit en rad firmware. Jag skrev prompter till Claude Code, tog
+besluten, skrev ut delarna och höll programmeringskabeln mot kortet.
+Det jag bidrog med var vanliga arbetssätt från branschen:
 
-I wrote almost none of this by typing. Claude Code did the work in the
-repo while I made the decisions, printed the parts and held the
-programming cable.
+- **Krav först.** Varje del börjar som en specifikation med beslut och
+  en uppgiftslista (OpenSpec).
+- **Bevisa innan du bygger.** Bluetooth-länken provades på ett
+  utvecklingskort innan kretskortet beställdes.
+- **Allt som kod.** Kretskortet (KiCad via skript, Freerouting), skalet
+  (build123d) och firmwaren (Zephyr på en nRF54L10) ligger i samma
+  repo.
+- **Automatiska kontroller.** Elregler, designregler och passform körs
+  vid varje push. Bygget stoppar om kortet inte får plats i skalet.
+- **Iterera på prototyper.** Skalet skrevs ut, provades och ändrades
+  flera gånger.
 
-What is left: sleep, so two AAA cells last months and not days, and
-keycaps.
+Kortet tillverkades och monterades av JLCPCB. Skalet skrevs ut hemma.
+
+Kvar att göra: viloläge, så att två AAA-batterier räcker i månader och
+inte dagar, och knapparna.
 
 github.com/OlofLoov/antuna-remote-controller
