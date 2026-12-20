@@ -5,7 +5,7 @@ as code, firmware on an nRF54L10.
 
 Start with `CLAUDE.md` for how the repo works, and
 `openspec/changes/` for what is being built now.
-`docs/wrap-up.md` is a short wrap-up of the project, in Swedish.
+`docs/wrap-up.md` is a short wrap-up of the project.
 
 ## What it looks like now
 
