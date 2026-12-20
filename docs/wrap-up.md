@@ -1,30 +1,30 @@
 # Wrap-up
 
-I wanted to see what today's AI tools can do, so I picked a simple
-project to test them on: a remote with real buttons for my Apple TV.
-Twenty-five days after the first commit, my own circuit board paired
-with the Apple TV and worked on the first try.
+![Kapslingens bakstycke med knapparna, kretskortet och framstycket](wrap-up.jpg)
 
-The gadget is not the point. The point is how little of it I did.
+Runt 20 dagar från idé till fungerande produkt i handen.
 
-I did not draw a schematic, route a trace, model a shell or write a
-line of firmware. I prompted Claude Code, made the decisions, printed
-the parts and held the programming cable against the board. What I
-brought was ordinary engineering practice:
+Mitt senaste kompetensutvecklingsprojekt har varit att utforska hur en
+process för produktutveckling kan se ut när AI gör en stor del av
+jobbet. Valet föll på att bygga en egen fjärrkontroll till Apple TV.
 
-- **Specs first.** Every piece of work starts as a spec with its
-  decisions and a task list (OpenSpec).
-- **Everything as code.** The board (KiCad from scripts, Freerouting),
-  the shell (build123d) and the firmware (Zephyr on an nRF54L10) live
-  in one repo.
-- **Automated checks.** Electrical rules, design rules and fit run on
-  every push. The build stops if the board does not fit the shell.
-- **Iterate on prototypes.** The shell was printed, tried and changed
-  several times.
+AI användes genom hela kedjan, från design av kretskort och kapsling
+till firmware.
 
-JLCPCB made and assembled the board. The shell was printed at home.
+Några principer som tillämpades längs vägen:
 
-Still to do: sleep, so two AAA cells last months and not days, and the
-key caps.
+* Specs first. Spec Driven Development med OpenSpec.
+* Everything as code. PCB (KiCad/Freerouting), kapsling (build123d) och
+  firmware (Zephyr/nRF54L10) i samma repo.
+* Automated checks. ERC, DRC och fit checks vid varje push.
+* Prototype early. Firmware testades på ett dev kit innan kretskortet
+  beställdes från JLCPCB, som även stod för komponentmonteringen.
+  Kapslingen 3D-printades och itererades flera gånger.
 
-github.com/OlofLoov/antuna-remote-controller
+Tröskeln för att ta sig an ett nytt teknikområde har blivit betydligt
+lägre. Det innebär inte nödvändigtvis att en maskiningenjör blir
+utvecklare eller tvärtom. Men med AI som verktyg kan man ta sig längre
+utanför sitt eget kompetensområde än tidigare.
+
+Nästa utvecklingsprojekt blir att tillämpa samma arbetssätt på något
+betydligt mer avancerat.
