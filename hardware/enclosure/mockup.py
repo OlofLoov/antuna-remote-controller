@@ -25,9 +25,9 @@ import sys
 from pathlib import Path
 
 from build123d import (
-    Align, Box, BuildSketch, Circle, Cylinder,
+    Align, Box, BuildSketch, Circle, Compound, Cylinder,
     Plane, Polygon, Pos, RectangleRounded, Rot, chamfer, export_step,
-    export_stl, extrude, fillet,
+    export_stl, extrude, fillet, loft,
 )
 
 WIDTH, LENGTH = 40.0, 154.0
@@ -46,6 +46,16 @@ FACE = 1.2             # front wall, over the switches
 ROOM = 2.5
 SPLIT = -(FACE + ROOM)
 GAP = 0.3              # around a key's cap in its opening
+# Key caps. A TS-1187A's stem top is 1.7 mm above the board.
+STEM_TOP = SPLIT + 1.7
+CAP_PROUD = 1.5        # a cap's top above the key face
+POWER_TOP = -0.3       # Power's top is below the key face
+CAP_FLANGE = 0.8       # the flange under a cap: how far it reaches out, and its height
+CAP_PLAY = 0.1         # between a cap's nub and its switch at rest
+NUB = 3.0              # diameter of the nub over a switch's stem
+SELECT_R = 6.5
+SELECT_GAP = 0.4       # between select and the d-pad ring
+RING_RECESS = -0.9     # top of the recess under the ring's inner edge
 BOARD = 1.6            # JLCPCB's default thickness
 BOARD_GAP = 0.3        # around the board's edge
 BOARD_END = 100.0      # the board's bottom edge
@@ -204,6 +214,77 @@ def openings(pos, ref, grow=0.0):
         (ref["D2"], Circle(1.0 + grow)),              # status light
     ]
     return [at(x, y, SPLIT - 1) * extrude(sketch, amount=-SPLIT + 2) for (x, y), sketch in sketches]
+
+
+def key_shapes(pos):
+    """Each key's centre and its outline as a function of how much it is
+    grown all round. The d-pad ring and select share a centre."""
+    ring_xy = [pos[k] for k in ("Up", "Down", "Left", "Right")]
+    centre = (sum(p[0] for p in ring_xy) / 4, sum(p[1] for p in ring_xy) / 4)
+    up, dn = pos["Volup"], pos["Voldn"]
+    return {
+        "ring": (centre, lambda g: Circle(15.0 + g)),
+        "select": (centre, lambda g: Circle(SELECT_R + g)),
+        "back": (pos["Back"], lambda g: Circle(5.0 + g)),
+        "home": (pos["Home"], lambda g: RectangleRounded(10.0 + 2 * g, 10.0 + 2 * g, 3.0 + g)),
+        "play": (pos["Play"], lambda g: Circle(5.5 + g)),
+        "mute": (pos["Mute"], lambda g: Circle(4.5 + g)),
+        "volume": (((up[0] + dn[0]) / 2, (up[1] + dn[1]) / 2),
+                   lambda g: RectangleRounded(9.0 + 2 * g, 20.0 + 2 * g, 4.4 + g)),
+        "power": (pos["Power"], lambda g: Circle(3.5 + g)),
+    }
+
+
+# The switches each cap presses, by the value the board gives them.
+CAP_SWITCHES = {
+    "ring": ("Up", "Down", "Left", "Right"), "select": ("Select",), "back": ("Back",),
+    "home": ("Home",), "play": ("Play",), "mute": ("Mute",), "volume": ("Volup", "Voldn"),
+    "power": ("Power",),
+}
+
+
+def cap(centre, outline, switches, seat, gap, top, hole=None):
+    """One key cap, in the shell's coordinates and at rest.
+
+    The body stands in an opening that is gap wider all round and whose
+    lower edge is at height seat. Below the body a flange widens at 45
+    degrees and rests against that edge, which keeps the cap in and
+    centres it. A nub under the flange stops CAP_PLAY short of each
+    switch's stem. With hole, the cap is a ring with a hole of that
+    radius."""
+    x, y = centre
+    cone_top = seat + gap
+    flange = cone_top - CAP_FLANGE
+    body = at(x, y, cone_top) * extrude(outline(0.0), amount=top - cone_top)
+    body += loft([at(x, y, flange) * outline(CAP_FLANGE), at(x, y, cone_top) * outline(0.0)])
+    for sx, sy in switches:
+        body += rod(sx, sy, STEM_TOP + CAP_PLAY, flange + 0.1, NUB)
+    if hole is not None:
+        body -= rod(x, y, flange - 1, top + 1, 2 * hole)
+    return body
+
+
+def caps(placement):
+    """The key caps by name, at rest in the shell. Select stands in the
+    d-pad ring and is kept in by it; the others are kept in by the front
+    wall. Power's top is below the key face."""
+    pos = by_value(placement)
+    made = {}
+    for name, (centre, outline) in key_shapes(pos).items():
+        switches = [pos[k] for k in CAP_SWITCHES[name]]
+        if name == "select":
+            # Its opening is the ring's hole and its seat is the top of
+            # the recess under the ring's inner edge.
+            made[name] = cap(centre, outline, switches, RING_RECESS, SELECT_GAP, CAP_PROUD)
+            continue
+        top = POWER_TOP if name == "power" else CAP_PROUD
+        hole = SELECT_R + SELECT_GAP if name == "ring" else None
+        part = cap(centre, outline, switches, -FACE, GAP, top, hole)
+        if name == "ring":
+            x, y = centre
+            part -= rod(x, y, STEM_TOP - 1, RING_RECESS, 2 * (SELECT_R + CAP_FLANGE + 0.3))
+        made[name] = part
+    return made
 
 
 def rod(x, y, z0, z1, dia):
@@ -368,6 +449,21 @@ def main():
         print(f"{name}: {size.size.X:.1f} x {size.size.Y:.1f} x {size.size.Z:.1f} mm, "
               f"{part.volume / 1000:.1f} cm3, {len(part.solids())} solid, bed face at z = {size.min.Z:.2f}")
     print(f"wrote {out}/mockup-front, -back and -door, as .step and .stl")
+    # The caps as they print, tops on the bed, in one row. Select is a
+    # file of its own: it prints in another colour.
+    made = caps(placement)
+    row, x = [], 0.0
+    for name, part in made.items():
+        flipped = Rot(0, 180, 0) * part
+        size = flipped.bounding_box()
+        flipped = Pos(x - size.min.X, -size.min.Y, -size.min.Z) * flipped
+        x += size.size.X + 4.0
+        export_step(flipped, str(out / f"cap-{name}.step"))
+        export_stl(flipped, str(out / f"cap-{name}.stl"), tolerance=0.01, angular_tolerance=0.05)
+        if name != "select":
+            row.append(flipped)
+    export_stl(Compound(children=row), str(out / "caps-keys.stl"), tolerance=0.01, angular_tolerance=0.05)
+    print(f"wrote {out}/caps-keys.stl ({len(row)} caps) and cap-select.stl, tops on the bed")
     # The back half's contact end alone, to try the plates in their
     # slots without printing the whole back.
     _, back, _ = build(placement)

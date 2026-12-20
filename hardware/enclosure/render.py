@@ -30,7 +30,7 @@ def draw(shape, origin, up, path):
 def main():
     placement, out = Path(sys.argv[1]), Path(sys.argv[2])
     front, back, door = mockup.build(placement)
-    whole = Compound(children=[front, back, door])
+    whole = Compound(children=[front, back, door, *mockup.caps(placement).values()])
     # The back half alone, seen from where the front half was.
     shapes = {"inside": back}
     with tempfile.TemporaryDirectory() as tmp:

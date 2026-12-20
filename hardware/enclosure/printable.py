@@ -117,8 +117,10 @@ def faults(part):
 def main():
     out = Path(sys.argv[1])
     bad = False
-    for name in ("front", "back", "door"):
-        for z, at, area, what in faults(import_step(str(out / f"mockup-{name}.step"))):
+    files = [f"mockup-{name}" for name in ("front", "back", "door")]
+    files += sorted(path.stem for path in out.glob("cap-*.step"))
+    for name in files:
+        for z, at, area, what in faults(import_step(str(out / f"{name}.step"))):
             print(f"{name}: {area:.0f} mm2 {what}, {z:.1f} mm above the bed, "
                   f"x {at.min.X:.1f} to {at.max.X:.1f}, y {at.min.Y:.1f} to {at.max.Y:.1f}")
             bad = True
