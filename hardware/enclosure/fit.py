@@ -29,6 +29,8 @@ BODIES = {
 # Shared volume below this is the board's copper and mask touching the
 # faces it rests on.
 ALLOWED = 0.5  # mm3
+# How far a cap goes down: the nub's play and the switch's longest travel.
+PRESSED = 0.4  # mm
 
 
 def board(step, placement):
@@ -101,6 +103,44 @@ def main():
     if bad:
         sys.exit("the battery contacts or the cells do not fit the shell")
     print("the battery contacts and two AAA cells fit the bay with the door on")
+    # The caps: at rest none may share space with the front half, the
+    # board or another cap. Pressed, none may reach a part other than
+    # its own switch.
+    made = mockup.caps(placement)
+    switches = set()
+    for row in mockup.rows(placement):
+        if row["Package"] == SWITCH:
+            switches.add((round(float(row["PosX"]), 2), round(-float(row["PosY"]), 2)))
+
+    def is_switch(item):
+        c = item.bounding_box().center()
+        return item.bounding_box().size.Z < 1.8 and (round(c.X, 2), round(-c.Y, 2)) in switches
+
+    for name, part in made.items():
+        others = [("the front half", front)] + [(f"the {n} cap", o) for n, o in made.items() if n != name]
+        others += [("the board", item) for item in pcb.children]
+        for what, other in others:
+            shared = part & other
+            if shared and shared.volume > 0.05:
+                at = shared.bounding_box()
+                print(f"the {name} cap and {what} share {shared.volume:.2f} mm3 around "
+                      f"x {at.min.X:.1f} to {at.max.X:.1f}, y {-at.max.Y:.1f} to {-at.min.Y:.1f}, "
+                      f"z {at.min.Z:.1f} to {at.max.Z:.1f}")
+                bad = True
+        pressed = Pos(0, 0, -PRESSED) * part
+        for item in pcb.children:
+            if is_switch(item):
+                continue
+            shared = pressed & item
+            if shared and shared.volume > 0.05:
+                at = shared.bounding_box()
+                print(f"the {name} cap, pressed, reaches a part around "
+                      f"x {at.min.X:.1f} to {at.max.X:.1f}, y {-at.max.Y:.1f} to {-at.min.Y:.1f}")
+                bad = True
+    if bad:
+        sys.exit("a key cap does not fit")
+    print(f"the {len(made)} key caps fit: clear of the front half, the board and each other, "
+          f"at rest and pressed {PRESSED} mm")
     # Each switch's stem must be open to the front, so it can be pressed.
     shut = []
     for row in mockup.rows(placement):

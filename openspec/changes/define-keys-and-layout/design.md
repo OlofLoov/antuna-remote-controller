@@ -170,6 +170,34 @@ print's tolerance. The enclosure change tests that against one navy key
 mat with flexure webs, clamped between shell and board, which has no
 loose parts. A TPU membrane stays an option if both rattle.
 
+The first caps, in `mockup.py` since 2026-12-20, differ from that plan
+where the shell's real sizes left no room for it:
+
+- A switch's stem top is 2.0 mm under the key face and the front wall
+  is 1.2 mm, so 0.8 mm is all there is under the wall. The flange is a
+  cone in that space: it widens 0.8 mm at 45 degrees and rests against
+  the lower edge of the cap's opening. The cone centres the cap, and it
+  lets the cap print with its top on the bed and no supports.
+- No sleeve and no foam. The opening guides the cap over the wall's
+  1.2 mm, and a 3.0 mm nub under the flange stops 0.1 mm short of the
+  stem. Whether that rattles or holds a switch down is for the print
+  to show.
+- The d-pad ring has a 13.8 mm hole. Select stands in it and its flange
+  rests in a recess under the ring's inner edge, so the ring keeps
+  select in and the front wall keeps the ring in. The ring has a nub
+  over each of its four switches and tilts on the wall's edge.
+- The volume rocker has a nub over each switch and no pivot yet. A
+  press on one end loads that end's switch; a press on the middle
+  loads both.
+- Caps stand 1.5 mm over the key face. Power's top is 0.3 mm under it.
+- No symbols yet (decision 9).
+
+`fit.py` fails the build when a cap shares space with the front half,
+the board or another cap, at rest or pressed 0.4 mm, and `printable.py`
+checks each cap as it prints. The front half did not change: its
+openings were already a cap's size plus 0.3 mm, and its ribs stop
+1.2 mm short of them.
+
 ### 5. Key repeat in firmware
 
 The firmware repeats the d-pad and volume keys at 400 ms then 8 per
@@ -218,9 +246,8 @@ parts, and `scripts/build-mockup.sh` writes them as STEP and STL:
 - The front half: the key face and the side walls down to the
   board's top face, hollow, with a boss per screw. Each key has an
   opening through the front wall, the size of its cap plus 0.3 mm all
-  round, and the status light has a 2 mm hole. There are no caps yet:
-  with a board in, a finger or a pen presses the switches, whose tops
-  are 2.0 mm under the face. The first two prints had the keys as
+  round, and the status light has a 2 mm hole. The caps are separate
+  parts (decision 4); the switches' tops are 2.0 mm under the face. The first two prints had the keys as
   bumps on a closed wall. Moving caps come with the enclosure change. Seven ribs cross it: one between Power and the
   d-pad, five between the keys and one on the wall between the board
   and the battery contacts. They stiffen the front wall and rest on the board's

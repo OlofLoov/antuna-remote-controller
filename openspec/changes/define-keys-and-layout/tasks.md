@@ -21,6 +21,8 @@
 - [x] 2.14 Print `contact-test.stl` and check that the spring and the button plates stay in their slots with the cells out (the owner, 2026-12-11: they stay in, but sit loose)
 - [x] 2.15 Wider lips for the pole plates, 2.2 and 1.6 mm, and the slot behind them 0.8 mm wide, 1.0 mm at the split
 - [ ] 2.16 Print `contact-test.stl` again and check that the pole plates push in by hand, that the lips clear the spring and the button, and that the plates do not move once seated
+- [x] 2.17 Key caps as printed parts: eight caps over the twelve switches, each kept in by a flange under the front wall, select kept in by the d-pad ring, with build checks that they fit at rest and pressed and print without supports
+- [ ] 2.18 Print the caps, mount them with a board in the shell, and check that every key clicks, none rattles and none holds its switch down
 
 ## 3. Built in rev A
 
