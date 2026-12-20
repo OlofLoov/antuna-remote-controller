@@ -14,8 +14,6 @@ brought was ordinary engineering practice:
 
 - **Specs first.** Every piece of work starts as a spec with its
   decisions and a task list (OpenSpec).
-- **Prove the risky part early.** The Bluetooth link was tried on a
-  dev kit while the board was being made.
 - **Everything as code.** The board (KiCad from scripts, Freerouting),
   the shell (build123d) and the firmware (Zephyr on an nRF54L10) live
   in one repo.
