@@ -5,7 +5,7 @@ as code, firmware on an nRF54L10.
 
 Start with `CLAUDE.md` for how the repo works, and
 `openspec/changes/` for what is being built now.
-`docs/wrap-up.md` tells how the first working remote was built.
+`docs/wrap-up.md` is a short wrap-up of the project, in Swedish.
 
 ## What it looks like now
 
