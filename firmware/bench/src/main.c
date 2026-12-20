@@ -3,7 +3,8 @@
  *
  * A Bluetooth HID device with three input reports: keyboard, consumer
  * control and system control. Each key is sent from the serial shell
- * (`hid key`, `hid consumer`, `hid system`) or from the kit's buttons.
+ * (`hid key`, `hid consumer`, `hid system`), from the kit's buttons, or
+ * from the twelve keys when built for the rev A board.
  * Pairing needs no code and no confirmation, because the remote has no
  * display.
  *
@@ -28,10 +29,15 @@
 #include <zephyr/bluetooth/uuid.h>
 
 #include <bluetooth/services/hids.h>
-#include <dk_buttons_and_leds.h>
 
-#define LED_ADVERTISING DK_LED1
-#define LED_LINK_READY  DK_LED2
+/* The rev A board describes its keys in a "keys" node. The kit does not. */
+#define ON_REMOTE DT_NODE_EXISTS(DT_NODELABEL(keys))
+
+#if ON_REMOTE
+#include <zephyr/drivers/gpio.h>
+#else
+#include <dk_buttons_and_leds.h>
+#endif
 
 #define RETRY_MS       20
 #define TAP_MS         60
@@ -48,6 +54,34 @@ static const uint8_t report_size[REPORT_COUNT] = {8, 2, 1};
 static const char *const report_name[REPORT_COUNT] = {"key", "consumer", "system"};
 
 BT_HIDS_DEF(hids_obj, 8, 2, 1);
+
+#if ON_REMOTE
+/* The status light D2 blinks while advertising. The debug light D3,
+ * under the front shell, is on while the link is encrypted.
+ */
+static const struct gpio_dt_spec light_status = GPIO_DT_SPEC_GET(DT_ALIAS(led_status), gpios);
+static const struct gpio_dt_spec light_debug = GPIO_DT_SPEC_GET(DT_ALIAS(led_debug), gpios);
+
+static void led_advertising(bool on)
+{
+	gpio_pin_set_dt(&light_status, on);
+}
+
+static void led_link_ready(bool on)
+{
+	gpio_pin_set_dt(&light_debug, on);
+}
+#else
+static void led_advertising(bool on)
+{
+	dk_set_led(DK_LED1, on);
+}
+
+static void led_link_ready(bool on)
+{
+	dk_set_led(DK_LED2, on);
+}
+#endif
 
 static const uint8_t report_map[] = {
 	/* Report 1: keyboard, modifier byte, reserved byte, six keys. */
@@ -341,7 +375,7 @@ static void disconnected(struct bt_conn *conn, uint8_t reason)
 	}
 	link_secure = false;
 	key_down = false;
-	dk_set_led_off(LED_LINK_READY);
+	led_link_ready(false);
 
 	/* A remote sleeps here and the next press starts advertising again.
 	 * With no bond yet, keep advertising so the Apple TV can pair.
@@ -367,7 +401,7 @@ static void security_changed(struct bt_conn *conn, bt_security_t level, enum bt_
 	printk("[%lld] encrypted, level %u\n", k_uptime_get(), level);
 	link_secure = level >= BT_SECURITY_L2;
 	if (link_secure) {
-		dk_set_led_on(LED_LINK_READY);
+		led_link_ready(true);
 	}
 }
 
@@ -420,6 +454,80 @@ static int hid_init(void)
 	return bt_hids_init(&hids_obj, &param);
 }
 
+#if ON_REMOTE
+/* The starting codes in the bench design, decision 3. A key is held for as long as it is
+ * pressed. One key is sent at a time: a second key replaces the first.
+ */
+#define KEY(label, rep, code) \
+	{ .pin = GPIO_DT_SPEC_GET(DT_NODELABEL(label), gpios), .name = #label, \
+	  .report = rep, .usage = code }
+
+static struct remote_key {
+	struct gpio_dt_spec pin;
+	const char *name;
+	enum report report;
+	uint16_t usage;
+	uint8_t same;
+	bool down;
+} remote_keys[] = {
+	KEY(key_up, REPORT_CONSUMER, 0x42),
+	KEY(key_down, REPORT_CONSUMER, 0x43),
+	KEY(key_left, REPORT_CONSUMER, 0x44),
+	KEY(key_right, REPORT_CONSUMER, 0x45),
+	KEY(key_select, REPORT_CONSUMER, 0x41),
+	KEY(key_back, REPORT_CONSUMER, 0x46),
+	KEY(key_home, REPORT_CONSUMER, 0x40),
+	KEY(key_play, REPORT_CONSUMER, 0xCD),
+	KEY(key_volup, REPORT_CONSUMER, 0xE9),
+	KEY(key_voldn, REPORT_CONSUMER, 0xEA),
+	KEY(key_mute, REPORT_CONSUMER, 0xE2),
+	KEY(key_power, REPORT_SYSTEM, 0x82),
+};
+
+#define SCAN_MS 10
+#define SETTLED 2 /* scans a key must read the same before it counts */
+
+static struct remote_key *sending;
+
+static void scan_work_fn(struct k_work *work);
+static K_WORK_DELAYABLE_DEFINE(scan_work, scan_work_fn);
+
+static void scan_work_fn(struct k_work *work)
+{
+	ARRAY_FOR_EACH_PTR(remote_keys, key) {
+		bool down = gpio_pin_get_dt(&key->pin) > 0;
+
+		if (down == key->down) {
+			key->same = 0;
+			continue;
+		}
+		if (++key->same < SETTLED) {
+			continue;
+		}
+		key->same = 0;
+		key->down = down;
+		printk("[%lld] %s %s\n", k_uptime_get(), key->name, down ? "down" : "up");
+		if (down) {
+			sending = key;
+			key_press(key->report, key->usage, UNTIL_RELEASED);
+		} else if (sending == key) {
+			sending = NULL;
+			key_release();
+		}
+	}
+	k_work_reschedule(&scan_work, K_MSEC(SCAN_MS));
+}
+
+static void inputs_init(void)
+{
+	gpio_pin_configure_dt(&light_status, GPIO_OUTPUT_INACTIVE);
+	gpio_pin_configure_dt(&light_debug, GPIO_OUTPUT_INACTIVE);
+	ARRAY_FOR_EACH_PTR(remote_keys, key) {
+		gpio_pin_configure_dt(&key->pin, GPIO_INPUT);
+	}
+	k_work_reschedule(&scan_work, K_MSEC(SCAN_MS));
+}
+#else
 /* Buttons 0 to 3: up, down, select, back. Held for as long as the button is. */
 static const uint16_t button_usage[] = {0x42, 0x43, 0x41, 0x46};
 
@@ -436,6 +544,13 @@ static void button_changed(uint32_t state, uint32_t changed)
 		}
 	}
 }
+
+static void inputs_init(void)
+{
+	dk_leds_init();
+	dk_buttons_init(button_changed);
+}
+#endif
 
 static int cmd_send(const struct shell *sh, enum report report, size_t argc, char **argv)
 {
@@ -523,10 +638,9 @@ int main(void)
 	int err;
 	bool blink = false;
 
-	printk("Antuna Remote bench firmware\n");
+	printk("Antuna Remote bench firmware, %s\n", ON_REMOTE ? "rev A board" : "dev kit");
 
-	dk_leds_init();
-	dk_buttons_init(button_changed);
+	inputs_init();
 
 	err = hid_init();
 	if (err) {
@@ -547,7 +661,7 @@ int main(void)
 
 	for (;;) {
 		blink = !blink;
-		dk_set_led(LED_ADVERTISING, advertising && blink);
+		led_advertising(advertising && blink);
 		k_sleep(K_MSEC(500));
 	}
 }

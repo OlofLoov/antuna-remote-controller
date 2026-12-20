@@ -8,6 +8,7 @@
 - [x] 2.1 Pin the nRF Connect SDK in `firmware/west.yml` and add the build and flash commands to CLAUDE.md
 - [x] 2.2 BLE HID: keyboard and 16-bit consumer control reports, bonding stored in flash
 - [ ] 2.3 USB serial shell from design.md decision 3, and a script that runs the test list in decision 5
+- [x] 2.5 Build the bench firmware for the rev A board too: its twelve keys send the starting codes in design.md decision 3, held for as long as the key is, with the log and the shell over the programming cable
 - [x] 2.4 The rule from decision 4 for a press made while reconnecting
 
 ## 3. Bench session
