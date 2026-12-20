@@ -1,9 +1,9 @@
 e69de29bb2d1d6434b8b29ae775ad8c2e48c5391  hardware/enclosure/.gitkeep
-488a078b18fc79f3a7394f099a2074ad0e76ee9f  hardware/enclosure/fit.py
-ba984300c1895ea315e73129d8144da23a3e02d9  hardware/enclosure/mockup.py
-b5ac22911365a015270ba98bfc46524f6989964a  hardware/enclosure/printable.py
+e0e240770480705432058415b82c442f1d2a76f7  hardware/enclosure/fit.py
+23211245ecb76b0b260a68af3d964a49718965f5  hardware/enclosure/mockup.py
+2e91c1f9af791696ac8ab555a4b4cf1963bb6b28  hardware/enclosure/printable.py
 cc57123638b77d084ce54ab92546f926cd23826e  hardware/enclosure/pyproject.toml
-0e3445816ae4b2d23df25f35f582d4be21e85faa  hardware/enclosure/render.py
+a1bda11f0e79f1f4e1bd65e60135072e6a0c4713  hardware/enclosure/render.py
 0bcdc92a34b6c984d02fdad5d7776a80a0f8b713  hardware/enclosure/uv.lock
 9d4536c61f23a8b2d90c89ea3a023061ee688bf2  hardware/pcb/antuna-remote/antuna-remote.kicad_dru
 b304c735c7d29ba0a27197c40a662823404ed950  hardware/pcb/antuna-remote/antuna-remote.kicad_pcb
